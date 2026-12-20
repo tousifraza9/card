@@ -20,60 +20,22 @@
 
   <style>
     /* ===================================================================== */
-    /* BESPOKE PINK GULAB & GOLD FOLIAGE TOP-CORNER BOUQUETS (100% SHARAI)   */
+    /* LUXURY FLORAL BLUSH PINK, VELVET ROSE & GOLD DESIGN TOKENS            */
     /* ===================================================================== */
-    .floral-overlay {
-      position: absolute;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .rose-corner-tl {
-      top: 0;
-      left: 0;
-      width: 132px;
-      height: 132px;
-    }
-
-    .rose-corner-tr {
-      top: 0;
-      right: 0;
-      width: 132px;
-      height: 132px;
-      transform: scaleX(-1);
-    }
-
-    /* Delicate Falling Petal & Gold Sparkle Dust Backdrop */
-    .petal-dust {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.65;
-    }
-
-    /* ===================================================================== */
-    /* SINGLE-PAGE LUXURY ARCH FRAME & CONTENT LAYOUT                        */
-    /* ===================================================================== */
-    .single-outer {
-      flex: 1;
-      height: 100%;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      z-index: 5;
-    }
-
-    .floral-frame {
-      flex: 1;
-      border: 1.8px solid rgba(198, 150, 83, 0.9);
-      border-radius: 170px 170px 16px 16px;
-      padding: 5px;
-      display: flex;
-      flex-direction: column;
-      background: linear-gradient(180deg, rgba(255, 253, 254, 0.9) 0%, rgba(253, 240, 245, 0.94) 100%);
-      box-shadow: inset 0 0 26px rgba(246, 201, 217, 0.42);
+    :root {
+      --studio-bg: #f6e8ee;
+      --pearl: #fffdfe;
+      --blush-bg: #fdf5f8;
+      --blush-soft: #faebf0;
+      --rose-velvet: #5c1631;
+      --rose-deep: #7a1f42;
+      --rose-mid: #a63a62;
+      --gold: #c69653;
+      --gold-light: #f0d7a7;
+      --gold-dark: #8f642c;
+      --text-dark: #3b1322;
+      --text-muted: #6f4252;
+      --shadow-card: 0 20px 50px rgba(92, 22, 49, 0.18);
     }
 
     *, *::before, *::after {
@@ -124,8 +86,8 @@
       background-image:
         radial-gradient(circle at 0% 0%, rgba(246, 187, 209, 0.65) 0%, rgba(246, 187, 209, 0.14) 34%, transparent 56%),
         radial-gradient(circle at 100% 0%, rgba(246, 187, 209, 0.62) 0%, rgba(240, 215, 167, 0.18) 32%, transparent 56%),
-        radial-gradient(circle at 100% 100%, rgba(246, 187, 209, 0.6) 0%, rgba(246, 187, 209, 0.12) 34%, transparent 55%),
-        radial-gradient(circle at 0% 100%, rgba(246, 187, 209, 0.58) 0%, rgba(240, 215, 167, 0.16) 32%, transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(246, 187, 209, 0.42) 0%, rgba(246, 187, 209, 0.08) 32%, transparent 55%),
+        radial-gradient(circle at 0% 100%, rgba(246, 187, 209, 0.42) 0%, rgba(240, 215, 167, 0.1) 30%, transparent 55%),
         radial-gradient(circle at 50% 48%, rgba(255, 253, 254, 0.96) 0%, rgba(253, 238, 244, 0.72) 100%);
     }
 
@@ -144,21 +106,6 @@
       transform: rotate(45deg);
       display: inline-block;
       flex-shrink: 0;
-    }
-
-    .floral-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      margin: 4px auto;
-      width: 170px;
-    }
-
-    .floral-divider-line {
-      height: 1px;
-      flex: 1;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 
     /* ===================================================================== */
@@ -429,45 +376,27 @@
     }
 
     /* ===================================================================== */
-    /* BESPOKE PINK ROSE & GOLD FOLIAGE CORNER BOUQUETS (100% SHARAI)        */
+    /* BESPOKE PINK GULAB & GOLD FOLIAGE TOP-CORNER BOUQUETS (ZERO OVERLAP)  */
     /* ===================================================================== */
     .floral-overlay {
       position: absolute;
       pointer-events: none;
-      z-index: 5;
+      z-index: 2;
     }
 
     .rose-corner-tl {
-      top: -6px;
-      left: -6px;
-      width: 158px;
-      height: 158px;
+      top: 0;
+      left: 0;
+      width: 132px;
+      height: 132px;
     }
 
     .rose-corner-tr {
-      top: -6px;
-      right: -6px;
-      width: 158px;
-      height: 158px;
+      top: 0;
+      right: 0;
+      width: 132px;
+      height: 132px;
       transform: scaleX(-1);
-    }
-
-    .rose-corner-bl {
-      bottom: -8px;
-      left: -8px;
-      width: 118px;
-      height: 118px;
-      transform: scaleY(-1);
-      opacity: 0.92;
-    }
-
-    .rose-corner-br {
-      bottom: -8px;
-      right: -8px;
-      width: 118px;
-      height: 118px;
-      transform: scale(-1, -1);
-      opacity: 0.92;
     }
 
     /* Delicate Falling Petal & Gold Sparkle Dust Backdrop */
@@ -476,7 +405,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.72;
+      opacity: 0.65;
     }
 
     /* ===================================================================== */
@@ -489,7 +418,7 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      z-index: 4;
+      z-index: 5;
     }
 
     .floral-frame {
@@ -499,8 +428,8 @@
       padding: 5px;
       display: flex;
       flex-direction: column;
-      background: linear-gradient(180deg, rgba(255, 253, 254, 0.86) 0%, rgba(253, 240, 245, 0.9) 100%);
-      box-shadow: inset 0 0 26px rgba(246, 201, 217, 0.45);
+      background: linear-gradient(180deg, rgba(255, 253, 254, 0.9) 0%, rgba(253, 240, 245, 0.94) 100%);
+      box-shadow: inset 0 0 26px rgba(246, 201, 217, 0.42);
     }
 
     .floral-frame-inner {
@@ -1179,7 +1108,50 @@
       .rabta-qr-band { grid-template-columns: 1fr; text-align: center; justify-items: center; }
       .wa-actions { grid-template-columns: 1fr; }
     }
-/* ... existing code ... -->
+
+    /* ===================================================================== */
+    /* SINGLE-PAGE PRINT & PDF EXPORT RULES                                  */
+    /* ===================================================================== */
+    @media print {
+      @page { margin: 0; }
+      html, body {
+        width: 100% !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      .no-print,
+      .bleed-guide {
+        display: none !important;
+      }
+      .stage {
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .sheet-wrapper {
+        max-width: none !important;
+        width: 100% !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .card-sheet {
+        width: 100% !important;
+        height: 100vh !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body class="lang-ro mode-print size-5x7">
+
   <!-- ===================================================================== -->
   <!-- SHARED HIGH-DETAIL REALISTIC PINK GULAB (ROSE) & FOLIAGE DEFINITIONS  -->
   <!-- (Zero-size visible SVG so gradients render reliably in Chrome PDF)    -->
@@ -1389,12 +1361,6 @@
           <path d="M432 282 C440 276 446 282 440 288 C435 293 428 287 432 282 Z" fill="#f3b1c8" opacity="0.5" />
         </svg>
 
-        <!-- Lush Pink Rose & Gold Foliage Bouquets at All 4 Corners -->
-        <svg class="floral-overlay rose-corner-tl" viewBox="0 0 160 160" aria-hidden="true">
-          <use href="#rose-bouquet-corner" />
-        </svg>
-        <svg class="floral-overlay rose-corner-tr" viewBox="0 0 160 160" aria-hidden="true">
-          <use href="#rose-bouquet-corner" />
         <!-- Lush Pink Gulab & Gold Foliage Bouquets at Top Arch Corners Only (Zero QR / Text Overlap) -->
         <svg class="floral-overlay rose-corner-tl" viewBox="0 0 160 160" aria-hidden="true">
           <use href="#rose-bouquet-corner" />
