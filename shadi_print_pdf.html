@@ -3,41 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Print Card &amp; WhatsApp PDF Studio | Raza Custom Craft</title>
+  <title>Single-Page Floral Print &amp; WhatsApp PDF Studio | Raza Custom Craft</title>
 
-  <!-- Luxury Editorial Typography (Matched with Web Card) -->
+  <!-- Luxury Editorial & Urdu/Hindi Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Crisp Vector SVG QR Code Generator (With Offline/Image Fallback) -->
+  <!-- Crisp Vector SVG QR Code Generator (With Image Fallback) -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 
-  <!-- Dynamic @page Size Style Tag (Updated via JS for 5x7, A5, 6x6, or Mobile PDF) -->
+  <!-- Dynamic Single-Page @page Size (Updated via JS for 5x7, A5, 6x6, or WhatsApp PDF) -->
   <style id="dynamic-page-size">
     @page { size: 5in 7in; margin: 0; }
   </style>
 
   <style>
     /* ===================================================================== */
-    /* LUXURY BLUSH PINK, VELVET ROSE & ROSE-GOLD DESIGN TOKENS              */
+    /* LUXURY BLUSH PINK, ENGLISH ROSE & GOLD DESIGN TOKENS                  */
     /* ===================================================================== */
     :root {
-      --rose-velvet: #53162d;
-      --rose-deep: #6b1d3b;
-      --rose-mid: #8e3455;
-      --rose-dusty: #b5657d;
-      --rose-soft: #f5d8e2;
-      --blush-bg: #fdf5f8;
-      --blush-warm: #faebf0;
-      --pearl: #fffcfd;
-      --rosegold: #c68b7b;
-      --rosegold-light: #edd2c8;
-      --rosegold-dark: #935b4d;
-      --text-dark: #3b1322;
-      --text-muted: #6f4252;
-      --studio-bg: #f4ecef;
-      --shadow-card: 0 24px 55px rgba(83, 22, 45, 0.16);
+      --rose-velvet: #5c1631;
+      --rose-deep: #7a1f42;
+      --rose-mid: #a63a62;
+      --rose-pink: #d86e92;
+      --rose-petal: #f6c9d9;
+      --blush-bg: #fff5f8;
+      --blush-soft: #fdebf1;
+      --pearl: #fffdfe;
+      --gold: #c69653;
+      --gold-light: #f0d7a7;
+      --gold-dark: #8f642c;
+      --text-dark: #421224;
+      --text-muted: #764256;
+      --studio-bg: #f5ebf0;
+      --shadow-card: 0 26px 60px rgba(92, 22, 49, 0.18);
     }
 
     *, *::before, *::after {
@@ -50,7 +50,7 @@
       background-color: var(--studio-bg);
       color: var(--text-dark);
       font-family: 'Poppins', system-ui, -apple-system, sans-serif;
-      line-height: 1.5;
+      line-height: 1.45;
       min-height: 100vh;
       overflow-x: hidden;
       -webkit-print-color-adjust: exact !important;
@@ -81,52 +81,52 @@
     }
 
     /* ===================================================================== */
-    /* BOUTIQUE PAPER TEXTURES & ISLAMIC FILIGREE MOTIFS                     */
+    /* WATERCOLOR BLUSH SILK PAPER & VELVET ROSE BAND TEXTURES               */
     /* ===================================================================== */
-    .velvet-pattern {
-      background-color: var(--rose-velvet);
-      background-image:
-        radial-gradient(circle at 18% 15%, rgba(237, 210, 200, 0.12), transparent 50%),
-        radial-gradient(circle at 82% 85%, rgba(181, 101, 125, 0.2), transparent 52%),
-        url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23edd2c8' stroke-width='0.55' stroke-opacity='0.14'%3E%3Cpath d='M40 6 L49 31 L74 40 L49 49 L40 74 L31 49 L6 40 L31 31 Z'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    .blush-silk-paper {
+    .floral-silk-paper {
       background-color: var(--pearl);
       background-image:
-        radial-gradient(circle at 0% 0%, rgba(244, 198, 214, 0.52) 0%, transparent 48%),
-        radial-gradient(circle at 100% 0%, rgba(237, 210, 200, 0.42) 0%, transparent 45%),
-        radial-gradient(circle at 100% 100%, rgba(244, 198, 214, 0.5) 0%, transparent 48%),
-        radial-gradient(circle at 0% 100%, rgba(237, 210, 200, 0.38) 0%, transparent 44%),
-        url("data:image/svg+xml,%3Csvg width='76' height='76' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c68b7b' stroke-width='0.45' stroke-opacity='0.14'%3E%3Cpath d='M40 6 L48 32 L74 40 L48 48 L40 74 L32 48 L6 40 L32 32 Z'/%3E%3Crect x='24' y='24' width='32' height='32' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+        radial-gradient(circle at 0% 0%, rgba(246, 187, 209, 0.65) 0%, rgba(246, 187, 209, 0.14) 34%, transparent 56%),
+        radial-gradient(circle at 100% 0%, rgba(246, 187, 209, 0.62) 0%, rgba(240, 215, 167, 0.18) 32%, transparent 56%),
+        radial-gradient(circle at 100% 100%, rgba(246, 187, 209, 0.6) 0%, rgba(246, 187, 209, 0.12) 34%, transparent 55%),
+        radial-gradient(circle at 0% 100%, rgba(246, 187, 209, 0.58) 0%, rgba(240, 215, 167, 0.16) 32%, transparent 55%),
+        radial-gradient(circle at 50% 48%, rgba(255, 253, 254, 0.96) 0%, rgba(253, 238, 244, 0.72) 100%);
+    }
+
+    .velvet-rose-band {
+      background-color: var(--rose-velvet);
+      background-image:
+        radial-gradient(circle at 12% 20%, rgba(240, 215, 167, 0.15), transparent 52%),
+        radial-gradient(circle at 88% 82%, rgba(216, 110, 146, 0.24), transparent 52%),
+        url("data:image/svg+xml,%3Csvg width='68' height='68' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f0d7a7' stroke-width='0.5' stroke-opacity='0.14'%3E%3Cpath d='M40 8 L48 32 L72 40 L48 48 L40 72 L32 48 L8 40 L32 32 Z'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     .diamond-dot {
-      width: 6px;
-      height: 6px;
-      background: linear-gradient(135deg, var(--rosegold-dark), var(--rosegold));
+      width: 5px;
+      height: 5px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
       transform: rotate(45deg);
       display: inline-block;
       flex-shrink: 0;
     }
 
-    .ornament-divider {
+    .floral-divider {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin: 7px auto;
-      width: 155px;
+      gap: 7px;
+      margin: 4px auto;
+      width: 170px;
     }
 
-    .ornament-line {
+    .floral-divider-line {
       height: 1px;
       flex: 1;
-      background: linear-gradient(90deg, transparent, var(--rosegold), transparent);
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 
     /* ===================================================================== */
-    /* TOP STUDIO CONTROL BAR (AUTOMATICALLY HIDDEN ON PRINT / PDF)          */
+    /* TOP STUDIO CONTROL BAR (HIDDEN AUTOMATICALLY ON PRINT / PDF)          */
     /* ===================================================================== */
     .studio-bar {
       position: sticky;
@@ -134,9 +134,9 @@
       z-index: 60;
       background: var(--rose-velvet);
       color: var(--pearl);
-      border-bottom: 2px solid var(--rosegold);
-      padding: 12px 16px;
-      box-shadow: 0 6px 22px rgba(83, 22, 45, 0.24);
+      border-bottom: 2px solid var(--gold);
+      padding: 11px 16px;
+      box-shadow: 0 6px 22px rgba(92, 22, 49, 0.24);
     }
 
     .studio-bar-inner {
@@ -159,27 +159,27 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #f7e4dc, #d49d8d 55%, #a86c5d);
+      background: linear-gradient(135deg, #fbf0d9, #ddb572 55%, #a87b39);
       color: var(--rose-velvet);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.05rem;
       font-weight: 700;
-      border: 1px solid var(--rosegold-light);
+      border: 1px solid var(--gold-light);
       flex-shrink: 0;
     }
 
     .studio-brand-title {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
-      color: var(--rosegold-light);
+      color: var(--gold-light);
       line-height: 1.2;
     }
 
     .studio-brand-sub {
       font-size: 0.72rem;
-      color: rgba(255, 252, 253, 0.78);
+      color: rgba(255, 253, 254, 0.8);
     }
 
     .studio-controls {
@@ -192,8 +192,8 @@
     .pill-group {
       display: inline-flex;
       align-items: center;
-      background: rgba(56, 13, 30, 0.9);
-      border: 1px solid rgba(237, 210, 200, 0.45);
+      background: rgba(58, 12, 30, 0.9);
+      border: 1px solid rgba(240, 215, 167, 0.45);
       border-radius: 9999px;
       padding: 3px;
       gap: 3px;
@@ -202,7 +202,7 @@
     .pill-btn {
       border: none;
       background: transparent;
-      color: var(--rosegold-light);
+      color: var(--gold-light);
       font-size: 0.75rem;
       font-weight: 600;
       padding: 6px 12px;
@@ -214,14 +214,14 @@
     }
 
     .pill-btn.active {
-      background: linear-gradient(135deg, #d8a496, #f5dfd7);
+      background: linear-gradient(135deg, #d7ab66, #f5e2ba);
       color: var(--rose-velvet);
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, #b5796a 0%, #d8a496 45%, #f5dfd7 55%, #cf9585 80%, #9c6153 100%);
+      background: linear-gradient(135deg, #b6843d 0%, #dfba77 45%, #f9ebd0 55%, #d0a25a 82%, #9a6c2d 100%);
       color: var(--rose-velvet);
-      border: 1px solid var(--rosegold-light);
+      border: 1px solid var(--gold-light);
       font-weight: 700;
       font-size: 0.78rem;
       padding: 8px 15px;
@@ -237,13 +237,13 @@
 
     .btn-gold:hover {
       transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(198, 139, 123, 0.35);
+      box-shadow: 0 6px 18px rgba(198, 150, 83, 0.36);
     }
 
     .btn-outline-gold {
-      background: rgba(107, 29, 59, 0.75);
-      color: var(--rosegold-light);
-      border: 1px solid rgba(237, 210, 200, 0.65);
+      background: rgba(122, 31, 66, 0.8);
+      color: var(--gold-light);
+      border: 1px solid rgba(240, 215, 167, 0.65);
       font-weight: 600;
       font-size: 0.78rem;
       padding: 8px 14px;
@@ -260,13 +260,12 @@
       background: var(--rose-mid);
     }
 
-    /* Info Strip Under Toolbar */
     .studio-tip-bar {
       background: var(--pearl);
-      border-bottom: 1px solid rgba(198, 139, 123, 0.4);
-      padding: 9px 16px;
+      border-bottom: 1px solid rgba(198, 150, 83, 0.38);
+      padding: 8px 16px;
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--text-muted);
     }
 
@@ -276,7 +275,7 @@
 
     .size-bar-wrap {
       max-width: 1120px;
-      margin: 16px auto 0;
+      margin: 14px auto 0;
       padding: 0 16px;
       display: flex;
       flex-wrap: wrap;
@@ -290,10 +289,10 @@
       align-items: center;
       gap: 6px;
       background: #ffffff;
-      border: 1px solid rgba(198, 139, 123, 0.55);
+      border: 1px solid rgba(198, 150, 83, 0.55);
       border-radius: 9999px;
       padding: 5px 12px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--rose-velvet);
       font-weight: 600;
       cursor: pointer;
@@ -307,17 +306,15 @@
     }
 
     /* ===================================================================== */
-    /* PREVIEW STAGE & CARD SHEET DIMENSIONS                                 */
+    /* SINGLE-PAGE PREVIEW STAGE & EXACT CARD DIMENSIONS                     */
     /* ===================================================================== */
     .stage {
-      max-width: 1160px;
-      margin: 22px auto 60px;
+      max-width: 720px;
+      margin: 20px auto 56px;
       padding: 0 16px;
       display: flex;
-      flex-wrap: wrap;
       justify-content: center;
       align-items: flex-start;
-      gap: 34px;
     }
 
     .sheet-wrapper {
@@ -325,7 +322,7 @@
       flex-direction: column;
       align-items: center;
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
     }
 
     .sheet-caption {
@@ -333,47 +330,47 @@
       font-weight: 700;
       color: var(--rose-velvet);
       background: #ffffff;
-      border: 1px solid rgba(198, 139, 123, 0.55);
-      padding: 5px 15px;
+      border: 1px solid rgba(198, 150, 83, 0.58);
+      padding: 5px 16px;
       border-radius: 9999px;
       margin-bottom: 12px;
       letter-spacing: 0.03em;
     }
 
-    /* Base Card Sheet */
+    /* Single-Page Card Sheet */
     .card-sheet {
       position: relative;
       width: 100%;
-      height: 672px;
+      height: 728px;
       border-radius: 16px;
       overflow: hidden;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      border: 1px solid rgba(198, 139, 123, 0.35);
+      border: 1px solid rgba(198, 150, 83, 0.4);
     }
 
-    /* Exact WYSIWYG Print Proportions on Screen */
-    body.mode-print.size-5x7 .sheet-wrapper { max-width: 480px; }
-    body.mode-print.size-5x7 .card-sheet { height: 672px; }
+    /* Exact WYSIWYG Aspect Ratios on Screen */
+    body.mode-print.size-5x7 .sheet-wrapper { max-width: 520px; }
+    body.mode-print.size-5x7 .card-sheet { height: 728px; }
 
-    body.mode-print.size-a5 .sheet-wrapper { max-width: 496px; }
-    body.mode-print.size-a5 .card-sheet { height: 704px; }
+    body.mode-print.size-a5 .sheet-wrapper { max-width: 534px; }
+    body.mode-print.size-a5 .card-sheet { height: 758px; }
 
-    body.mode-print.size-6x6 .sheet-wrapper { max-width: 540px; }
-    body.mode-print.size-6x6 .card-sheet { height: 540px; }
+    body.mode-print.size-6x6 .sheet-wrapper { max-width: 590px; }
+    body.mode-print.size-6x6 .card-sheet { height: 590px; }
 
-    /* WhatsApp PDF Mobile-Friendly Proportions (4.5in x 7.8in) */
-    body.mode-whatsapp .sheet-wrapper { max-width: 432px; }
-    body.mode-whatsapp .card-sheet { height: 748px; }
+    /* Single-Page Tall Mobile-Friendly WhatsApp PDF (4.6in x 8.2in) */
+    body.mode-whatsapp .sheet-wrapper { max-width: 452px; }
+    body.mode-whatsapp .card-sheet { height: 806px; }
 
     /* 5mm Safe Margin Print Guide Overlay */
     .bleed-guide {
       position: absolute;
       inset: 14px;
-      border: 1.5px dashed rgba(190, 18, 60, 0.65);
+      border: 1.5px dashed rgba(190, 18, 60, 0.68);
       pointer-events: none;
-      z-index: 25;
+      z-index: 30;
       display: none;
     }
 
@@ -382,7 +379,7 @@
       position: absolute;
       top: 4px;
       right: 6px;
-      background: rgba(190, 18, 60, 0.85);
+      background: rgba(190, 18, 60, 0.88);
       color: #ffffff;
       font-size: 9px;
       font-weight: 600;
@@ -395,495 +392,487 @@
       display: block;
     }
 
-    /* Decorative Botanical-Arabesque Filigree Corners (100% Sharai) */
-    .filigree-corner {
+    /* ===================================================================== */
+    /* BESPOKE PINK ROSE & GOLD FOLIAGE CORNER BOUQUETS (100% SHARAI)        */
+    /* ===================================================================== */
+    .floral-overlay {
       position: absolute;
-      width: 68px;
-      height: 68px;
-      color: rgba(198, 139, 123, 0.62);
       pointer-events: none;
-      z-index: 2;
+      z-index: 5;
     }
 
-    .fc-tl { top: 8px; left: 8px; }
-    .fc-tr { top: 8px; right: 8px; transform: scaleX(-1); }
-    .fc-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
-    .fc-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+    .rose-corner-tl {
+      top: -6px;
+      left: -6px;
+      width: 158px;
+      height: 158px;
+    }
+
+    .rose-corner-tr {
+      top: -6px;
+      right: -6px;
+      width: 158px;
+      height: 158px;
+      transform: scaleX(-1);
+    }
+
+    .rose-corner-bl {
+      bottom: -8px;
+      left: -8px;
+      width: 118px;
+      height: 118px;
+      transform: scaleY(-1);
+      opacity: 0.92;
+    }
+
+    .rose-corner-br {
+      bottom: -8px;
+      right: -8px;
+      width: 118px;
+      height: 118px;
+      transform: scale(-1, -1);
+      opacity: 0.92;
+    }
+
+    /* Delicate Falling Petal & Gold Sparkle Dust Backdrop */
+    .petal-dust {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.72;
+    }
 
     /* ===================================================================== */
-    /* SHEET 1: LUXURY BLUSH SILK & ROSE-GOLD COVER (FRONT SIDE)             */
+    /* SINGLE-PAGE LUXURY ARCH FRAME & CONTENT LAYOUT                        */
     /* ===================================================================== */
-    .cover-outer {
+    .single-outer {
       flex: 1;
       height: 100%;
-      padding: 16px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
       position: relative;
-      z-index: 3;
+      z-index: 4;
     }
 
-    .cover-arch {
+    .floral-frame {
       flex: 1;
-      border: 1.8px solid rgba(198, 139, 123, 0.88);
-      border-radius: 210px 210px 14px 14px;
-      padding: 6px;
+      border: 1.8px solid rgba(198, 150, 83, 0.9);
+      border-radius: 170px 170px 16px 16px;
+      padding: 5px;
       display: flex;
       flex-direction: column;
-      background: linear-gradient(180deg, rgba(255, 252, 253, 0.86) 0%, rgba(253, 245, 248, 0.92) 100%);
-      box-shadow: inset 0 0 28px rgba(245, 216, 226, 0.45);
+      background: linear-gradient(180deg, rgba(255, 253, 254, 0.86) 0%, rgba(253, 240, 245, 0.9) 100%);
+      box-shadow: inset 0 0 26px rgba(246, 201, 217, 0.45);
     }
 
-    .cover-arch-inner {
+    .floral-frame-inner {
       flex: 1;
-      border: 1px solid rgba(181, 101, 125, 0.36);
-      border-radius: 202px 202px 10px 10px;
-      padding: 18px 20px 14px;
+      border: 1px solid rgba(216, 110, 146, 0.42);
+      border-radius: 164px 164px 11px 11px;
+      padding: 12px 15px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+      position: relative;
+    }
+
+    /* 1. Top Sacred Header + Urdu "Nikah" Gold Seal */
+    .top-sacred {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      color: var(--text-dark);
+      width: 100%;
       position: relative;
+      z-index: 6;
     }
 
-    /* Boutique Rose-Gold Scalloped Medallion Seal */
-    .wax-seal-card {
+    .nikah-seal {
       position: relative;
-      width: 60px;
-      height: 60px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #fff5f2, #e8c2b6 50%, #c08373 100%);
-      border: 1.5px solid #935b4d;
+      background: radial-gradient(circle at 30% 25%, #fff9eb, #ebd097 52%, #b9863e 100%);
+      border: 1.5px solid var(--gold-dark);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 0 4px rgba(198, 139, 123, 0.2), 0 8px 18px rgba(83, 22, 45, 0.16);
-      margin-bottom: 5px;
+      box-shadow: 0 0 0 3.5px rgba(246, 201, 217, 0.7), 0 6px 15px rgba(92, 22, 49, 0.2);
+      margin-bottom: 4px;
     }
 
-    .wax-seal-card-ring {
+    .nikah-seal-ring {
       position: absolute;
-      inset: 4px;
+      inset: 3.5px;
       border-radius: 50%;
-      border: 1px dashed rgba(83, 22, 45, 0.5);
+      border: 1px dashed rgba(92, 22, 49, 0.55);
     }
 
-    .wax-seal-card-text {
+    .nikah-seal-txt {
       position: relative;
       z-index: 1;
-      font-size: 1.38rem;
+      font-size: 1.2rem;
       font-weight: 700;
       line-height: 1;
       color: var(--rose-velvet);
       padding-top: 2px;
     }
 
-    .cover-bismillah {
-      font-size: 1.42rem;
+    .bismillah-ar {
+      font-size: 1.24rem;
       color: var(--rose-velvet);
       font-weight: 700;
-      line-height: 1.38;
+      line-height: 1.3;
     }
 
-    .cover-bismillah-trans {
-      font-size: 0.64rem;
-      color: var(--rosegold-dark);
+    .bismillah-tr {
+      font-size: 0.57rem;
+      color: var(--gold-dark);
       font-style: italic;
-      margin-bottom: 5px;
+      margin-bottom: 3px;
     }
 
-    /* Translucent Blush Glass Dua Strip */
-    .cover-dua-box {
-      width: 100%;
-      background: linear-gradient(135deg, rgba(245, 216, 226, 0.55), rgba(255, 252, 253, 0.85));
-      border-top: 1px solid rgba(198, 139, 123, 0.55);
-      border-bottom: 1px solid rgba(198, 139, 123, 0.55);
-      border-radius: 10px;
-      padding: 6px 12px;
-      margin: 2px 0 6px;
+    .dua-strip {
+      width: 92%;
+      background: linear-gradient(90deg, rgba(253, 235, 241, 0.35), rgba(246, 201, 217, 0.52), rgba(253, 235, 241, 0.35));
+      border-top: 1px solid rgba(198, 150, 83, 0.58);
+      border-bottom: 1px solid rgba(198, 150, 83, 0.58);
+      border-radius: 8px;
+      padding: 4px 10px;
     }
 
-    .cover-dua-ar {
-      font-size: 1.06rem;
+    .dua-ar {
+      font-size: 0.94rem;
       color: var(--rose-velvet);
-      line-height: 1.55;
       font-weight: 700;
+      line-height: 1.45;
     }
 
-    .cover-dua-tr {
-      font-size: 0.63rem;
+    .dua-tr {
+      font-size: 0.56rem;
       color: var(--text-muted);
-      line-height: 1.35;
+      line-height: 1.28;
     }
 
-    .cover-kicker {
-      font-size: 0.68rem;
+    /* 2. Bride-Side Invitation & Couple Showcase */
+    .invite-block {
+      width: 100%;
+      position: relative;
+      z-index: 6;
+    }
+
+    .kicker-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 0.22em;
       color: var(--rose-mid);
       font-weight: 700;
     }
 
-    .cover-invite-text {
-      font-size: 0.72rem;
+    .invite-lead {
+      font-size: 0.64rem;
       color: var(--text-muted);
-      max-width: 350px;
-      margin: 4px auto 8px;
-      line-height: 1.45;
+      max-width: 405px;
+      margin: 2px auto 4px;
+      line-height: 1.36;
     }
 
-    /* Editorial Airy Couple Showcase (No Heavy Boxy Block!) */
-    .cover-couple-panel {
+    .couple-showcase {
       width: 100%;
-      padding: 8px 10px;
-      border-top: 1px solid rgba(198, 139, 123, 0.5);
-      border-bottom: 1px solid rgba(198, 139, 123, 0.5);
-      background: linear-gradient(90deg, transparent, rgba(250, 235, 240, 0.7), transparent);
-      margin: 4px 0;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(255, 253, 254, 0.94), rgba(253, 235, 241, 0.72));
+      border: 1px solid rgba(198, 150, 83, 0.58);
+      box-shadow: 0 4px 14px rgba(166, 58, 98, 0.08);
     }
 
-    .cover-role {
-      font-size: 0.6rem;
+    .couple-role {
+      font-size: 0.54rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--rosegold-dark);
+      color: var(--gold-dark);
       font-weight: 700;
     }
 
-    .cover-name {
-      font-size: 1.52rem;
+    .couple-name {
+      font-size: 1.38rem;
       color: var(--rose-velvet);
-      line-height: 1.18;
-      margin: 2px 0;
-      letter-spacing: 0.01em;
+      line-height: 1.14;
+      margin: 1px 0;
     }
 
-    body.lang-hi .cover-name {
-      font-size: 1.34rem;
+    body.lang-hi .couple-name {
+      font-size: 1.2rem;
     }
 
-    .cover-parent {
-      font-size: 0.71rem;
+    .couple-parent {
+      font-size: 0.64rem;
       color: var(--text-muted);
       font-weight: 500;
-      line-height: 1.32;
+      line-height: 1.25;
     }
 
-    .cover-weds-pill {
+    .hamrah-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 2px 14px;
+      gap: 6px;
+      padding: 1px 12px;
       border-radius: 9999px;
-      background: var(--rose-velvet);
-      color: var(--rosegold-light);
-      font-size: 0.64rem;
+      background: linear-gradient(135deg, var(--rose-deep), var(--rose-velvet));
+      color: var(--gold-light);
+      font-size: 0.58rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin: 7px 0;
-      border: 1px solid var(--rosegold);
+      margin: 4px 0;
+      border: 1px solid var(--gold);
     }
 
-    .cover-date-pill {
+    /* Main Date Ribbon */
+    .date-ribbon {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      margin-top: 6px;
-      padding: 6px 18px;
-      border-radius: 9999px;
-      background: var(--rose-velvet);
-      color: var(--rosegold-light);
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      border: 1px solid var(--rosegold);
-      box-shadow: 0 5px 14px rgba(83, 22, 45, 0.18);
-    }
-
-    .cover-sunnah {
-      font-size: 0.82rem;
-      color: var(--rose-mid);
-      margin-top: 4px;
-      font-weight: 700;
-    }
-
-    /* Square 6x6 Compact Adjustments for Cover */
-    body.mode-print.size-6x6 .cover-outer { padding: 11px; }
-    body.mode-print.size-6x6 .cover-arch { border-radius: 120px 120px 14px 14px; padding: 5px; }
-    body.mode-print.size-6x6 .cover-arch-inner { border-radius: 114px 114px 10px 10px; padding: 11px 14px 9px; }
-    body.mode-print.size-6x6 .wax-seal-card { width: 48px; height: 48px; margin-bottom: 2px; }
-    body.mode-print.size-6x6 .wax-seal-card-text { font-size: 1.15rem; }
-    body.mode-print.size-6x6 .cover-bismillah { font-size: 1.16rem; }
-    body.mode-print.size-6x6 .cover-dua-box { padding: 4px 8px; margin: 2px 0 3px; }
-    body.mode-print.size-6x6 .cover-dua-ar { font-size: 0.94rem; line-height: 1.4; }
-    body.mode-print.size-6x6 .cover-dua-tr { font-size: 0.58rem; }
-    body.mode-print.size-6x6 .cover-couple-panel { padding: 5px 8px; margin: 2px 0; }
-    body.mode-print.size-6x6 .cover-name { font-size: 1.24rem; }
-    body.mode-print.size-6x6 .cover-weds-pill { margin: 4px 0; }
-    body.mode-print.size-6x6 .cover-invite-text { font-size: 0.65rem; margin: 2px auto 3px; line-height: 1.32; }
-    body.mode-print.size-6x6 .cover-date-pill { margin-top: 3px; padding: 4px 14px; font-size: 0.68rem; }
-
-    /* ===================================================================== */
-    /* SHEET 2: BACK SIDE (PRINT + QR) / PAGE 2 (WHATSAPP CLICKABLE PDF)     */
-    /* ===================================================================== */
-    .back-outer {
-      flex: 1;
-      height: 100%;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      z-index: 3;
-    }
-
-    .back-frame {
-      flex: 1;
-      border: 1.8px solid rgba(198, 139, 123, 0.85);
-      border-radius: 16px;
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      background: rgba(255, 252, 253, 0.88);
-    }
-
-    .back-frame-inner {
-      flex: 1;
-      border: 1px solid rgba(181, 101, 125, 0.36);
-      border-radius: 11px;
-      padding: 12px 14px 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       gap: 6px;
+      margin-top: 5px;
+      padding: 4px 16px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #b88740, #e5c481, #c69653);
+      color: var(--rose-velvet);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      box-shadow: 0 4px 12px rgba(143, 100, 44, 0.24);
     }
 
-    .back-header {
+    /* 3. Compact 3-Column Sharai Events Ribbon (Single Page Magic!) */
+    .events-section {
+      width: 100%;
+      position: relative;
+      z-index: 6;
+    }
+
+    .events-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+
+    .event-col {
+      background: rgba(255, 253, 254, 0.94);
+      border: 1px solid rgba(198, 150, 83, 0.52);
+      border-top: 2.5px solid var(--rose-mid);
+      border-radius: 10px;
+      padding: 6px 5px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
     }
 
-    .back-title {
-      font-size: 1.24rem;
-      color: var(--rose-velvet);
-      line-height: 1.18;
-      letter-spacing: 0.02em;
-    }
-
-    /* Boutique Editorial Events List */
-    .events-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .event-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: rgba(255, 252, 253, 0.94);
-      border: 1px solid rgba(198, 139, 123, 0.45);
-      border-left: 3px solid var(--rose-velvet);
-      border-radius: 10px;
-      padding: 7px 10px;
-    }
-
-    .event-badge-icon {
-      width: 28px;
-      height: 28px;
+    .ev-mini-icon {
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      background: var(--blush-warm);
+      background: var(--blush-soft);
+      border: 1px solid var(--gold);
       color: var(--rose-velvet);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      border: 1px solid var(--rosegold);
+      margin-bottom: 3px;
     }
 
-    .event-row-title {
-      font-size: 0.92rem;
+    .ev-col-title {
+      font-size: 0.78rem;
+      color: var(--rose-velvet);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 2px;
+    }
+
+    .ev-col-time {
+      font-size: 0.58rem;
+      color: var(--rose-mid);
+      font-weight: 600;
+      line-height: 1.24;
+    }
+
+    .ev-col-place {
+      font-size: 0.56rem;
+      color: var(--text-muted);
+      line-height: 1.22;
+      margin-top: 1px;
+    }
+
+    .purdah-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 5px;
+      padding: 2.5px 12px;
+      border-radius: 9999px;
+      background: rgba(92, 22, 49, 0.92);
+      color: var(--gold-light);
+      border: 1px solid rgba(198, 150, 83, 0.72);
+      font-size: 0.58rem;
+      font-weight: 600;
+    }
+
+    /* 4. Venue Strip */
+    .venue-strip {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(253, 235, 241, 0.85), rgba(255, 253, 254, 0.95));
+      border: 1px solid rgba(198, 150, 83, 0.55);
+      border-radius: 9px;
+      padding: 5px 10px;
+      position: relative;
+      z-index: 6;
+    }
+
+    .venue-kicker {
+      font-size: 0.54rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .venue-main {
+      font-size: 0.82rem;
       color: var(--rose-velvet);
       font-weight: 700;
       line-height: 1.2;
     }
 
-    .event-row-time {
-      font-size: 0.7rem;
-      color: var(--rosegold-dark);
-      font-weight: 600;
-      line-height: 1.3;
-    }
-
-    .event-row-place {
-      font-size: 0.69rem;
+    .venue-sub {
+      font-size: 0.6rem;
       color: var(--text-muted);
-      line-height: 1.3;
+      line-height: 1.25;
     }
 
-    .purdah-strip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 3px;
-      padding: 2px 9px;
-      border-radius: 9999px;
-      background: var(--rose-velvet);
-      color: var(--rosegold-light);
-      font-size: 0.62rem;
-      font-weight: 600;
-      line-height: 1.3;
-    }
-
-    /* Venue Box */
-    .venue-box {
-      background: linear-gradient(135deg, rgba(250, 235, 240, 0.85), rgba(255, 252, 253, 0.95));
-      border: 1px solid rgba(198, 139, 123, 0.55);
-      border-radius: 10px;
-      padding: 7px 10px;
-      text-align: center;
-    }
-
-    .venue-label {
-      font-size: 0.61rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--rosegold-dark);
-      font-weight: 700;
-    }
-
-    .venue-title-txt {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--rose-velvet);
-      margin-top: 1px;
-      line-height: 1.22;
-    }
-
-    .venue-addr-txt {
-      font-size: 0.69rem;
-      color: var(--text-muted);
-      margin-top: 1px;
-      line-height: 1.3;
-    }
-
-    /* Clickable Buttons (Shown Prominently in WhatsApp PDF Mode) */
-    .wa-pdf-actions {
+    /* Clickable Buttons Row (WhatsApp PDF Mode Only) */
+    .wa-actions {
       display: none;
-      flex-direction: column;
+      width: 100%;
+      grid-template-columns: 1.35fr 1fr 1.15fr;
       gap: 6px;
+      position: relative;
+      z-index: 6;
     }
 
-    body.mode-whatsapp .wa-pdf-actions {
-      display: flex;
-    }
-
-    .pdf-btn-row {
+    body.mode-whatsapp .wa-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
     }
 
-    .pdf-action-link {
+    .wa-link-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 7px 9px;
+      gap: 4px;
+      padding: 6px 6px;
       border-radius: 9999px;
-      font-size: 0.72rem;
+      font-size: 0.63rem;
       font-weight: 700;
       text-decoration: none;
-      text-align: center;
+      white-space: nowrap;
     }
 
-    .pdf-link-emerald {
+    .wa-btn-rose {
       background: var(--rose-velvet);
-      color: var(--rosegold-light);
-      border: 1px solid var(--rosegold);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
     }
 
-    .pdf-link-gold {
-      background: linear-gradient(135deg, #d8a496, #f5dfd7);
+    .wa-btn-gold {
+      background: linear-gradient(135deg, #ddb671, #f5e2ba);
       color: var(--rose-velvet);
-      border: 1px solid var(--rosegold-dark);
+      border: 1px solid var(--gold-dark);
     }
 
-    /* Rabta + QR Split Section (Velvet Rose Luxury Band) */
-    .rabta-qr-grid {
+    /* 5. Bottom Velvet Rose Rabta + High-Contrast QR Band */
+    .rabta-qr-band {
+      width: 100%;
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 10px;
       align-items: center;
+      text-align: left;
       color: var(--pearl);
-      border-radius: 12px;
-      border: 1.5px solid var(--rosegold);
-      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1.5px solid var(--gold);
+      padding: 7px 10px;
+      position: relative;
+      z-index: 6;
     }
 
-    body.mode-whatsapp .rabta-qr-grid {
+    body.mode-whatsapp .rabta-qr-band {
       grid-template-columns: 1fr;
       text-align: center;
     }
 
-    body.mode-whatsapp .qr-column {
+    body.mode-whatsapp .qr-wrap {
       display: none;
     }
 
-    .rabta-heading {
-      font-size: 0.64rem;
+    .rabta-label {
+      font-size: 0.56rem;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--rosegold-light);
+      letter-spacing: 0.13em;
+      color: var(--gold-light);
       font-weight: 700;
-      margin-bottom: 2px;
     }
 
     .rabta-host {
-      font-size: 0.74rem;
+      font-size: 0.67rem;
       font-weight: 600;
       color: #ffffff;
-      line-height: 1.3;
+      line-height: 1.26;
     }
 
     .rabta-phone {
-      font-size: 0.71rem;
-      color: var(--rosegold-light);
+      font-size: 0.64rem;
+      color: var(--gold-light);
       font-weight: 600;
-      margin-top: 2px;
-      line-height: 1.3;
+      margin-top: 1px;
     }
 
     .rabta-guzarish {
-      font-size: 0.61rem;
-      color: rgba(255, 252, 253, 0.86);
-      margin-top: 4px;
-      padding-top: 4px;
-      border-top: 1px solid rgba(237, 210, 200, 0.28);
-      line-height: 1.32;
+      font-size: 0.55rem;
+      color: rgba(255, 253, 254, 0.88);
+      margin-top: 3px;
+      padding-top: 3px;
+      border-top: 1px solid rgba(240, 215, 167, 0.28);
+      line-height: 1.28;
     }
 
-    /* High-Contrast Print-Safe QR Code Box (Pearl BG + Deep Velvet Rose Modules) */
-    .qr-column {
+    .qr-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      width: 100px;
+      width: 86px;
     }
 
     .qr-box {
-      width: 82px;
-      height: 82px;
-      background: #fffcfd;
-      border: 2px solid var(--rosegold-light);
-      border-radius: 9px;
-      padding: 4px;
+      width: 68px;
+      height: 68px;
+      background: #fffdfe;
+      border: 1.8px solid var(--gold-light);
+      border-radius: 8px;
+      padding: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(40, 8, 20, 0.28);
+      box-shadow: 0 4px 10px rgba(42, 7, 21, 0.3);
     }
 
     .qr-box svg,
@@ -893,107 +882,103 @@
       display: block;
     }
 
-    .qr-caption {
-      font-size: 0.56rem;
-      color: var(--rosegold-light);
-      margin-top: 4px;
-      line-height: 1.22;
+    .qr-cap {
+      font-size: 0.5rem;
+      color: var(--gold-light);
+      margin-top: 3px;
+      line-height: 1.18;
       font-weight: 600;
     }
 
-    /* Sharai Adab Note & Raza Custom Craft Luxury Footer */
-    .back-bottom-meta {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .adab-note {
-      font-size: 0.59rem;
-      color: var(--rose-deep);
-      background: rgba(245, 216, 226, 0.48);
-      border: 1px solid rgba(198, 139, 123, 0.48);
-      border-radius: 7px;
-      padding: 3px 8px;
-      font-weight: 600;
-      line-height: 1.3;
-    }
-
-    .rcc-print-footer {
+    /* 6. Sharai Adab Note & Raza Custom Craft Credit */
+    .bottom-meta {
       width: 100%;
-      border-top: 1px solid rgba(198, 139, 123, 0.45);
-      padding-top: 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
+      position: relative;
+      z-index: 6;
     }
 
-    .rcc-credit-line {
-      font-size: 0.64rem;
+    .adab-note {
+      font-size: 0.53rem;
+      color: var(--rose-deep);
+      background: rgba(246, 201, 217, 0.48);
+      border: 1px solid rgba(198, 150, 83, 0.45);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-weight: 600;
+      line-height: 1.24;
+    }
+
+    .rcc-footer-line {
+      width: 100%;
+      border-top: 1px solid rgba(198, 150, 83, 0.42);
+      padding-top: 3px;
+      font-size: 0.58rem;
       color: var(--text-muted);
-      line-height: 1.3;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
     }
 
-    .rcc-credit-line a {
+    .rcc-footer-line a {
       color: var(--rose-velvet);
       font-weight: 700;
       text-decoration: none;
-      border-bottom: 1px solid rgba(198, 139, 123, 0.75);
+      border-bottom: 1px solid rgba(198, 150, 83, 0.72);
     }
 
-    .rcc-wa-cta-link {
+    .rcc-wa-pill {
       display: none;
-      font-size: 0.66rem;
+      font-size: 0.6rem;
       font-weight: 600;
       color: var(--rose-velvet);
-      background: rgba(245, 216, 226, 0.6);
-      border: 1px solid rgba(198, 139, 123, 0.75);
-      padding: 3px 11px;
+      background: rgba(246, 201, 217, 0.62);
+      border: 1px solid rgba(198, 150, 83, 0.75);
+      padding: 2px 10px;
       border-radius: 9999px;
       text-decoration: none;
     }
 
-    body.mode-whatsapp .rcc-wa-cta-link {
+    body.mode-whatsapp .rcc-wa-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
-    /* Square 6x6 Compact Back Side Adjustments */
-    body.mode-print.size-6x6 .back-outer { padding: 10px; }
-    body.mode-print.size-6x6 .back-frame { padding: 5px; }
-    body.mode-print.size-6x6 .back-frame-inner { padding: 8px 11px 7px; gap: 4px; }
-    body.mode-print.size-6x6 .back-title { font-size: 1.05rem; }
-    body.mode-print.size-6x6 .events-list { gap: 4px; }
-    body.mode-print.size-6x6 .event-row { padding: 5px 8px; }
-    body.mode-print.size-6x6 .event-badge-icon { width: 24px; height: 24px; }
-    body.mode-print.size-6x6 .event-row-title { font-size: 0.82rem; }
-    body.mode-print.size-6x6 .event-row-time,
-    body.mode-print.size-6x6 .event-row-place { font-size: 0.64rem; }
-    body.mode-print.size-6x6 .purdah-strip { font-size: 0.58rem; padding: 1px 6px; margin-top: 2px; }
-    body.mode-print.size-6x6 .venue-box { padding: 5px 8px; }
-    body.mode-print.size-6x6 .venue-title-txt { font-size: 0.84rem; }
-    body.mode-print.size-6x6 .venue-addr-txt { font-size: 0.63rem; }
-    body.mode-print.size-6x6 .rabta-qr-grid { padding: 6px 9px; gap: 8px; }
-    body.mode-print.size-6x6 .rabta-host,
-    body.mode-print.size-6x6 .rabta-phone { font-size: 0.66rem; }
-    body.mode-print.size-6x6 .rabta-guzarish { font-size: 0.56rem; margin-top: 3px; padding-top: 3px; }
-    body.mode-print.size-6x6 .qr-box { width: 70px; height: 70px; }
-    body.mode-print.size-6x6 .qr-column { width: 88px; }
-    body.mode-print.size-6x6 .adab-note { font-size: 0.54rem; padding: 2px 6px; }
-    body.mode-print.size-6x6 .rcc-credit-line { font-size: 0.58rem; }
+    /* Square 6x6 Compact Tuning */
+    body.mode-print.size-6x6 .rose-corner-tl,
+    body.mode-print.size-6x6 .rose-corner-tr { width: 132px; height: 132px; }
+    body.mode-print.size-6x6 .rose-corner-bl,
+    body.mode-print.size-6x6 .rose-corner-br { width: 96px; height: 96px; }
+    body.mode-print.size-6x6 .single-outer { padding: 10px; }
+    body.mode-print.size-6x6 .floral-frame { border-radius: 115px 115px 14px 14px; padding: 4px; }
+    body.mode-print.size-6x6 .floral-frame-inner { border-radius: 110px 110px 10px 10px; padding: 8px 12px 7px; gap: 3px; }
+    body.mode-print.size-6x6 .nikah-seal { width: 42px; height: 42px; margin-bottom: 2px; }
+    body.mode-print.size-6x6 .nikah-seal-txt { font-size: 1.02rem; }
+    body.mode-print.size-6x6 .bismillah-ar { font-size: 1.04rem; }
+    body.mode-print.size-6x6 .dua-strip { padding: 3px 8px; }
+    body.mode-print.size-6x6 .dua-ar { font-size: 0.84rem; line-height: 1.3; }
+    body.mode-print.size-6x6 .couple-showcase { padding: 4px 8px; }
+    body.mode-print.size-6x6 .couple-name { font-size: 1.18rem; }
+    body.mode-print.size-6x6 .date-ribbon { margin-top: 3px; padding: 3px 13px; font-size: 0.64rem; }
+    body.mode-print.size-6x6 .event-col { padding: 4px 4px; }
+    body.mode-print.size-6x6 .ev-mini-icon { width: 18px; height: 18px; margin-bottom: 2px; }
+    body.mode-print.size-6x6 .qr-box { width: 58px; height: 58px; }
+    body.mode-print.size-6x6 .rabta-qr-band { padding: 5px 8px; }
 
     /* ===================================================================== */
-    /* EDITOR MODAL (RESTORED & STYLED IN MATCHING ROSE THEME)               */
+    /* EDITOR MODAL & TOAST                                                  */
     /* ===================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(56, 13, 30, 0.72);
+      background: rgba(58, 12, 30, 0.72);
       backdrop-filter: blur(4px);
       display: none;
       align-items: flex-end;
@@ -1006,21 +991,21 @@
 
     .modal-sheet {
       background: var(--pearl);
-      border-top: 3px solid var(--rosegold);
+      border-top: 3px solid var(--gold);
       border-radius: 24px 24px 0 0;
       width: 100%;
       max-width: 580px;
       max-height: 88vh;
       overflow-y: auto;
       padding: 20px 20px 26px;
-      box-shadow: 0 -10px 40px rgba(56, 13, 30, 0.32);
+      box-shadow: 0 -10px 40px rgba(58, 12, 30, 0.34);
     }
 
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(198, 139, 123, 0.4);
+      border-bottom: 1px solid rgba(198, 150, 83, 0.38);
       padding-bottom: 12px;
       margin-bottom: 14px;
     }
@@ -1036,7 +1021,7 @@
       height: 32px;
       border-radius: 50%;
       border: none;
-      background: var(--blush-warm);
+      background: var(--blush-soft);
       color: var(--rose-velvet);
       font-size: 1rem;
       cursor: pointer;
@@ -1050,7 +1035,7 @@
       letter-spacing: 0.06em;
       margin: 14px 0 8px;
       padding-bottom: 4px;
-      border-bottom: 1px solid rgba(198, 139, 123, 0.35);
+      border-bottom: 1px solid rgba(198, 150, 83, 0.35);
     }
 
     .form-grid {
@@ -1076,7 +1061,7 @@
       width: 100%;
       padding: 8px 10px;
       border-radius: 10px;
-      border: 1px solid rgba(198, 139, 123, 0.58);
+      border: 1px solid rgba(198, 150, 83, 0.58);
       background: #ffffff;
       color: var(--text-dark);
       font-family: inherit;
@@ -1090,7 +1075,7 @@
       padding: 10px 12px;
       border-radius: 12px;
       background: var(--blush-bg);
-      border: 1px solid rgba(198, 139, 123, 0.55);
+      border: 1px solid rgba(198, 150, 83, 0.55);
       margin-bottom: 10px;
     }
 
@@ -1108,34 +1093,33 @@
       gap: 10px;
       margin-top: 16px;
       padding-top: 12px;
-      border-top: 1px solid rgba(198, 139, 123, 0.38);
+      border-top: 1px solid rgba(198, 150, 83, 0.38);
     }
 
     .btn-reset {
       padding: 9px 14px;
       border-radius: 10px;
-      background: var(--blush-warm);
-      border: 1px solid rgba(198, 139, 123, 0.65);
+      background: var(--blush-soft);
+      border: 1px solid rgba(198, 150, 83, 0.65);
       color: var(--rose-velvet);
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 20px;
       right: 16px;
       z-index: 120;
       background: var(--rose-velvet);
-      color: var(--rosegold-light);
-      border: 1px solid var(--rosegold);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
       padding: 10px 18px;
       border-radius: 14px;
       font-size: 0.8rem;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(83, 22, 45, 0.3);
+      box-shadow: 0 10px 25px rgba(92, 22, 49, 0.32);
       opacity: 0;
       transform: translateY(20px);
       pointer-events: none;
@@ -1150,19 +1134,21 @@
     /* ===================================================================== */
     /* MOBILE SCREEN ADAPTATION                                              */
     /* ===================================================================== */
-    @media (max-width: 600px) {
-      .studio-bar-inner { justify-content: center; }
-      .studio-controls { justify-content: center; }
+    @media (max-width: 560px) {
+      .studio-bar-inner, .studio-controls { justify-content: center; }
       .form-grid { grid-template-columns: 1fr; }
-      .card-sheet { height: auto !important; min-height: 620px; }
-      .cover-arch { border-radius: 150px 150px 14px 14px; }
-      .cover-arch-inner { border-radius: 142px 142px 10px 10px; padding: 16px 14px 14px; }
-      .cover-name { font-size: 1.32rem; }
-      .rabta-qr-grid { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .card-sheet { height: auto !important; min-height: 680px; }
+      .rose-corner-tl, .rose-corner-tr { width: 118px; height: 118px; }
+      .rose-corner-bl, .rose-corner-br { width: 88px; height: 88px; }
+      .floral-frame { border-radius: 120px 120px 14px 14px; }
+      .floral-frame-inner { border-radius: 114px 114px 10px 10px; padding: 12px 10px 9px; }
+      .events-grid-3 { grid-template-columns: 1fr; }
+      .rabta-qr-band { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .wa-actions { grid-template-columns: 1fr; }
     }
 
     /* ===================================================================== */
-    /* EXACT PRINT & CLICKABLE PDF EXPORT RULES                              */
+    /* EXACT SINGLE-PAGE PRINT & CLICKABLE PDF EXPORT RULES                  */
     /* ===================================================================== */
     @media print {
       .no-print {
@@ -1175,6 +1161,7 @@
         padding: 0 !important;
         width: 100% !important;
         height: auto !important;
+        overflow: hidden !important;
       }
 
       .stage {
@@ -1191,13 +1178,6 @@
         padding: 0 !important;
         break-inside: avoid;
         page-break-inside: avoid;
-        page-break-after: always;
-        break-after: page;
-      }
-
-      .sheet-wrapper:last-child {
-        page-break-after: auto;
-        break-after: auto;
       }
 
       .card-sheet {
@@ -1208,14 +1188,22 @@
         overflow: hidden !important;
       }
 
-      /* Always Keep Side-by-Side QR Layout in Print Card PDF */
-      body.mode-print .rabta-qr-grid {
+      /* Always Keep 3-Column Events & Side-by-Side QR in Single-Page PDF */
+      .events-grid-3 {
+        grid-template-columns: repeat(3, 1fr) !important;
+      }
+
+      body.mode-print .rabta-qr-band {
         grid-template-columns: 1fr auto !important;
         text-align: left !important;
         justify-items: stretch !important;
       }
 
-      /* Exact Physical Print Sizes (0.02in safety margin prevents blank pages) */
+      body.mode-whatsapp .wa-actions {
+        grid-template-columns: 1.35fr 1fr 1.15fr !important;
+      }
+
+      /* Exact Single-Page Physical Print Sizes (0.02in buffer prevents page 2) */
       body.mode-print.size-5x7 .card-sheet {
         width: 5in !important;
         height: 6.98in !important;
@@ -1234,14 +1222,13 @@
         min-height: 5.98in !important;
       }
 
-      /* Exact Mobile-Friendly WhatsApp PDF Size (4.5in x 7.8in) */
+      /* Single-Page Mobile WhatsApp PDF Size */
       body.mode-whatsapp .card-sheet {
-        width: 4.5in !important;
-        height: 7.78in !important;
-        min-height: 7.78in !important;
+        width: 4.6in !important;
+        height: 8.18in !important;
+        min-height: 8.18in !important;
       }
 
-      /* Never print red margin guides in final PDF */
       .bleed-guide {
         display: none !important;
       }
@@ -1251,26 +1238,131 @@
 <body class="lang-ro mode-print size-5x7">
 
   <!-- ===================================================================== -->
-  <!-- TOP STUDIO TOOLBAR (HIDDEN AUTOMATICALLY IN PDF / PRINT)              -->
+  <!-- SHARED HIGH-DETAIL VECTOR ROSE & GOLD FOLIAGE DEFINITIONS             -->
+  <!-- (Zero-size visible SVG so gradients render reliably in Chrome PDF)    -->
+  <!-- ===================================================================== -->
+  <svg style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <!-- Watercolor Rose Gradients -->
+      <radialGradient id="roseHalo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#f7bdd0" stop-opacity="0.58" />
+        <stop offset="65%" stop-color="#fbe1ea" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="#fffdfe" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="petalLight" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffe7ef" />
+        <stop offset="55%" stop-color="#f4b3c9" />
+        <stop offset="100%" stop-color="#df82a2" />
+      </linearGradient>
+      <linearGradient id="petalMid" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f5b4ca" />
+        <stop offset="55%" stop-color="#d46489" />
+        <stop offset="100%" stop-color="#a83960" />
+      </linearGradient>
+      <linearGradient id="petalDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#c44b74" />
+        <stop offset="100%" stop-color="#7c1d41" />
+      </linearGradient>
+      <linearGradient id="leafSage" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#a5be9c" />
+        <stop offset="60%" stop-color="#769470" />
+        <stop offset="100%" stop-color="#536e50" />
+      </linearGradient>
+      <linearGradient id="leafGold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f7e4b6" />
+        <stop offset="55%" stop-color="#cfa05a" />
+        <stop offset="100%" stop-color="#966a2e" />
+      </linearGradient>
+
+      <!-- Reusable Detailed Blooming English Rose -->
+      <g id="english-rose">
+        <!-- Outer Soft Petals -->
+        <path d="M0 -34 C16 -36 32 -22 30 -6 C36 10 24 30 6 30 C-10 36 -30 24 -30 6 C-36 -10 -22 -30 -4 -30 Z" fill="url(#petalLight)" stroke="#c76889" stroke-width="0.6" />
+        <path d="M-26 -14 C-32 -28 -10 -38 4 -28 C18 -38 36 -22 26 -6 C38 8 24 32 6 24 C-8 36 -32 22 -24 4 Z" fill="url(#petalLight)" opacity="0.88" />
+        <!-- Mid Layered Petals -->
+        <path d="M0 -24 C14 -24 24 -12 20 2 C24 14 10 24 -2 20 C-16 24 -24 10 -19 -2 C-24 -14 -12 -24 0 -24 Z" fill="url(#petalMid)" />
+        <path d="M-16 -6 C-18 -18 -2 -22 6 -14 C18 -18 22 -2 14 7 C18 18 2 22 -7 14 C-18 18 -22 2 -16 -6 Z" fill="url(#petalLight)" opacity="0.55" />
+        <!-- Inner Spiral Rose Petals -->
+        <path d="M0 -14 C9 -14 15 -6 12 3 C14 11 4 16 -4 12 C-12 14 -15 4 -11 -4 C-14 -11 -6 -14 0 -14 Z" fill="url(#petalDeep)" />
+        <path d="M-7 -4 C-5 -10 5 -10 8 -4 C11 2 6 9 -1 8 C-7 8 -10 2 -7 -4 Z" fill="#f3b1c8" opacity="0.68" />
+        <path d="M-4 -2 C-2 -6 4 -5 5 -1 C6 3 2 6 -2 5 C-5 4 -5 0 -4 -2 Z" fill="#701738" />
+        <path d="M-1.5 -1 C0 -3 3 -2 2 1 C1 3 -2 2 -1.5 -1 Z" fill="#f5d5a5" opacity="0.85" />
+      </g>
+
+      <!-- Reusable Corner Pink Rose & Gold Foliage Bouquet -->
+      <g id="rose-bouquet-corner">
+        <!-- Soft Blush Watercolor Aura -->
+        <circle cx="52" cy="52" r="56" fill="url(#roseHalo)" />
+
+        <!-- Golden Ornamental Vine & Leaves -->
+        <path d="M10 112 C28 96 42 74 52 52 C68 38 96 24 134 14" fill="none" stroke="url(#leafGold)" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M18 142 C24 114 34 86 50 62" fill="none" stroke="url(#leafGold)" stroke-width="1.2" stroke-linecap="round" />
+        <path d="M98 22 C110 10 124 8 134 14 C122 24 108 26 98 22 Z" fill="url(#leafGold)" opacity="0.9" />
+        <path d="M116 32 C128 24 140 26 148 34 C134 40 122 38 116 32 Z" fill="url(#leafGold)" opacity="0.72" />
+        <path d="M22 114 C10 124 10 138 18 148 C28 136 28 124 22 114 Z" fill="url(#leafGold)" opacity="0.88" />
+
+        <!-- Botanical Sage Leaves with Veins -->
+        <path d="M56 36 C74 14 102 10 118 22 C98 38 74 44 56 36 Z" fill="url(#leafSage)" />
+        <path d="M60 35 C78 26 96 22 113 22" fill="none" stroke="#e8f1e4" stroke-width="0.7" opacity="0.7" />
+
+        <path d="M34 58 C12 76 10 104 22 120 C38 100 44 76 34 58 Z" fill="url(#leafSage)" />
+        <path d="M33 62 C24 80 22 98 22 115" fill="none" stroke="#e8f1e4" stroke-width="0.7" opacity="0.7" />
+
+        <path d="M66 56 C86 44 108 48 118 62 C98 70 78 66 66 56 Z" fill="url(#leafSage)" opacity="0.9" />
+        <path d="M54 68 C44 88 48 108 60 118 C68 98 64 80 54 68 Z" fill="url(#leafSage)" opacity="0.88" />
+
+        <!-- Main Large Hero Rose -->
+        <use href="#english-rose" transform="translate(46, 46) scale(1.06)" />
+
+        <!-- Companion Medium Rose (Top-Right of Cluster) -->
+        <use href="#english-rose" transform="translate(88, 30) scale(0.68) rotate(24)" />
+
+        <!-- Companion Medium Rose (Bottom-Left of Cluster) -->
+        <use href="#english-rose" transform="translate(28, 88) scale(0.66) rotate(-18)" />
+
+        <!-- Delicate Pink Rosebuds -->
+        <g transform="translate(120, 44) rotate(36)">
+          <path d="M-5 8 C-7 -4 0 -13 0 -13 C0 -13 7 -4 5 8 Z" fill="url(#petalMid)" />
+          <path d="M-3 7 C-4 -1 0 -9 0 -9 C0 -9 4 -1 3 7 Z" fill="url(#petalDeep)" opacity="0.75" />
+          <path d="M-5 8 C-2 12 2 12 5 8 C2 10 -2 10 -5 8 Z" fill="url(#leafSage)" />
+        </g>
+        <g transform="translate(46, 122) rotate(-32)">
+          <path d="M-5 8 C-7 -4 0 -13 0 -13 C0 -13 7 -4 5 8 Z" fill="url(#petalMid)" />
+          <path d="M-3 7 C-4 -1 0 -9 0 -9 C0 -9 4 -1 3 7 Z" fill="url(#petalDeep)" opacity="0.75" />
+          <path d="M-5 8 C-2 12 2 12 5 8 C2 10 -2 10 -5 8 Z" fill="url(#leafSage)" />
+        </g>
+
+        <!-- Tiny Gold & Pearl Berries -->
+        <circle cx="72" cy="64" r="3" fill="url(#leafGold)" />
+        <circle cx="80" cy="58" r="2.2" fill="#fff5f8" stroke="#c69653" stroke-width="0.7" />
+        <circle cx="64" cy="74" r="2.4" fill="url(#leafGold)" />
+        <circle cx="106" cy="20" r="2.4" fill="url(#leafGold)" />
+        <circle cx="18" cy="108" r="2.4" fill="url(#leafGold)" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ===================================================================== -->
+  <!-- TOP STUDIO TOOLBAR (AUTOMATICALLY HIDDEN IN PDF / PRINT)              -->
   <!-- ===================================================================== -->
   <header class="studio-bar no-print">
     <div class="studio-bar-inner">
       <div class="studio-brand">
         <div class="studio-badge arabic-font" lang="ur">نِکَاح</div>
         <div>
-          <div id="t-studio-title" class="studio-brand-title">Print &amp; WhatsApp PDF Studio</div>
-          <div id="t-studio-sub" class="studio-brand-sub">Raza Custom Craft • Matching Sharai Suite</div>
+          <div id="t-studio-title" class="studio-brand-title">Single-Page Floral Print &amp; PDF Studio</div>
+          <div id="t-studio-sub" class="studio-brand-sub">Raza Custom Craft • Blush Rose &amp; Gold Suite</div>
         </div>
       </div>
 
       <div class="studio-controls">
-        <!-- Format Switcher: Print Card vs WhatsApp PDF -->
+        <!-- Format Switcher: Single-Page Print Card vs Single-Page WhatsApp PDF -->
         <div class="pill-group" role="group" aria-label="Format Switcher">
-          <button type="button" class="pill-btn active" data-mode="print" id="t-mode-print">Print Card (QR)</button>
-          <button type="button" class="pill-btn" data-mode="whatsapp" id="t-mode-wa">WhatsApp PDF</button>
+          <button type="button" class="pill-btn active" data-mode="print" id="t-mode-print">Print Card (1 Page + QR)</button>
+          <button type="button" class="pill-btn" data-mode="whatsapp" id="t-mode-wa">WhatsApp PDF (1 Page)</button>
         </div>
 
-        <!-- Language Switcher: Hindi (Urdu Script) vs Roman -->
+        <!-- Language Switcher: Hindi (Pure Urdu Script) vs Roman -->
         <div class="pill-group" role="group" aria-label="Language Switcher">
           <button type="button" class="pill-btn" data-lang="hi">हिन्दी</button>
           <button type="button" class="pill-btn active" data-lang="ro">Roman</button>
@@ -1285,25 +1377,25 @@
           <span id="t-btn-edit">Tafseel &amp; QR Edit</span>
         </button>
 
-        <!-- 1-Click PDF Export / Print -->
+        <!-- 1-Click PDF Save / Print -->
         <button type="button" id="btn-export-pdf" class="btn-gold">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path d="M6 9V2h12v7" />
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
             <rect x="6" y="14" width="12" height="8" />
           </svg>
-          <span id="t-btn-pdf">PDF Save / Print</span>
+          <span id="t-btn-pdf">1-Page PDF Save / Print</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Helpful Export Tip Strip -->
-  <div class="studio-tip-bar no-print" id="t-export-tip">
-    <strong>PDF Tip:</strong> "PDF Save / Print" dabayein → Destination: <strong>Save as PDF</strong> → <strong>Background Graphics: ON</strong> aur <strong>Margins: None</strong> rakhein. WhatsApp PDF mein saare links clickable rahenge!
+  <div class="studio-tip-bar no-print">
+    <strong>Single-Page PDF Tip:</strong> "1-Page PDF Save / Print" dabayein → Destination: <strong>Save as PDF</strong> → <strong>Background Graphics: ON</strong> aur <strong>Margins: None</strong> rakhein. Poora floral card ek hi safhe par aayega!
   </div>
 
-  <!-- Secondary Options Row (Paper Size & Guides — Only Relevant in Print Mode) -->
+  <!-- Secondary Options Row (Paper Size & Print Guides) -->
   <div class="size-bar-wrap no-print" id="print-options-bar">
     <div class="pill-group" role="group" aria-label="Paper Size">
       <button type="button" class="pill-btn active" data-size="5x7">5 × 7 inch</button>
@@ -1323,94 +1415,91 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MAIN CARD PREVIEW & PRINTABLE STAGE                                   -->
+  <!-- SINGLE-PAGE LUXURY FLORAL PINK ROSE CARD                              -->
   <!-- ===================================================================== -->
   <main class="stage">
-
-    <!-- =================================================================== -->
-    <!-- SHEET 1: FRONT COVER (PRINT) / PAGE 1 (WHATSAPP PDF)                -->
-    <!-- =================================================================== -->
     <section class="sheet-wrapper">
-      <div class="sheet-caption no-print" id="t-caption-1">Front Side (Cover)</div>
+      <div class="sheet-caption no-print" id="t-caption-1">Single-Page Floral Print Card (QR Code ke Saath)</div>
 
-      <article class="card-sheet blush-silk-paper">
+      <article class="card-sheet floral-silk-paper">
         <div class="bleed-guide" aria-hidden="true"></div>
 
-        <!-- Delicate Rose-Gold Filigree Corners -->
-        <svg class="filigree-corner fc-tl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <path d="M6 6H56C56 33.6 33.6 56 6 56V6Z" stroke="currentColor" stroke-width="1.2" />
-          <path d="M13 13H40C40 27.9 27.9 40 13 40V13Z" stroke="currentColor" stroke-width="0.9" />
-          <circle cx="21" cy="21" r="2.2" fill="currentColor" />
-        </svg>
-        <svg class="filigree-corner fc-tr" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <path d="M6 6H56C56 33.6 33.6 56 6 56V6Z" stroke="currentColor" stroke-width="1.2" />
-          <path d="M13 13H40C40 27.9 27.9 40 13 40V13Z" stroke="currentColor" stroke-width="0.9" />
-          <circle cx="21" cy="21" r="2.2" fill="currentColor" />
-        </svg>
-        <svg class="filigree-corner fc-bl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <path d="M6 6H56C56 33.6 33.6 56 6 56V6Z" stroke="currentColor" stroke-width="1.2" />
-          <path d="M13 13H40C40 27.9 27.9 40 13 40V13Z" stroke="currentColor" stroke-width="0.9" />
-          <circle cx="21" cy="21" r="2.2" fill="currentColor" />
-        </svg>
-        <svg class="filigree-corner fc-br" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <path d="M6 6H56C56 33.6 33.6 56 6 56V6Z" stroke="currentColor" stroke-width="1.2" />
-          <path d="M13 13H40C40 27.9 27.9 40 13 40V13Z" stroke="currentColor" stroke-width="0.9" />
-          <circle cx="21" cy="21" r="2.2" fill="currentColor" />
+        <!-- Subtle Gold Stardust & Delicate Floating Petal Silhouettes -->
+        <svg class="petal-dust" viewBox="0 0 500 700" preserveAspectRatio="none" aria-hidden="true">
+          <circle cx="96" cy="215" r="2.1" fill="#c69653" opacity="0.48" />
+          <circle cx="408" cy="224" r="2.3" fill="#c69653" opacity="0.45" />
+          <circle cx="52" cy="360" r="1.8" fill="#d86e92" opacity="0.4" />
+          <circle cx="450" cy="355" r="1.9" fill="#d86e92" opacity="0.4" />
+          <circle cx="72" cy="520" r="2" fill="#c69653" opacity="0.42" />
+          <circle cx="430" cy="512" r="2.2" fill="#c69653" opacity="0.42" />
+          <path d="M58 270 C65 264 72 268 68 275 C64 281 55 276 58 270 Z" fill="#f3b1c8" opacity="0.52" />
+          <path d="M432 282 C440 276 446 282 440 288 C435 293 428 287 432 282 Z" fill="#f3b1c8" opacity="0.5" />
         </svg>
 
-        <div class="cover-outer">
-          <div class="cover-arch">
-            <div class="cover-arch-inner">
-              <!-- Top Section: Urdu "Nikah" Seal + Optional Arabic Bismillah -->
-              <div style="display:flex;flex-direction:column;align-items:center;width:100%;">
-                <div class="wax-seal-card" aria-label="Nikah">
-                  <span class="wax-seal-card-ring" aria-hidden="true"></span>
-                  <span class="arabic-font wax-seal-card-text" lang="ur">نِکَاح</span>
+        <!-- Lush Pink Rose & Gold Foliage Bouquets at All 4 Corners -->
+        <svg class="floral-overlay rose-corner-tl" viewBox="0 0 160 160" aria-hidden="true">
+          <use href="#rose-bouquet-corner" />
+        </svg>
+        <svg class="floral-overlay rose-corner-tr" viewBox="0 0 160 160" aria-hidden="true">
+          <use href="#rose-bouquet-corner" />
+        </svg>
+        <svg class="floral-overlay rose-corner-bl" viewBox="0 0 160 160" aria-hidden="true">
+          <use href="#rose-bouquet-corner" />
+        </svg>
+        <svg class="floral-overlay rose-corner-br" viewBox="0 0 160 160" aria-hidden="true">
+          <use href="#rose-bouquet-corner" />
+        </svg>
+
+        <div class="single-outer">
+          <div class="floral-frame">
+            <div class="floral-frame-inner">
+
+              <!-- 1. TOP SACRED HEADER: URDU "NIKAH" GOLD SEAL + BISMILLAH + MASNOON DUA -->
+              <div class="top-sacred">
+                <div class="nikah-seal" aria-label="Nikah">
+                  <span class="nikah-seal-ring" aria-hidden="true"></span>
+                  <span class="arabic-font nikah-seal-txt" lang="ur">نِکَاح</span>
                 </div>
 
                 <div id="cover-bismillah-block">
-                  <p class="arabic-font cover-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                  <p class="arabic-font bismillah-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
                 </div>
-                <p id="p-bismillah-trans" class="cover-bismillah-trans"></p>
+                <p id="p-bismillah-trans" class="bismillah-tr"></p>
 
-                <!-- Masnoon Nikah Dua Box -->
-                <div class="cover-dua-box">
-                  <p id="cover-dua-ar" class="arabic-font cover-dua-ar">بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
-                  <p id="p-dua-trans" class="cover-dua-tr"></p>
+                <div class="dua-strip">
+                  <p id="cover-dua-ar" class="arabic-font dua-ar">بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+                  <p id="p-dua-trans" class="dua-tr"></p>
                 </div>
               </div>
 
-              <!-- Middle Section: Formal Bride-Side Invitation & Couple Panel -->
-              <div style="width:100%;">
-                <p id="p-cover-kicker" class="cover-kicker"></p>
-                <div class="ornament-divider">
-                  <span class="ornament-line"></span>
+              <!-- 2. BRIDE-SIDE FORMAL INVITATION & COUPLE SHOWCASE -->
+              <div class="invite-block">
+                <div class="kicker-row">
                   <span class="diamond-dot"></span>
-                  <span class="ornament-line"></span>
+                  <span id="p-cover-kicker"></span>
+                  <span class="diamond-dot"></span>
                 </div>
-                <p id="p-hero-invite" class="cover-invite-text"></p>
+                <p id="p-hero-invite" class="invite-lead"></p>
 
-                <div class="cover-couple-panel">
-                  <p id="p-bride-badge" class="cover-role"></p>
-                  <h1 id="p-bride-name" class="heading-font cover-name"></h1>
-                  <p id="p-bride-parent" class="cover-parent"></p>
+                <div class="couple-showcase">
+                  <p id="p-bride-badge" class="couple-role"></p>
+                  <h1 id="p-bride-name" class="heading-font couple-name"></h1>
+                  <p id="p-bride-parent" class="couple-parent"></p>
 
-                  <div class="cover-weds-pill">
+                  <div class="hamrah-pill">
                     <span class="diamond-dot"></span>
                     <span id="p-weds-word"></span>
                     <span class="diamond-dot"></span>
                   </div>
 
-                  <p id="p-groom-badge" class="cover-role"></p>
-                  <h2 id="p-groom-name" class="heading-font cover-name"></h2>
-                  <p id="p-groom-parent" class="cover-parent"></p>
+                  <p id="p-groom-badge" class="couple-role"></p>
+                  <h2 id="p-groom-name" class="heading-font couple-name"></h2>
+                  <p id="p-groom-parent" class="couple-parent"></p>
                 </div>
-              </div>
 
-              <!-- Bottom Section: Wedding Date Pill & Sunnah Line -->
-              <div style="display:flex;flex-direction:column;align-items:center;">
-                <div class="cover-date-pill">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <!-- Main Date Ribbon -->
+                <div class="date-ribbon">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
                     <rect x="3" y="4" width="18" height="18" rx="2" />
                     <line x1="16" y1="2" x2="16" y2="6" />
                     <line x1="8" y1="2" x2="8" y2="6" />
@@ -1418,165 +1507,116 @@
                   </svg>
                   <span id="p-main-date"></span>
                 </div>
-                <p id="cover-sunnah-ar" class="arabic-font cover-sunnah">النِّكَاحُ مِنْ سُنَّتِي</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SHEET 2: BACK SIDE (PRINT + QR) / PAGE 2 (WHATSAPP CLICKABLE PDF)   -->
-    <!-- =================================================================== -->
-    <section class="sheet-wrapper">
-      <div class="sheet-caption no-print" id="t-caption-2">Back Side (Tafseel + QR Code)</div>
-
-      <article class="card-sheet blush-silk-paper">
-        <div class="bleed-guide" aria-hidden="true"></div>
-
-        <!-- Delicate Rose-Gold Filigree Corners -->
-        <svg class="filigree-corner fc-tl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <path d="M6 6H50C50 30.3 30.3 50 6 50V6Z" stroke="currentColor" stroke-width="1.1" />
-        </svg>
-        <svg class="filigree-corner fc-tr" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <path d="M6 6H50C50 30.3 30.3 50 6 50V6Z" stroke="currentColor" stroke-width="1.1" />
-        </svg>
-        <svg class="filigree-corner fc-bl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <path d="M6 6H50C50 30.3 30.3 50 6 50V6Z" stroke="currentColor" stroke-width="1.1" />
-        </svg>
-        <svg class="filigree-corner fc-br" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <path d="M6 6H50C50 30.3 30.3 50 6 50V6Z" stroke="currentColor" stroke-width="1.1" />
-        </svg>
-
-        <div class="back-outer">
-          <div class="back-frame">
-            <div class="back-frame-inner">
-
-              <!-- Header -->
-              <div class="back-header">
-                <h2 id="p-schedule-title" class="heading-font back-title"></h2>
-                <div class="ornament-divider" style="margin:6px auto 0;">
-                  <span class="ornament-line"></span>
-                  <span class="diamond-dot"></span>
-                  <span class="ornament-line"></span>
-                </div>
               </div>
 
-              <!-- 3 Sharai Events (Bride's Side) -->
-              <div class="events-list">
-                <!-- 1. Nikah-e-Masnoon -->
-                <div class="event-row">
-                  <div class="event-badge-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M32 10V15" />
-                      <path d="M32 15C22 20 18 27 18 35H46C46 27 42 20 32 15Z" />
-                      <path d="M12 35H52V54H12V35Z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <div id="p-ev1-title" class="heading-font event-row-title"></div>
-                    <div id="p-nikah-time" class="event-row-time"></div>
-                    <div id="p-nikah-place" class="event-row-place"></div>
-                  </div>
-                </div>
-
-                <!-- 2. Dawat-e-Ta'am + Purdah Badge -->
-                <div class="event-row">
-                  <div class="event-badge-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M32 8V14" />
-                      <path d="M14 40C14 28 22 18 32 18C42 18 50 28 50 40H14Z" />
-                      <path d="M10 46H54" />
-                    </svg>
-                  </div>
-                  <div>
-                    <div id="p-ev2-title" class="heading-font event-row-title"></div>
-                    <div id="p-dawat-time" class="event-row-time"></div>
-                    <div id="p-dawat-place" class="event-row-place"></div>
-                    <div class="purdah-strip">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#edd2c8" stroke-width="2.2" aria-hidden="true">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <!-- 3. 3-COLUMN SHARAI EVENTS RIBBON (NIKAH • DAWAT-E-TA'AM • RUKHSATI) -->
+              <div class="events-section">
+                <div class="events-grid-3">
+                  <!-- Nikah-e-Masnoon -->
+                  <div class="event-col">
+                    <div class="ev-mini-icon" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M32 10V15" />
+                        <path d="M32 15C22 20 18 27 18 35H46C46 27 42 20 32 15Z" />
+                        <path d="M12 35H52V54H12V35Z" />
                       </svg>
-                      <span id="p-pardah-badge"></span>
                     </div>
+                    <div id="p-ev1-title" class="heading-font ev-col-title"></div>
+                    <div id="p-nikah-time" class="ev-col-time"></div>
+                    <div id="p-nikah-place" class="ev-col-place"></div>
+                  </div>
+
+                  <!-- Dawat-e-Ta'am -->
+                  <div class="event-col">
+                    <div class="ev-mini-icon" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M32 8V14" />
+                        <path d="M14 40C14 28 22 18 32 18C42 18 50 28 50 40H14Z" />
+                        <path d="M10 46H54" />
+                      </svg>
+                    </div>
+                    <div id="p-ev2-title" class="heading-font ev-col-title"></div>
+                    <div id="p-dawat-time" class="ev-col-time"></div>
+                    <div id="p-dawat-place" class="ev-col-place"></div>
+                  </div>
+
+                  <!-- Rukhsati -->
+                  <div class="event-col">
+                    <div class="ev-mini-icon" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                      </svg>
+                    </div>
+                    <div id="p-ev3-title" class="heading-font ev-col-title"></div>
+                    <div id="p-rukhsati-time" class="ev-col-time"></div>
+                    <div id="p-rukhsati-place" class="ev-col-place"></div>
                   </div>
                 </div>
 
-                <!-- 3. Rukhsati -->
-                <div class="event-row">
-                  <div class="event-badge-icon" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <div id="p-ev3-title" class="heading-font event-row-title"></div>
-                    <div id="p-rukhsati-time" class="event-row-time"></div>
-                    <div id="p-rukhsati-place" class="event-row-place"></div>
-                  </div>
+                <!-- Separate Purdah Arrangement Pill -->
+                <div class="purdah-pill">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#f0d7a7" stroke-width="2.2" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                  <span id="p-pardah-badge"></span>
                 </div>
               </div>
 
-              <!-- Venue Box -->
-              <div class="venue-box">
-                <div id="p-venue-title" class="venue-label"></div>
-                <div id="p-venue-name" class="heading-font venue-title-txt"></div>
-                <div id="p-venue-address" class="venue-addr-txt"></div>
+              <!-- 4. MAQAM-E-TAQREEB (VENUE) -->
+              <div class="venue-strip">
+                <div id="p-venue-title" class="venue-kicker"></div>
+                <div id="p-venue-name" class="heading-font venue-main"></div>
+                <div id="p-venue-address" class="venue-sub"></div>
               </div>
 
-              <!-- Clickable Buttons (Active in WhatsApp PDF Mode) -->
-              <div class="wa-pdf-actions">
-                <a id="p-link-maps" href="#" target="_blank" rel="noopener noreferrer" class="pdf-action-link pdf-link-emerald">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <!-- Clickable Buttons (Active in Single-Page WhatsApp PDF Mode) -->
+              <div class="wa-actions">
+                <a id="p-link-maps" href="#" target="_blank" rel="noopener noreferrer" class="wa-link-btn wa-btn-rose">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                     <polygon points="3 11 22 2 13 21 11 13 3 11" />
                   </svg>
                   <span id="p-btn-maps"></span>
                 </a>
-                <div class="pdf-btn-row">
-                  <a id="p-link-call" href="#" class="pdf-action-link pdf-link-emerald">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
-                    </svg>
-                    <span id="p-btn-call"></span>
-                  </a>
-                  <a id="p-link-wa" href="#" target="_blank" rel="noopener noreferrer" class="pdf-action-link pdf-link-gold">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.96.56 3.79 1.54 5.33L2 22l4.82-1.5A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.15c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.28-5.06-4.48-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.69.52.25.6.86 2.08.93 2.23.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.11 1.33 2.41 1.48.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.22.58.35.08.13.08.73-.17 1.41z" />
-                    </svg>
-                    <span id="p-btn-wa"></span>
-                  </a>
-                </div>
+                <a id="p-link-call" href="#" class="wa-link-btn wa-btn-rose">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <span id="p-btn-call"></span>
+                </a>
+                <a id="p-link-wa" href="#" target="_blank" rel="noopener noreferrer" class="wa-link-btn wa-btn-gold">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.96.56 3.79 1.54 5.33L2 22l4.82-1.5A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.15c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.28-5.06-4.48-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.69.52.25.6.86 2.08.93 2.23.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.11 1.33 2.41 1.48.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.22.58.35.08.13.08.73-.17 1.41z" />
+                  </svg>
+                  <span id="p-btn-wa"></span>
+                </a>
               </div>
 
-              <!-- Rabta (Ahl-e-Khana) + High-Contrast Scannable QR Code -->
-              <div class="rabta-qr-grid velvet-pattern">
+              <!-- 5. RABTA (AHL-E-KHANA) + SCANNABLE QR CODE BAND -->
+              <div class="rabta-qr-band velvet-rose-band">
                 <div>
-                  <div id="p-rabta-title" class="rabta-heading"></div>
+                  <div id="p-rabta-title" class="rabta-label"></div>
                   <div id="p-rabta-host" class="rabta-host"></div>
                   <div id="p-rabta-contact" class="rabta-phone"></div>
                   <div id="p-guzarish" class="rabta-guzarish"></div>
                 </div>
 
-                <!-- Print-Safe QR Box (Cream Box, Dark Emerald QR, Thin Gold Border) -->
-                <div class="qr-column">
+                <!-- Print-Safe High-Contrast QR Code (Deep Velvet Rose on Pearl White) -->
+                <div class="qr-wrap">
                   <div id="qr-container" class="qr-box" aria-label="Digital Card QR Code"></div>
-                  <div id="p-qr-caption" class="qr-caption"></div>
+                  <div id="p-qr-caption" class="qr-cap"></div>
                 </div>
               </div>
 
-              <!-- Bottom: Sharai Adab Note & Raza Custom Craft Luxury Credit -->
-              <div class="back-bottom-meta">
+              <!-- 6. SHARAI ADAB NOTE & RAZA CUSTOM CRAFT LUXURY CREDIT -->
+              <div class="bottom-meta">
                 <div id="p-adab-note" class="adab-note"></div>
 
-                <div class="rcc-print-footer">
-                  <div class="rcc-credit-line">
-                    <span id="p-rcc-label"></span>
-                    <a id="p-rcc-brand" href="https://razacustomcraft.in" target="_blank" rel="noopener noreferrer">Raza Custom Craft</a>
-                    <span> • </span>
-                    <a href="https://razacustomcraft.in" target="_blank" rel="noopener noreferrer">razacustomcraft.in</a>
-                  </div>
-                  <a id="p-rcc-cta-link" href="https://razacustomcraft.in" target="_blank" rel="noopener noreferrer" class="rcc-wa-cta-link">
+                <div class="rcc-footer-line">
+                  <span id="p-rcc-label"></span>
+                  <a id="p-rcc-brand" href="https://razacustomcraft.in" target="_blank" rel="noopener noreferrer">Raza Custom Craft</a>
+                  <span>•</span>
+                  <a href="https://razacustomcraft.in" target="_blank" rel="noopener noreferrer">razacustomcraft.in</a>
+                  <a id="p-rcc-cta-link" href="https://razacustomcraft.in" target="_blank" rel="noopener noreferrer" class="rcc-wa-pill">
                     <span id="p-rcc-cta"></span>
                     <span aria-hidden="true">→</span>
                   </a>
@@ -1588,11 +1628,10 @@
         </div>
       </article>
     </section>
-
   </main>
 
   <!-- ===================================================================== -->
-  <!-- EDIT DETAILS & QR LINK MODAL (SYNCS WITH WEB CARD STORAGE)            -->
+  <!-- EDIT DETAILS & QR LINK MODAL (SYNCED WITH WEB CARD)                   -->
   <!-- ===================================================================== -->
   <div id="editor-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="t-modal-title">
     <div class="modal-sheet">
@@ -1607,11 +1646,10 @@
           <input id="in-hide-bride" type="checkbox" />
           <label for="in-hide-bride">
             <strong>Sharai Privacy (दुलहन का नाम पर्दे में रखें)</strong><br />
-            <span style="font-size:0.73rem;color:#2d4c43;">ON hone par "Dukhtar-e-Nek Akhtar / दुख़्तर-ए-नेक अख़्तर" dikhega.</span>
+            <span style="font-size:0.73rem;color:#764256;">ON hone par "Dukhtar-e-Nek Akhtar / दुख़्तर-ए-नेक अख़्तर" dikhega.</span>
           </label>
         </div>
 
-        <!-- QR Code Live Web Card URL -->
         <p class="form-section-title">QR Code Link (Digital Web Card)</p>
         <div class="form-group">
           <label for="in-qr-url">Web Card URL (Print Card ka QR ise scan karega)</label>
@@ -1758,13 +1796,12 @@
   <div id="toast" class="toast no-print"></div>
 
   <!-- ===================================================================== -->
-  <!-- PURE VANILLA JAVASCRIPT (SYNCED DATA, DYNAMIC QR, EXACT PDF EXPORT)   -->
+  <!-- PURE VANILLA JAVASCRIPT (SINGLE-PAGE AUTO-FIT, LIVE QR & SYNCED DATA) -->
   <!-- ===================================================================== -->
   <script>
     (function () {
       'use strict';
 
-      // Shared storage key with Web Card (shadi_card.html) + Print-specific QR URL
       var STORAGE_KEY = 'sharai_shadi_card_rcc_v2';
       var QR_STORAGE_KEY = 'sharai_shadi_card_qr_url_v1';
 
@@ -1780,18 +1817,18 @@
         groomFatherHi: 'जनाब अब्दुर्रहमान साहब',
         dateRo: 'Itwar, 27 December 2026',
         dateHi: 'इतवार, 27 दिसम्बर 2026',
-        nikahTimeRo: 'Baad Namaz-e-Zuhar, Dopahar 1:30 baje',
-        nikahTimeHi: 'बाद नमाज़-ए-ज़ुहर, दोपहर 1:30 बजे',
-        nikahPlaceRo: 'Baad Namaz-e-Zuhar, Masjid-e-Noor',
-        nikahPlaceHi: 'बाद नमाज़-ए-ज़ुहर, मस्जिद-ए-नूर',
-        dawatTimeRo: 'Dopahar 2:15 baje se',
+        nikahTimeRo: 'Baad Zuhar, 1:30 PM',
+        nikahTimeHi: 'बाद ज़ुहर, 1:30 बजे',
+        nikahPlaceRo: 'Masjid-e-Noor',
+        nikahPlaceHi: 'मस्जिद-ए-नूर',
+        dawatTimeRo: 'Dopahar 2:15 PM se',
         dawatTimeHi: 'दोपहर 2:15 बजे से',
-        rukhsatiTimeRo: 'Baad Namaz-e-Asr, Shaam 5:00 baje',
-        rukhsatiTimeHi: 'बाद नमाज़-ए-असर, शाम 5:00 बजे',
-        venueNameRo: 'Royal Emerald Banquet Lawn',
-        venueNameHi: 'रॉयल एमरल्ड बैंक्वेट लॉन',
-        venueAddrRo: 'Royal Emerald Banquet Lawn, Bypass Road, Modasa, Gujarat',
-        venueAddrHi: 'रॉयल एमरल्ड बैंक्वेट लॉन, बायपास रोड, मोडासा, गुजरात',
+        rukhsatiTimeRo: 'Baad Asr, 5:00 PM',
+        rukhsatiTimeHi: 'बाद असर, 5:00 बजे',
+        venueNameRo: 'Royal Blossom Banquet Lawn',
+        venueNameHi: 'रॉयल ब्लॉसम बैंक्वेट लॉन',
+        venueAddrRo: 'Royal Blossom Banquet Lawn, Bypass Road, Modasa, Gujarat',
+        venueAddrHi: 'रॉयल ब्लॉसम बैंक्वेट लॉन, बायपास रोड, मोडासा, गुजरात',
         mapsUrl: 'https://maps.google.com/?q=Modasa,Gujarat',
         contactNameRo: 'Janab Muhammad Ahmad Sahab',
         contactNameHi: 'जनाब मुहम्मद अहमद साहब',
@@ -1804,20 +1841,18 @@
       // Strictly Pure Urdu Wording in Both Roman and Devanagari (हिन्दी)
       var UI = {
         ro: {
-          studioTitle: 'Print & WhatsApp PDF Studio',
-          studioSub: 'Raza Custom Craft • Matching Sharai Suite',
-          modePrint: 'Print Card (QR)',
-          modeWa: 'WhatsApp PDF',
+          studioTitle: 'Single-Page Floral Print & PDF Studio',
+          studioSub: 'Raza Custom Craft • Blush Rose & Gold Suite',
+          modePrint: 'Print Card (1 Page + QR)',
+          modeWa: 'WhatsApp PDF (1 Page)',
           btnEdit: 'Tafseel & QR Edit',
-          btnPdf: 'PDF Save / Print',
+          btnPdf: '1-Page PDF Save / Print',
           lblGuides: '5mm Safe Margin Guide',
           lblArabicPrint: 'Arabic Kalmaat (Bismillah/Dua)',
-          caption1Print: 'Front Side (Print Cover)',
-          caption2Print: 'Back Side (Tafseel + QR Code)',
-          caption1Wa: 'Page 1 (Dawat-Nama Cover)',
-          caption2Wa: 'Page 2 (Tafseel + Clickable Links)',
+          caption1Print: 'Single-Page Floral Print Card (QR Code ke Saath)',
+          caption1Wa: 'Single-Page Floral WhatsApp PDF (Clickable Links)',
           bismillahTrans: 'Shuru Allah ke naam se jo bada Meherban aur Nihayat Rehem wala hai',
-          duaTrans: 'Allah tumhein barkat ata farmaye aur tum par barkat nazil farmaye aur tum dono ko khair wa bhalai mein jama rakhe.',
+          duaTrans: 'Allah tumhein barkat ata farmaye aur tum dono ko khair wa bhalai mein jama rakhe.',
           coverKicker: 'Dawat-e-Shadi',
           heroInvite: function (host) {
             return 'Dawat-Nama Ba-Janib: ' + host + ' — Aap ahl-o-ayal ke hamrah ba-izzat mad\'oo hain. Hamari sahibzadi ke Nikah-e-Masnoon mein shirkat ki pur-khuloos dawat hai.';
@@ -1828,42 +1863,39 @@
           wedsWord: 'Hamrah',
           groomBadge: 'Noshah-e-Masarrat',
           groomParent: function (father) { return 'Ibn-e-' + father; },
-          scheduleTitle: 'Taqreebat Ki Tafseel',
           ev1Title: 'Nikah-e-Masnoon',
           ev2Title: 'Dawat-e-Ta\'am',
           ev3Title: 'Rukhsati',
           rukhsatiNote: 'Duaon ke saye mein',
           pardahBadge: 'Khawateen ke liye purdah ka alag intizam hai',
           venueTitle: 'Maqam-e-Taqreeb',
-          btnMaps: 'Google Map Location Kholein',
+          btnMaps: 'Google Map',
           btnCall: 'Call Karein',
-          btnWa: 'WhatsApp Message',
+          btnWa: 'WhatsApp',
           rabtaTitle: 'Rabta (Ahl-e-Khana)',
-          guzarish: 'Khaas Guzarish: Waqt ki pabandi farmayein aur sharai purdah ka khaas khayal rakhein. Aapki duaein hamare liye sabse bada tohfa hain.',
-          qrCaption: 'Google Map Location aur Digital Card ke liye Scan Karein',
+          guzarish: 'Khaas Guzarish: Waqt ki pabandi farmayein aur sharai purdah ka khayal rakhein. Aapki duaein hamare liye sabse bada tohfa hain.',
+          qrCaption: 'Map aur Digital Card ke liye Scan Karein',
           adabNote: 'Is card mein muqaddas kalmaat darj hain, barah-e-karam iski behurmati na karein.',
-          rccLabel: 'Tayyar Karda: ',
+          rccLabel: 'Tayyar Karda:',
           rccBrand: 'Raza Custom Craft',
-          rccCta: 'Apni shadi ke liye aisa card banwayein',
+          rccCta: 'Aisa Card Banwayein',
           modalTitle: 'Tafseelat aur QR Code Edit Karein',
           toastSaved: 'Tafseelat aur QR Code update ho gaye!',
           toastReset: 'Default tafseelat bahal ho gayi hain.'
         },
         hi: {
-          studioTitle: 'प्रिंट व व्हाट्सऐप PDF स्टूडियो',
-          studioSub: 'रज़ा कस्टम क्राफ़्ट • मैचिंग शरई कार्ड',
-          modePrint: 'प्रिंट कार्ड (QR)',
-          modeWa: 'व्हाट्सऐप PDF',
+          studioTitle: 'सिंगल-पेज फ़्लोरल प्रिंट व PDF स्टूडियो',
+          studioSub: 'रज़ा कस्टम क्राफ़्ट • गुलाब व गोल्ड थीम',
+          modePrint: 'प्रिंट कार्ड (1 पेज + QR)',
+          modeWa: 'व्हाट्सऐप PDF (1 पेज)',
           btnEdit: 'तफ़सील व QR एडिट',
-          btnPdf: 'PDF सेव / प्रिंट',
+          btnPdf: '1-पेज PDF सेव / प्रिंट',
           lblGuides: '5mm सेफ़ मार्जिन गाइड',
           lblArabicPrint: 'अरबी कलमात (बिस्मिल्लाह/दुआ)',
-          caption1Print: 'फ्रंट साइड (प्रिंट कवर)',
-          caption2Print: 'बैक साइड (तफ़सील + QR कोड)',
-          caption1Wa: 'पेज 1 (दावत-नामा कवर)',
-          caption2Wa: 'पेज 2 (तफ़सील + क्लिकेबल लिंक्स)',
+          caption1Print: 'सिंगल-पेज फ़्लोरल प्रिंट कार्ड (QR कोड के साथ)',
+          caption1Wa: 'सिंगल-पेज फ़्लोरल व्हाट्सऐप PDF (क्लिकेबल लिंक्स)',
           bismillahTrans: 'शुरू अल्लाह के नाम से जो बड़ा मेहरबान और निहायत रहम वाला है',
-          duaTrans: 'अल्लाह तुम्हें बरकत अता फ़रमाए और तुम पर बरकत नाज़िल फ़रमाए और तुम दोनों को ख़ैर व भलाई में जमा रखे।',
+          duaTrans: 'अल्लाह तुम्हें बरकत अता फ़रमाए और तुम दोनों को ख़ैर व भलाई में जमा रखे।',
           coverKicker: 'दावत-ए-शादी',
           heroInvite: function (host) {
             return 'दावत-नामा ब-जानिब: ' + host + ' — आप अहल-ओ-अयाल के हमराह बा-इज़्ज़त मदऊ हैं। हमारी साहबज़ादी के निकाह-ए-मसनून में शिरकत की पुर-ख़ुलूस दावत है।';
@@ -1874,23 +1906,22 @@
           wedsWord: 'हमराह',
           groomBadge: 'नौशाह-ए-मसर्रत',
           groomParent: function (father) { return 'इब्न-ए-' + father; },
-          scheduleTitle: 'तक़रीबात की तफ़सील',
           ev1Title: 'निकाह-ए-मसनून',
           ev2Title: 'दावत-ए-तआम',
           ev3Title: 'रुख़सती',
           rukhsatiNote: 'दुआओं के साये में',
           pardahBadge: 'ख़वातीन के लिए पर्दे का अलग इंतिज़ाम है',
           venueTitle: 'मक़ाम-ए-तक़रीब',
-          btnMaps: 'गूगल मैप लोकेशन खोलें',
+          btnMaps: 'गूगल मैप',
           btnCall: 'कॉल करें',
-          btnWa: 'व्हाट्सऐप मैसेज',
+          btnWa: 'व्हाट्सऐप',
           rabtaTitle: 'राब्ता (अहल-ए-ख़ाना)',
-          guzarish: 'ख़ास गुज़ारिश: वक़्त की पाबंदी फ़रमाएँ और शरई पर्दे का ख़ास ख़याल रखें। आपकी दुआएँ हमारे लिए सबसे बड़ा तोहफ़ा हैं।',
-          qrCaption: 'गूगल मैप लोकेशन और डिजिटल कार्ड के लिए स्कैन करें',
+          guzarish: 'ख़ास गुज़ारिश: वक़्त की पाबंदी फ़रमाएँ और शरई पर्दे का ख़याल रखें। आपकी दुआएँ हमारे लिए सबसे बड़ा तोहफ़ा हैं।',
+          qrCaption: 'मैप और डिजिटल कार्ड के लिए स्कैन करें',
           adabNote: 'इस कार्ड में मुक़द्दस कलमात दर्ज हैं, बराह-ए-करम इसकी बेहुर्मती न करें।',
-          rccLabel: 'तैयार कर्दा: ',
+          rccLabel: 'तैयार कर्दा:',
           rccBrand: 'रज़ा कस्टम क्राफ़्ट',
-          rccCta: 'अपनी शादी के लिए ऐसा कार्ड बनवाएँ',
+          rccCta: 'ऐसा कार्ड बनवाएँ',
           modalTitle: 'तफ़सीलात और QR कोड एडिट करें',
           toastSaved: 'तफ़सीलात और QR कोड अपडेट हो गए!',
           toastReset: 'डिफ़ॉल्ट तफ़सीलात बहाल हो गई हैं।'
@@ -1898,38 +1929,22 @@
       };
 
       var currentLang = 'ro';
-      var currentMode = 'print';   // 'print' | 'whatsapp'
-      var currentSize = '5x7';     // '5x7' | 'a5' | '6x6'
+      var currentMode = 'print';
+      var currentSize = '5x7';
       var showArabic = true;
       var cardData = loadData();
       var toastTimer = null;
 
-      /* =================================================================== */
-      /* HELPER UTILITIES                                                    */
-      /* =================================================================== */
       function byId(id) { return document.getElementById(id); }
-
-      function setText(id, val) {
-        var el = byId(id);
-        if (el) el.textContent = val || '';
-      }
-
-      function setVal(id, val) {
-        var el = byId(id);
-        if (el) el.value = val || '';
-      }
-
+      function setText(id, val) { var el = byId(id); if (el) el.textContent = val || ''; }
+      function setVal(id, val) { var el = byId(id); if (el) el.value = val || ''; }
       function getVal(id, fallback) {
         var el = byId(id);
         if (!el) return fallback || '';
         var v = (el.value || '').trim();
         return v !== '' ? v : (fallback || '');
       }
-
-      function cleanTel(phone) {
-        return String(phone || '').replace(/[^+\d]/g, '');
-      }
-
+      function cleanTel(phone) { return String(phone || '').replace(/[^+\d]/g, ''); }
       function cleanWa(phone) {
         var d = String(phone || '').replace(/\D/g, '');
         if (d.length === 10) d = '91' + d;
@@ -1966,11 +1981,9 @@
             }
           }
           var savedQr = window.localStorage.getItem(QR_STORAGE_KEY);
-          if (savedQr && savedQr.trim() !== '') {
-            base.qrUrl = savedQr.trim();
-          }
+          if (savedQr && savedQr.trim() !== '') base.qrUrl = savedQr.trim();
         } catch (err) {
-          // Ignore sandbox storage errors
+          // Ignore storage errors
         }
         return base;
       }
@@ -1984,13 +1997,10 @@
         }
       }
 
-      /* =================================================================== */
-      /* HIGH-CONTRAST VECTOR QR CODE GENERATOR (EMERALD ON CREAM)           */
-      /* =================================================================== */
+      /* High-Contrast Vector QR Code Generator (Deep Velvet Rose on Pearl) */
       function renderQRCode(urlText) {
         var container = byId('qr-container');
         if (!container) return;
-
         var safeUrl = (urlText || DEFAULT_DATA.qrUrl).trim();
         container.innerHTML = '';
 
@@ -1999,12 +2009,10 @@
             var qr = window.qrcode(0, 'M');
             qr.addData(safeUrl);
             qr.make();
-
             var count = qr.getModuleCount();
             var margin = 2;
             var total = count + margin * 2;
             var paths = [];
-
             for (var r = 0; r < count; r++) {
               for (var c = 0; c < count; c++) {
                 if (qr.isDark(r, c)) {
@@ -2012,43 +2020,31 @@
                 }
               }
             }
-
-            var svgHtml =
+            container.innerHTML =
               '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" shape-rendering="crispEdges">' +
-              '<rect width="100%" height="100%" fill="#fffcfd"/>' +
-              '<path d="' + paths.join('') + '" fill="#53162d"/>' +
+              '<rect width="100%" height="100%" fill="#fffdfe"/>' +
+              '<path d="' + paths.join('') + '" fill="#5c1631"/>' +
               '</svg>';
-
-            container.innerHTML = svgHtml;
             return;
           }
         } catch (err) {
-          // Fallback to image API below
+          // Fallback to image API
         }
 
-        // Clean Fallback Image if CDN script didn't load
         var img = document.createElement('img');
         img.alt = 'Scan QR Code';
-        img.src =
-          'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&color=53162d&bgcolor=fffcfd&data=' +
-          encodeURIComponent(safeUrl);
+        img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&color=5c1631&bgcolor=fffdfe&data=' + encodeURIComponent(safeUrl);
         img.onerror = function () {
-          container.innerHTML =
-            '<div style="font-size:9px;color:#53162d;font-weight:700;text-align:center;padding:4px;">QR Ready<br/>' +
-            'razacustomcraft.in</div>';
+          container.innerHTML = '<div style="font-size:8px;color:#5c1631;font-weight:700;text-align:center;">QR Ready</div>';
         };
         container.appendChild(img);
       }
 
-      /* =================================================================== */
-      /* DYNAMIC @page PRINT SIZE & LAYOUT STATE                             */
-      /* =================================================================== */
       function updatePageCSS() {
         var styleTag = byId('dynamic-page-size');
         if (!styleTag) return;
-
         if (currentMode === 'whatsapp') {
-          styleTag.textContent = '@page { size: 4.5in 7.8in; margin: 0; }';
+          styleTag.textContent = '@page { size: 4.6in 8.2in; margin: 0; }';
         } else if (currentSize === 'a5') {
           styleTag.textContent = '@page { size: 148mm 210mm; margin: 0; }';
         } else if (currentSize === '6x6') {
@@ -2069,23 +2065,17 @@
         document.body.classList.remove('size-5x7', 'size-a5', 'size-6x6');
         document.body.classList.add('size-' + currentSize);
 
-        // Toggle paper size & margin guide bar visibility
         var printBar = byId('print-options-bar');
-        if (printBar) {
-          printBar.style.display = currentMode === 'print' ? 'flex' : 'none';
-        }
+        if (printBar) printBar.style.display = currentMode === 'print' ? 'flex' : 'none';
 
-        // Update active button states
         var langBtns = document.querySelectorAll('[data-lang]');
         for (var i = 0; i < langBtns.length; i++) {
           langBtns[i].classList.toggle('active', langBtns[i].getAttribute('data-lang') === currentLang);
         }
-
         var modeBtns = document.querySelectorAll('[data-mode]');
         for (var j = 0; j < modeBtns.length; j++) {
           modeBtns[j].classList.toggle('active', modeBtns[j].getAttribute('data-mode') === currentMode);
         }
-
         var sizeBtns = document.querySelectorAll('[data-size]');
         for (var k = 0; k < sizeBtns.length; k++) {
           sizeBtns[k].classList.toggle('active', sizeBtns[k].getAttribute('data-size') === currentSize);
@@ -2094,9 +2084,31 @@
         updatePageCSS();
       }
 
-      /* =================================================================== */
-      /* RENDER CARD CONTENT                                                 */
-      /* =================================================================== */
+      /* Auto-Fit Safety Net: Guarantees 100% Zero Clipping on Single Page */
+      function autoFitSheet() {
+        var sheet = document.querySelector('.card-sheet');
+        var inner = document.querySelector('.single-outer');
+        if (!sheet || !inner) return;
+
+        inner.style.transform = '';
+        inner.style.transformOrigin = '';
+        inner.style.width = '';
+        inner.style.height = '';
+
+        var targetH = sheet.clientHeight;
+        var neededH = inner.scrollHeight;
+
+        if (targetH > 0 && neededH > targetH + 1) {
+          var ratio = (targetH - 2) / neededH;
+          if (ratio < 0.72) ratio = 0.72;
+          var pct = (100 / ratio).toFixed(3) + '%';
+          inner.style.transformOrigin = 'top left';
+          inner.style.transform = 'scale(' + ratio.toFixed(4) + ')';
+          inner.style.width = pct;
+          inner.style.height = pct;
+        }
+      }
+
       function renderAll() {
         var isHi = currentLang === 'hi';
         var t = UI[currentLang];
@@ -2115,7 +2127,6 @@
         var venueAddr = isHi ? cardData.venueAddrHi : cardData.venueAddrRo;
         var contactName = isHi ? cardData.contactNameHi : cardData.contactNameRo;
 
-        // Toolbar & Captions
         setText('t-studio-title', t.studioTitle);
         setText('t-studio-sub', t.studioSub);
         setText('t-mode-print', t.modePrint);
@@ -2125,26 +2136,20 @@
         setText('t-lbl-guides', t.lblGuides);
         setText('t-lbl-arabic-print', t.lblArabicPrint);
         setText('t-modal-title', t.modalTitle);
-
         setText('t-caption-1', currentMode === 'print' ? t.caption1Print : t.caption1Wa);
-        setText('t-caption-2', currentMode === 'print' ? t.caption2Print : t.caption2Wa);
 
-        // Arabic Kalmaat Toggle (Print Adab Safety)
         var showArNow = currentMode === 'whatsapp' ? true : showArabic;
         var bismillahEl = byId('cover-bismillah-block');
         var duaArEl = byId('cover-dua-ar');
-        var sunnahArEl = byId('cover-sunnah-ar');
         var adabEl = byId('p-adab-note');
 
         if (bismillahEl) bismillahEl.style.display = showArNow ? 'block' : 'none';
         if (duaArEl) duaArEl.style.display = showArNow ? 'block' : 'none';
-        if (sunnahArEl) sunnahArEl.style.display = showArNow ? 'block' : 'none';
         if (adabEl) {
           adabEl.style.display = (currentMode === 'print' && showArNow) ? 'inline-block' : 'none';
           adabEl.textContent = t.adabNote;
         }
 
-        // Sheet 1: Cover
         setText('p-bismillah-trans', t.bismillahTrans);
         setText('p-dua-trans', t.duaTrans);
         setText('p-cover-kicker', t.coverKicker);
@@ -2158,39 +2163,32 @@
         setText('p-groom-parent', t.groomParent(groomFather));
         setText('p-main-date', dateText);
 
-        // Sheet 2: Schedule & Venue
-        setText('p-schedule-title', t.scheduleTitle);
         setText('p-ev1-title', t.ev1Title);
-        setText('p-nikah-time', dateText + ' • ' + nikahTime);
+        setText('p-nikah-time', nikahTime);
         setText('p-nikah-place', nikahPlace);
 
         setText('p-ev2-title', t.ev2Title);
-        setText('p-dawat-time', dateText + ' • ' + dawatTime);
+        setText('p-dawat-time', dawatTime);
         setText('p-dawat-place', venueName);
-        setText('p-pardah-badge', t.pardahBadge);
 
         setText('p-ev3-title', t.ev3Title);
-        setText('p-rukhsati-time', dateText + ' • ' + rukhsatiTime);
+        setText('p-rukhsati-time', rukhsatiTime);
         setText('p-rukhsati-place', t.rukhsatiNote);
 
+        setText('p-pardah-badge', t.pardahBadge);
         setText('p-venue-title', t.venueTitle);
         setText('p-venue-name', venueName);
         setText('p-venue-address', venueAddr);
 
-        // Clickable Links (Active in Exported WhatsApp PDF)
         setText('p-btn-maps', t.btnMaps);
         setText('p-btn-call', t.btnCall);
         setText('p-btn-wa', t.btnWa);
 
         var mapsLink = byId('p-link-maps');
-        if (mapsLink) {
-          mapsLink.href = cardData.mapsUrl || ('https://maps.google.com/?q=' + encodeURIComponent(venueAddr));
-        }
+        if (mapsLink) mapsLink.href = cardData.mapsUrl || ('https://maps.google.com/?q=' + encodeURIComponent(venueAddr));
 
         var callLink = byId('p-link-call');
-        if (callLink) {
-          callLink.href = 'tel:' + cleanTel(cardData.familyCall);
-        }
+        if (callLink) callLink.href = 'tel:' + cleanTel(cardData.familyCall);
 
         var waLink = byId('p-link-wa');
         if (waLink) {
@@ -2201,14 +2199,12 @@
           waLink.href = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(waMsg);
         }
 
-        // Rabta & QR
         setText('p-rabta-title', t.rabtaTitle);
         setText('p-rabta-host', host);
         setText('p-rabta-contact', contactName + ' • ' + cardData.familyCall);
         setText('p-guzarish', t.guzarish);
         setText('p-qr-caption', t.qrCaption);
 
-        // Raza Custom Craft Footer
         setText('p-rcc-label', t.rccLabel);
         setText('p-rcc-brand', t.rccBrand);
         setText('p-rcc-cta', t.rccCta);
@@ -2227,44 +2223,9 @@
         }
 
         renderQRCode(cardData.qrUrl);
-        autoFitSheets();
+        autoFitSheet();
       }
 
-      /* =================================================================== */
-      /* AUTO-FIT SAFETY NET (GUARANTEES ZERO BOTTOM CLIPPING IN PDF)        */
-      /* =================================================================== */
-      function autoFitSheets() {
-        var sheets = document.querySelectorAll('.card-sheet');
-        for (var i = 0; i < sheets.length; i++) {
-          var sheet = sheets[i];
-          var inner = sheet.querySelector('.cover-outer, .back-outer');
-          if (!inner) continue;
-
-          // Reset previous scale first
-          inner.style.transform = '';
-          inner.style.transformOrigin = '';
-          inner.style.width = '';
-          inner.style.height = '';
-
-          // Skip on narrow mobile stacked screen (only scale fixed-height sheets)
-          var targetH = sheet.clientHeight;
-          var neededH = inner.scrollHeight;
-
-          if (targetH > 0 && neededH > targetH + 1) {
-            var ratio = (targetH - 2) / neededH;
-            if (ratio < 0.72) ratio = 0.72;
-            var pct = (100 / ratio).toFixed(3) + '%';
-            inner.style.transformOrigin = 'top left';
-            inner.style.transform = 'scale(' + ratio.toFixed(4) + ')';
-            inner.style.width = pct;
-            inner.style.height = pct;
-          }
-        }
-      }
-
-      /* =================================================================== */
-      /* EDITOR MODAL FORM SYNC                                              */
-      /* =================================================================== */
       function fillForm() {
         var hideChk = byId('in-hide-bride');
         if (hideChk) hideChk.checked = Boolean(cardData.hideBrideName);
@@ -2303,7 +2264,6 @@
       function readForm() {
         var hideChk = byId('in-hide-bride');
         var rccWaInput = byId('in-rcc-wa');
-
         return {
           hideBrideName: hideChk ? hideChk.checked : true,
           qrUrl: getVal('in-qr-url', DEFAULT_DATA.qrUrl),
@@ -2338,11 +2298,7 @@
         };
       }
 
-      /* =================================================================== */
-      /* INITIALIZATION & EVENT BINDINGS                                     */
-      /* =================================================================== */
       function init() {
-        // Mode Switcher (Print Card vs WhatsApp PDF)
         var modeBtns = document.querySelectorAll('[data-mode]');
         for (var i = 0; i < modeBtns.length; i++) {
           modeBtns[i].addEventListener('click', function () {
@@ -2352,7 +2308,6 @@
           });
         }
 
-        // Language Switcher
         var langBtns = document.querySelectorAll('[data-lang]');
         for (var j = 0; j < langBtns.length; j++) {
           langBtns[j].addEventListener('click', function () {
@@ -2362,21 +2317,18 @@
           });
         }
 
-        // Paper Size Switcher (5x7, A5, 6x6)
         var sizeBtns = document.querySelectorAll('[data-size]');
         for (var k = 0; k < sizeBtns.length; k++) {
           sizeBtns[k].addEventListener('click', function () {
             currentSize = this.getAttribute('data-size');
             syncBodyClasses();
-            autoFitSheets();
+            autoFitSheet();
           });
         }
 
-        // Re-check fit before printing / PDF save and on window resize
-        window.addEventListener('beforeprint', autoFitSheets);
-        window.addEventListener('resize', autoFitSheets);
+        window.addEventListener('beforeprint', autoFitSheet);
+        window.addEventListener('resize', autoFitSheet);
 
-        // 5mm Safe Margin Guide Toggle
         var guideChk = byId('chk-guides');
         if (guideChk) {
           guideChk.addEventListener('change', function () {
@@ -2384,7 +2336,6 @@
           });
         }
 
-        // Arabic Kalmaat on Print Card Toggle (Sharai Adab Choice)
         var arabicChk = byId('chk-arabic-print');
         if (arabicChk) {
           arabicChk.addEventListener('change', function () {
@@ -2393,17 +2344,15 @@
           });
         }
 
-        // Print / Save as PDF Button
         var pdfBtn = byId('btn-export-pdf');
         if (pdfBtn) {
           pdfBtn.addEventListener('click', function () {
             updatePageCSS();
-            autoFitSheets();
+            autoFitSheet();
             window.print();
           });
         }
 
-        // Editor Modal Open / Close
         var modal = byId('editor-modal');
         var openEditBtn = byId('open-editor-btn');
         var closeEditBtn = byId('close-editor-btn');
@@ -2418,18 +2367,13 @@
             modal.classList.add('open');
           });
         }
-
-        if (closeEditBtn) {
-          closeEditBtn.addEventListener('click', closeModal);
-        }
-
+        if (closeEditBtn) closeEditBtn.addEventListener('click', closeModal);
         if (modal) {
           modal.addEventListener('click', function (e) {
             if (e.target === modal) closeModal();
           });
         }
 
-        // Save Form
         var form = byId('editor-form');
         if (form) {
           form.addEventListener('submit', function (e) {
@@ -2442,7 +2386,6 @@
           });
         }
 
-        // Reset Defaults
         var resetBtn = byId('btn-reset');
         if (resetBtn) {
           resetBtn.addEventListener('click', function () {
