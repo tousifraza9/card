@@ -20,24 +20,60 @@
 
   <style>
     /* ===================================================================== */
-    /* LUXURY BLUSH PINK, ENGLISH ROSE & GOLD DESIGN TOKENS                  */
+    /* BESPOKE PINK GULAB & GOLD FOLIAGE TOP-CORNER BOUQUETS (100% SHARAI)   */
     /* ===================================================================== */
-    :root {
-      --rose-velvet: #5c1631;
-      --rose-deep: #7a1f42;
-      --rose-mid: #a63a62;
-      --rose-pink: #d86e92;
-      --rose-petal: #f6c9d9;
-      --blush-bg: #fff5f8;
-      --blush-soft: #fdebf1;
-      --pearl: #fffdfe;
-      --gold: #c69653;
-      --gold-light: #f0d7a7;
-      --gold-dark: #8f642c;
-      --text-dark: #421224;
-      --text-muted: #764256;
-      --studio-bg: #f5ebf0;
-      --shadow-card: 0 26px 60px rgba(92, 22, 49, 0.18);
+    .floral-overlay {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .rose-corner-tl {
+      top: 0;
+      left: 0;
+      width: 132px;
+      height: 132px;
+    }
+
+    .rose-corner-tr {
+      top: 0;
+      right: 0;
+      width: 132px;
+      height: 132px;
+      transform: scaleX(-1);
+    }
+
+    /* Delicate Falling Petal & Gold Sparkle Dust Backdrop */
+    .petal-dust {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.65;
+    }
+
+    /* ===================================================================== */
+    /* SINGLE-PAGE LUXURY ARCH FRAME & CONTENT LAYOUT                        */
+    /* ===================================================================== */
+    .single-outer {
+      flex: 1;
+      height: 100%;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 5;
+    }
+
+    .floral-frame {
+      flex: 1;
+      border: 1.8px solid rgba(198, 150, 83, 0.9);
+      border-radius: 170px 170px 16px 16px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(255, 253, 254, 0.9) 0%, rgba(253, 240, 245, 0.94) 100%);
+      box-shadow: inset 0 0 26px rgba(246, 201, 217, 0.42);
     }
 
     *, *::before, *::after {
@@ -952,9 +988,7 @@
 
     /* Square 6x6 Compact Tuning */
     body.mode-print.size-6x6 .rose-corner-tl,
-    body.mode-print.size-6x6 .rose-corner-tr { width: 132px; height: 132px; }
-    body.mode-print.size-6x6 .rose-corner-bl,
-    body.mode-print.size-6x6 .rose-corner-br { width: 96px; height: 96px; }
+    body.mode-print.size-6x6 .rose-corner-tr { width: 112px; height: 112px; }
     body.mode-print.size-6x6 .single-outer { padding: 10px; }
     body.mode-print.size-6x6 .floral-frame { border-radius: 115px 115px 14px 14px; padding: 4px; }
     body.mode-print.size-6x6 .floral-frame-inner { border-radius: 110px 110px 10px 10px; padding: 8px 12px 7px; gap: 3px; }
@@ -1138,135 +1172,44 @@
       .studio-bar-inner, .studio-controls { justify-content: center; }
       .form-grid { grid-template-columns: 1fr; }
       .card-sheet { height: auto !important; min-height: 680px; }
-      .rose-corner-tl, .rose-corner-tr { width: 118px; height: 118px; }
-      .rose-corner-bl, .rose-corner-br { width: 88px; height: 88px; }
+      .rose-corner-tl, .rose-corner-tr { width: 104px; height: 104px; }
       .floral-frame { border-radius: 120px 120px 14px 14px; }
       .floral-frame-inner { border-radius: 114px 114px 10px 10px; padding: 12px 10px 9px; }
       .events-grid-3 { grid-template-columns: 1fr; }
       .rabta-qr-band { grid-template-columns: 1fr; text-align: center; justify-items: center; }
       .wa-actions { grid-template-columns: 1fr; }
     }
-
-    /* ===================================================================== */
-    /* EXACT SINGLE-PAGE PRINT & CLICKABLE PDF EXPORT RULES                  */
-    /* ===================================================================== */
-    @media print {
-      .no-print {
-        display: none !important;
-      }
-
-      html, body {
-        background: #ffffff !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        width: 100% !important;
-        height: auto !important;
-        overflow: hidden !important;
-      }
-
-      .stage {
-        margin: 0 !important;
-        padding: 0 !important;
-        max-width: none !important;
-        display: block !important;
-      }
-
-      .sheet-wrapper {
-        max-width: none !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      .card-sheet {
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        border: none !important;
-        margin: 0 !important;
-        overflow: hidden !important;
-      }
-
-      /* Always Keep 3-Column Events & Side-by-Side QR in Single-Page PDF */
-      .events-grid-3 {
-        grid-template-columns: repeat(3, 1fr) !important;
-      }
-
-      body.mode-print .rabta-qr-band {
-        grid-template-columns: 1fr auto !important;
-        text-align: left !important;
-        justify-items: stretch !important;
-      }
-
-      body.mode-whatsapp .wa-actions {
-        grid-template-columns: 1.35fr 1fr 1.15fr !important;
-      }
-
-      /* Exact Single-Page Physical Print Sizes (0.02in buffer prevents page 2) */
-      body.mode-print.size-5x7 .card-sheet {
-        width: 5in !important;
-        height: 6.98in !important;
-        min-height: 6.98in !important;
-      }
-
-      body.mode-print.size-a5 .card-sheet {
-        width: 148mm !important;
-        height: 209.5mm !important;
-        min-height: 209.5mm !important;
-      }
-
-      body.mode-print.size-6x6 .card-sheet {
-        width: 6in !important;
-        height: 5.98in !important;
-        min-height: 5.98in !important;
-      }
-
-      /* Single-Page Mobile WhatsApp PDF Size */
-      body.mode-whatsapp .card-sheet {
-        width: 4.6in !important;
-        height: 8.18in !important;
-        min-height: 8.18in !important;
-      }
-
-      .bleed-guide {
-        display: none !important;
-      }
-    }
-  </style>
-</head>
-<body class="lang-ro mode-print size-5x7">
-
+/* ... existing code ... -->
   <!-- ===================================================================== -->
-  <!-- SHARED HIGH-DETAIL VECTOR ROSE & GOLD FOLIAGE DEFINITIONS             -->
+  <!-- SHARED HIGH-DETAIL REALISTIC PINK GULAB (ROSE) & FOLIAGE DEFINITIONS  -->
   <!-- (Zero-size visible SVG so gradients render reliably in Chrome PDF)    -->
   <!-- ===================================================================== -->
   <svg style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;" aria-hidden="true">
     <defs>
       <!-- Watercolor Rose Gradients -->
       <radialGradient id="roseHalo" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#f7bdd0" stop-opacity="0.58" />
-        <stop offset="65%" stop-color="#fbe1ea" stop-opacity="0.22" />
+        <stop offset="0%" stop-color="#f7bdd0" stop-opacity="0.52" />
+        <stop offset="65%" stop-color="#fbe1ea" stop-opacity="0.18" />
         <stop offset="100%" stop-color="#fffdfe" stop-opacity="0" />
       </radialGradient>
       <linearGradient id="petalLight" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#ffe7ef" />
-        <stop offset="55%" stop-color="#f4b3c9" />
-        <stop offset="100%" stop-color="#df82a2" />
+        <stop offset="0%" stop-color="#fff0f5" />
+        <stop offset="48%" stop-color="#f6afc7" />
+        <stop offset="100%" stop-color="#d8688f" />
       </linearGradient>
       <linearGradient id="petalMid" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#f5b4ca" />
-        <stop offset="55%" stop-color="#d46489" />
-        <stop offset="100%" stop-color="#a83960" />
+        <stop offset="0%" stop-color="#f3a4bf" />
+        <stop offset="52%" stop-color="#cf507a" />
+        <stop offset="100%" stop-color="#9e2853" />
       </linearGradient>
       <linearGradient id="petalDeep" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#c44b74" />
-        <stop offset="100%" stop-color="#7c1d41" />
+        <stop offset="0%" stop-color="#ba3664" />
+        <stop offset="100%" stop-color="#6c1134" />
       </linearGradient>
       <linearGradient id="leafSage" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#a5be9c" />
-        <stop offset="60%" stop-color="#769470" />
-        <stop offset="100%" stop-color="#536e50" />
+        <stop offset="0%" stop-color="#9dbb8f" />
+        <stop offset="58%" stop-color="#65885c" />
+        <stop offset="100%" stop-color="#3f5d3b" />
       </linearGradient>
       <linearGradient id="leafGold" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#f7e4b6" />
@@ -1274,70 +1217,80 @@
         <stop offset="100%" stop-color="#966a2e" />
       </linearGradient>
 
-      <!-- Reusable Detailed Blooming English Rose -->
+      <!-- Unmistakable Layered Pink Gulab (Rose) with Spiral Swirl Center & Green Sepals -->
       <g id="english-rose">
-        <!-- Outer Soft Petals -->
-        <path d="M0 -34 C16 -36 32 -22 30 -6 C36 10 24 30 6 30 C-10 36 -30 24 -30 6 C-36 -10 -22 -30 -4 -30 Z" fill="url(#petalLight)" stroke="#c76889" stroke-width="0.6" />
-        <path d="M-26 -14 C-32 -28 -10 -38 4 -28 C18 -38 36 -22 26 -6 C38 8 24 32 6 24 C-8 36 -32 22 -24 4 Z" fill="url(#petalLight)" opacity="0.88" />
-        <!-- Mid Layered Petals -->
-        <path d="M0 -24 C14 -24 24 -12 20 2 C24 14 10 24 -2 20 C-16 24 -24 10 -19 -2 C-24 -14 -12 -24 0 -24 Z" fill="url(#petalMid)" />
-        <path d="M-16 -6 C-18 -18 -2 -22 6 -14 C18 -18 22 -2 14 7 C18 18 2 22 -7 14 C-18 18 -22 2 -16 -6 Z" fill="url(#petalLight)" opacity="0.55" />
-        <!-- Inner Spiral Rose Petals -->
-        <path d="M0 -14 C9 -14 15 -6 12 3 C14 11 4 16 -4 12 C-12 14 -15 4 -11 -4 C-14 -11 -6 -14 0 -14 Z" fill="url(#petalDeep)" />
-        <path d="M-7 -4 C-5 -10 5 -10 8 -4 C11 2 6 9 -1 8 C-7 8 -10 2 -7 -4 Z" fill="#f3b1c8" opacity="0.68" />
-        <path d="M-4 -2 C-2 -6 4 -5 5 -1 C6 3 2 6 -2 5 C-5 4 -5 0 -4 -2 Z" fill="#701738" />
-        <path d="M-1.5 -1 C0 -3 3 -2 2 1 C1 3 -2 2 -1.5 -1 Z" fill="#f5d5a5" opacity="0.85" />
+        <!-- Pointed Green Calyx Sepals Peeking Behind Petals -->
+        <g fill="url(#leafSage)">
+          <path d="M0 -35 L4 -26 L-4 -26 Z" transform="rotate(18)" />
+          <path d="M0 -35 L4 -26 L-4 -26 Z" transform="rotate(90)" />
+          <path d="M0 -35 L4 -26 L-4 -26 Z" transform="rotate(162)" />
+          <path d="M0 -35 L4 -26 L-4 -26 Z" transform="rotate(234)" />
+          <path d="M0 -35 L4 -26 L-4 -26 Z" transform="rotate(306)" />
+        </g>
+        <!-- Outer 5 Cupped Heart-Shaped Rose Petals -->
+        <g fill="url(#petalLight)" stroke="#c25279" stroke-width="0.65">
+          <path d="M0 -3 C-16 -10 -20 -29 -6 -32 C-1 -33 1 -30 0 -29 C-1 -30 1 -33 6 -32 C20 -29 16 -10 0 -3 Z" transform="rotate(0)" />
+          <path d="M0 -3 C-16 -10 -20 -29 -6 -32 C-1 -33 1 -30 0 -29 C-1 -30 1 -33 6 -32 C20 -29 16 -10 0 -3 Z" transform="rotate(72)" />
+          <path d="M0 -3 C-16 -10 -20 -29 -6 -32 C-1 -33 1 -30 0 -29 C-1 -30 1 -33 6 -32 C20 -29 16 -10 0 -3 Z" transform="rotate(144)" />
+          <path d="M0 -3 C-16 -10 -20 -29 -6 -32 C-1 -33 1 -30 0 -29 C-1 -30 1 -33 6 -32 C20 -29 16 -10 0 -3 Z" transform="rotate(216)" />
+          <path d="M0 -3 C-16 -10 -20 -29 -6 -32 C-1 -33 1 -30 0 -29 C-1 -30 1 -33 6 -32 C20 -29 16 -10 0 -3 Z" transform="rotate(288)" />
+        </g>
+        <!-- Middle 5 Overlapping Rose Petals -->
+        <g fill="url(#petalMid)" stroke="#ffdbe7" stroke-width="0.6">
+          <path d="M0 -2 C-12 -8 -15 -22 -4 -24 C0 -25 4 -25 8 -22 C16 -17 12 -6 0 -2 Z" transform="rotate(36)" />
+          <path d="M0 -2 C-12 -8 -15 -22 -4 -24 C0 -25 4 -25 8 -22 C16 -17 12 -6 0 -2 Z" transform="rotate(108)" />
+          <path d="M0 -2 C-12 -8 -15 -22 -4 -24 C0 -25 4 -25 8 -22 C16 -17 12 -6 0 -2 Z" transform="rotate(180)" />
+          <path d="M0 -2 C-12 -8 -15 -22 -4 -24 C0 -25 4 -25 8 -22 C16 -17 12 -6 0 -2 Z" transform="rotate(252)" />
+          <path d="M0 -2 C-12 -8 -15 -22 -4 -24 C0 -25 4 -25 8 -22 C16 -17 12 -6 0 -2 Z" transform="rotate(324)" />
+        </g>
+        <!-- Inner Velvet Cupped Petals -->
+        <g fill="url(#petalDeep)" stroke="#f8c3d5" stroke-width="0.65">
+          <path d="M0 0 C-10 -4 -12 -16 0 -17 C10 -17 12 -6 2 0 Z" transform="rotate(15)" />
+          <path d="M0 0 C-10 -4 -12 -16 0 -17 C10 -17 12 -6 2 0 Z" transform="rotate(105)" />
+          <path d="M0 0 C-10 -4 -12 -16 0 -17 C10 -17 12 -6 2 0 Z" transform="rotate(195)" />
+          <path d="M0 0 C-10 -4 -12 -16 0 -17 C10 -17 12 -6 2 0 Z" transform="rotate(285)" />
+        </g>
+        <!-- Signature Rose Spiral Bud Center -->
+        <circle cx="0" cy="0" r="9.5" fill="#7d173d" />
+        <path d="M-8 -2 C-7 -10 7 -11 9 -2 C10 6 2 10 -4 8 C-9 6 -10 -1 -5 -5 C0 -8 6 -5 5 1 C4 5 -2 5 -3 1 C-4 -2 0 -3 2 -1" fill="none" stroke="#ffd8e6" stroke-width="1.25" stroke-linecap="round" />
+        <circle cx="0" cy="0" r="2.2" fill="#520a25" />
       </g>
 
-      <!-- Reusable Corner Pink Rose & Gold Foliage Bouquet -->
+      <!-- Reusable Pink Gulab Bud (Kali) -->
+      <g id="rose-bud">
+        <path d="M0 10 C-6 2 -5 -10 0 -15 C5 -10 6 2 0 10 Z" fill="url(#petalMid)" stroke="#ffe0eb" stroke-width="0.5" />
+        <path d="M-4 4 C-4 -3 0 -11 2 -13 C1 -6 2 1 -1 8 Z" fill="url(#petalDeep)" opacity="0.85" />
+        <path d="M-5 8 C-2 13 2 13 5 8 C2 10 -2 10 -5 8 Z" fill="url(#leafSage)" />
+        <path d="M-5 8 L-8 1 M5 8 L8 1" stroke="#4d7047" stroke-width="1.1" stroke-linecap="round" />
+      </g>
+
+      <!-- Reusable Corner Pink Gulab & Gold Foliage Bouquet (Top Spandrels Only) -->
       <g id="rose-bouquet-corner">
-        <!-- Soft Blush Watercolor Aura -->
-        <circle cx="52" cy="52" r="56" fill="url(#roseHalo)" />
-
+        <circle cx="48" cy="48" r="52" fill="url(#roseHalo)" />
         <!-- Golden Ornamental Vine & Leaves -->
-        <path d="M10 112 C28 96 42 74 52 52 C68 38 96 24 134 14" fill="none" stroke="url(#leafGold)" stroke-width="1.4" stroke-linecap="round" />
-        <path d="M18 142 C24 114 34 86 50 62" fill="none" stroke="url(#leafGold)" stroke-width="1.2" stroke-linecap="round" />
-        <path d="M98 22 C110 10 124 8 134 14 C122 24 108 26 98 22 Z" fill="url(#leafGold)" opacity="0.9" />
-        <path d="M116 32 C128 24 140 26 148 34 C134 40 122 38 116 32 Z" fill="url(#leafGold)" opacity="0.72" />
-        <path d="M22 114 C10 124 10 138 18 148 C28 136 28 124 22 114 Z" fill="url(#leafGold)" opacity="0.88" />
-
-        <!-- Botanical Sage Leaves with Veins -->
-        <path d="M56 36 C74 14 102 10 118 22 C98 38 74 44 56 36 Z" fill="url(#leafSage)" />
-        <path d="M60 35 C78 26 96 22 113 22" fill="none" stroke="#e8f1e4" stroke-width="0.7" opacity="0.7" />
-
-        <path d="M34 58 C12 76 10 104 22 120 C38 100 44 76 34 58 Z" fill="url(#leafSage)" />
-        <path d="M33 62 C24 80 22 98 22 115" fill="none" stroke="#e8f1e4" stroke-width="0.7" opacity="0.7" />
-
-        <path d="M66 56 C86 44 108 48 118 62 C98 70 78 66 66 56 Z" fill="url(#leafSage)" opacity="0.9" />
-        <path d="M54 68 C44 88 48 108 60 118 C68 98 64 80 54 68 Z" fill="url(#leafSage)" opacity="0.88" />
-
-        <!-- Main Large Hero Rose -->
-        <use href="#english-rose" transform="translate(46, 46) scale(1.06)" />
-
-        <!-- Companion Medium Rose (Top-Right of Cluster) -->
-        <use href="#english-rose" transform="translate(88, 30) scale(0.68) rotate(24)" />
-
-        <!-- Companion Medium Rose (Bottom-Left of Cluster) -->
-        <use href="#english-rose" transform="translate(28, 88) scale(0.66) rotate(-18)" />
-
-        <!-- Delicate Pink Rosebuds -->
-        <g transform="translate(120, 44) rotate(36)">
-          <path d="M-5 8 C-7 -4 0 -13 0 -13 C0 -13 7 -4 5 8 Z" fill="url(#petalMid)" />
-          <path d="M-3 7 C-4 -1 0 -9 0 -9 C0 -9 4 -1 3 7 Z" fill="url(#petalDeep)" opacity="0.75" />
-          <path d="M-5 8 C-2 12 2 12 5 8 C2 10 -2 10 -5 8 Z" fill="url(#leafSage)" />
-        </g>
-        <g transform="translate(46, 122) rotate(-32)">
-          <path d="M-5 8 C-7 -4 0 -13 0 -13 C0 -13 7 -4 5 8 Z" fill="url(#petalMid)" />
-          <path d="M-3 7 C-4 -1 0 -9 0 -9 C0 -9 4 -1 3 7 Z" fill="url(#petalDeep)" opacity="0.75" />
-          <path d="M-5 8 C-2 12 2 12 5 8 C2 10 -2 10 -5 8 Z" fill="url(#leafSage)" />
-        </g>
-
-        <!-- Tiny Gold & Pearl Berries -->
-        <circle cx="72" cy="64" r="3" fill="url(#leafGold)" />
-        <circle cx="80" cy="58" r="2.2" fill="#fff5f8" stroke="#c69653" stroke-width="0.7" />
-        <circle cx="64" cy="74" r="2.4" fill="url(#leafGold)" />
-        <circle cx="106" cy="20" r="2.4" fill="url(#leafGold)" />
-        <circle cx="18" cy="108" r="2.4" fill="url(#leafGold)" />
+        <path d="M12 106 C26 90 38 68 48 48 C64 34 92 22 130 14" fill="none" stroke="url(#leafGold)" stroke-width="1.35" stroke-linecap="round" />
+        <path d="M18 136 C24 110 34 84 48 60" fill="none" stroke="url(#leafGold)" stroke-width="1.15" stroke-linecap="round" />
+        <path d="M94 20 C106 9 120 8 130 14 C118 23 104 25 94 20 Z" fill="url(#leafGold)" opacity="0.9" />
+        <path d="M20 108 C10 118 10 132 18 142 C28 130 28 118 20 108 Z" fill="url(#leafGold)" opacity="0.88" />
+        <!-- Authentic Rose Leaflets with Fine Veins -->
+        <path d="M52 34 C70 14 98 10 114 20 C94 36 70 42 52 34 Z" fill="url(#leafSage)" />
+        <path d="M56 33 C74 24 92 20 109 20" fill="none" stroke="#dcecd6" stroke-width="0.7" opacity="0.75" />
+        <path d="M32 54 C12 72 10 100 20 116 C36 96 42 72 32 54 Z" fill="url(#leafSage)" />
+        <path d="M31 58 C22 76 20 94 20 110" fill="none" stroke="#dcecd6" stroke-width="0.7" opacity="0.75" />
+        <path d="M62 52 C80 42 100 46 108 58 C90 65 72 61 62 52 Z" fill="url(#leafSage)" opacity="0.9" />
+        <path d="M50 62 C41 80 45 98 56 106 C63 88 59 72 50 62 Z" fill="url(#leafSage)" opacity="0.88" />
+        <!-- Hero & Companion Layered Pink Gulab Roses -->
+        <use href="#english-rose" transform="translate(44, 44) scale(1.04)" />
+        <use href="#english-rose" transform="translate(84, 26) scale(0.64) rotate(22)" />
+        <use href="#english-rose" transform="translate(26, 84) scale(0.62) rotate(-18)" />
+        <!-- Delicate Pink Gulab Buds (Kaliyan) -->
+        <use href="#rose-bud" transform="translate(116, 36) scale(0.95) rotate(56)" />
+        <use href="#rose-bud" transform="translate(38, 116) scale(0.95) rotate(-52)" />
+        <!-- Tiny Gold & Pearl Accents -->
+        <circle cx="68" cy="58" r="2.7" fill="url(#leafGold)" />
+        <circle cx="76" cy="52" r="2" fill="#fff5f8" stroke="#c69653" stroke-width="0.7" />
+        <circle cx="102" cy="18" r="2.2" fill="url(#leafGold)" />
+        <circle cx="18" cy="102" r="2.2" fill="url(#leafGold)" />
       </g>
     </defs>
   </svg>
@@ -1442,11 +1395,11 @@
         </svg>
         <svg class="floral-overlay rose-corner-tr" viewBox="0 0 160 160" aria-hidden="true">
           <use href="#rose-bouquet-corner" />
-        </svg>
-        <svg class="floral-overlay rose-corner-bl" viewBox="0 0 160 160" aria-hidden="true">
+        <!-- Lush Pink Gulab & Gold Foliage Bouquets at Top Arch Corners Only (Zero QR / Text Overlap) -->
+        <svg class="floral-overlay rose-corner-tl" viewBox="0 0 160 160" aria-hidden="true">
           <use href="#rose-bouquet-corner" />
         </svg>
-        <svg class="floral-overlay rose-corner-br" viewBox="0 0 160 160" aria-hidden="true">
+        <svg class="floral-overlay rose-corner-tr" viewBox="0 0 160 160" aria-hidden="true">
           <use href="#rose-bouquet-corner" />
         </svg>
 
