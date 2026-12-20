@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Print Card &amp; WhatsApp PDF Studio | Raza Custom Craft</title>
+
+  <!-- Matching Google Fonts (Same Royal Typography as Web Card) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Crisp Vector SVG QR Code Generator (With Offline/Image Fallback) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+
+  <!-- Dynamic @page Size Style Tag (Updated via JS for 5x7, A5, 6x6, or Mobile PDF) -->
+  <style id="dynamic-page-size">
+    @page { size: 5in 7in; margin: 0; }
+  </style>
+
+  <style>
+    /* ===================================================================== */
+    /* DESIGN TOKENS (100% MATCHED WITH WEB CARD THEME)                      */
+    /* ===================================================================== */
+    :root {
+      --emerald-deep: #042f26;
+      --emerald-royal: #064e3b;
+      --emerald-mid: #0b5d47;
+      --emerald-dark: #021f19;
+      --ivory: #fdfbf7;
+      --ivory-warm: #f6efe2;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dark: #9c7a1a;
+      --text-dark: #062b22;
+      --text-muted: #2d4c43;
+      --studio-bg: #eef2f0;
+      --shadow-card: 0 22px 50px rgba(2, 31, 25, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--studio-bg);
+      color: var(--text-dark);
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body.lang-hi {
+      font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
+    }
+
+    body.lang-ro {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    }
+
+    .heading-font {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    body.lang-hi .heading-font {
+      font-family: 'Noto Sans Devanagari', serif;
+      font-weight: 700;
+    }
+
+    .arabic-font {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+    }
+
+    /* ===================================================================== */
+    /* ISLAMIC GEOMETRIC PATTERNS & LUXURY TEXTURES                          */
+    /* ===================================================================== */
+    .emerald-pattern {
+      background-color: var(--emerald-deep);
+      background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='0.65' stroke-opacity='0.14'%3E%3Cpath d='M40 4 L50 30 L76 40 L50 50 L40 76 L30 50 L4 40 L30 30 Z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .ivory-pattern {
+      background-color: var(--ivory);
+      background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='0.55' stroke-opacity='0.16'%3E%3Cpath d='M40 4 L50 30 L76 40 L50 50 L40 76 L30 50 L4 40 L30 30 Z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .gold-gradient-text {
+      color: var(--gold-light);
+    }
+
+    .diamond-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px auto;
+      width: 150px;
+    }
+
+    .ornament-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* ===================================================================== */
+    /* TOP STUDIO CONTROL BAR (AUTOMATICALLY HIDDEN ON PRINT / PDF)          */
+    /* ===================================================================== */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--emerald-deep);
+      color: var(--ivory);
+      border-bottom: 2px solid var(--gold);
+      padding: 12px 16px;
+      box-shadow: 0 6px 20px rgba(2, 31, 25, 0.25);
+    }
+
+    .studio-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .studio-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f7ecc1, #d4af37 60%, #8f6c12);
+      color: var(--emerald-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 1px solid var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .studio-brand-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+
+    .studio-brand-sub {
+      font-size: 0.72rem;
+      color: rgba(253, 251, 247, 0.78);
+    }
+
+    .studio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--emerald-dark);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 9999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, #d4af37, #f3e5ab);
+      color: var(--emerald-deep);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #b08a20 0%, #d4af37 45%, #f3e5ab 55%, #d4af37 80%, #9c7a1a 100%);
+      color: var(--emerald-deep);
+      border: 1px solid var(--gold-light);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 8px 15px;
+      border-radius: 9999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.32);
+    }
+
+    .btn-outline-gold {
+      background: rgba(6, 78, 59, 0.8);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      transition: background 0.2s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background: var(--emerald-mid);
+    }
+
+    /* Info Strip Under Toolbar */
+    .studio-tip-bar {
+      background: #fdfbf7;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 9px 16px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .studio-tip-bar strong {
+      color: var(--emerald-deep);
+    }
+
+    .size-bar-wrap {
+      max-width: 1120px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .mini-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 9999px;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      color: var(--emerald-deep);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-chip input {
+      accent-color: var(--emerald-deep);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    /* ===================================================================== */
+    /* PREVIEW STAGE & CARD SHEET DIMENSIONS                                 */
+    /* ===================================================================== */
+    .stage {
+      max-width: 1160px;
+      margin: 22px auto 60px;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 32px;
+    }
+
+    .sheet-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .sheet-caption {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      background: #ffffff;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      padding: 5px 14px;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+    }
+
+    /* Base Card Sheet */
+    .card-sheet {
+      position: relative;
+      width: 100%;
+      min-height: 672px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Print Size Proportions on Screen */
+    body.mode-print.size-5x7 .sheet-wrapper { max-width: 480px; }
+    body.mode-print.size-5x7 .card-sheet { min-height: 672px; }
+
+    body.mode-print.size-a5 .sheet-wrapper { max-width: 496px; }
+    body.mode-print.size-a5 .card-sheet { min-height: 704px; }
+
+    body.mode-print.size-6x6 .sheet-wrapper { max-width: 520px; }
+    body.mode-print.size-6x6 .card-sheet { min-height: 520px; }
+
+    /* WhatsApp PDF Mobile-Friendly Proportions */
+    body.mode-whatsapp .sheet-wrapper { max-width: 430px; }
+    body.mode-whatsapp .card-sheet { min-height: 730px; }
+
+    /* 5mm Safe Margin Print Guide Overlay */
+    .bleed-guide {
+      position: absolute;
+      inset: 14px;
+      border: 1.5px dashed rgba(220, 38, 38, 0.65);
+      pointer-events: none;
+      z-index: 25;
+      display: none;
+    }
+
+    .bleed-guide::after {
+      content: "5mm Safe Print Margin";
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      background: rgba(220, 38, 38, 0.85);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body.show-guides .bleed-guide {
+      display: block;
+    }
+
+    /* ===================================================================== */
+    /* SHEET 1: ROYAL COVER / FRONT SIDE (EMERALD GREEN + GOLD ARCH)         */
+    /* ===================================================================== */
+    .cover-outer {
+      flex: 1;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cover-arch {
+      flex: 1;
+      border: 2px solid rgba(212, 175, 55, 0.82);
+      border-radius: 200px 200px 20px 20px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(6, 78, 59, 0.55) 0%, rgba(4, 47, 38, 0.82) 100%);
+    }
+
+    .cover-arch-inner {
+      flex: 1;
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      border-radius: 192px 192px 14px 14px;
+      padding: 24px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      color: var(--ivory);
+      position: relative;
+    }
+
+    .wax-seal-card {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f7ecc1, #d4af37 55%, #8f6c12 100%);
+      border: 2px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.18), 0 8px 18px rgba(0, 0, 0, 0.38);
+      margin-bottom: 6px;
+    }
+
+    .wax-seal-card-ring {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px solid rgba(4, 47, 38, 0.65);
+    }
+
+    .wax-seal-card-text {
+      position: relative;
+      z-index: 1;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--emerald-deep);
+      padding-top: 2px;
+    }
+
+    .cover-bismillah {
+      font-size: 1.48rem;
+      color: var(--gold-light);
+      line-height: 1.5;
+    }
+
+    .cover-bismillah-trans {
+      font-size: 0.68rem;
+      color: rgba(243, 229, 171, 0.85);
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+
+    .cover-dua-box {
+      width: 100%;
+      background: rgba(2, 31, 25, 0.56);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin: 4px 0 8px;
+    }
+
+    .cover-dua-ar {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      line-height: 1.65;
+    }
+
+    .cover-dua-tr {
+      font-size: 0.68rem;
+      color: rgba(253, 251, 247, 0.88);
+      line-height: 1.4;
+    }
+
+    .cover-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .cover-invite-text {
+      font-size: 0.78rem;
+      color: rgba(253, 251, 247, 0.92);
+      max-width: 360px;
+      margin: 4px auto 8px;
+      line-height: 1.5;
+    }
+
+    .cover-couple-panel {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(253, 251, 247, 0.97), rgba(246, 239, 226, 0.96));
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px 12px;
+      color: var(--emerald-deep);
+      box-shadow: 0 8px 20px rgba(2, 31, 25, 0.28);
+      margin: 6px 0;
+    }
+
+    .cover-role {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .cover-name {
+      font-size: 1.42rem;
+      color: var(--emerald-deep);
+      line-height: 1.25;
+      margin: 2px 0;
+    }
+
+    .cover-parent {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .cover-weds-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 14px;
+      border-radius: 9999px;
+      background: var(--emerald-deep);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin: 8px 0;
+      border: 1px solid rgba(212, 175, 55, 0.7);
+    }
+
+    .cover-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 8px;
+      padding: 7px 18px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #d4af37, #f3e5ab);
+      color: var(--emerald-deep);
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .cover-sunnah {
+      font-size: 0.85rem;
+      color: rgba(243, 229, 171, 0.82);
+      margin-top: 6px;
+    }
+
+    /* Square 6x6 Compact Adjustments for Cover */
+    body.mode-print.size-6x6 .cover-arch { border-radius: 130px 130px 18px 18px; }
+    body.mode-print.size-6x6 .cover-arch-inner { border-radius: 122px 122px 12px 12px; padding: 14px 16px 12px; }
+    body.mode-print.size-6x6 .wax-seal-card { width: 54px; height: 54px; margin-bottom: 4px; }
+    body.mode-print.size-6x6 .wax-seal-card-text { font-size: 1.25rem; }
+    body.mode-print.size-6x6 .cover-bismillah { font-size: 1.25rem; }
+    body.mode-print.size-6x6 .cover-dua-box { padding: 5px 10px; margin: 2px 0 4px; }
+    body.mode-print.size-6x6 .cover-dua-ar { font-size: 1rem; }
+    body.mode-print.size-6x6 .cover-couple-panel { padding: 9px 10px; }
+    body.mode-print.size-6x6 .cover-name { font-size: 1.2rem; }
+    body.mode-print.size-6x6 .cover-invite-text { font-size: 0.72rem; margin: 2px auto 4px; }
+
+    /* ===================================================================== */
+    /* SHEET 2: BACK SIDE (PRINT + QR) / PAGE 2 (WHATSAPP CLICKABLE PDF)     */
+    /* ===================================================================== */
+    .back-outer {
+      flex: 1;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .back-frame {
+      flex: 1;
+      border: 2px solid rgba(212, 175, 55, 0.78);
+      border-radius: 20px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      background: rgba(253, 251, 247, 0.94);
+    }
+
+    .back-frame-inner {
+      flex: 1;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 14px;
+      padding: 18px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .back-header {
+      text-align: center;
+    }
+
+    .back-title {
+      font-size: 1.28rem;
+      color: var(--emerald-deep);
+      line-height: 1.2;
+    }
+
+    /* Events List */
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .event-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+
+    .event-badge-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--emerald-deep);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+    }
+
+    .event-row-title {
+      font-size: 0.92rem;
+      color: var(--emerald-deep);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .event-row-time {
+      font-size: 0.75rem;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .event-row-place {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .purdah-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--emerald-deep);
+      color: var(--gold-light);
+      font-size: 0.68rem;
+      font-weight: 600;
+    }
+
+    /* Venue Box */
+    .venue-box {
+      background: var(--ivory-warm);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .venue-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .venue-title-txt {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      margin-top: 2px;
+    }
+
+    .venue-addr-txt {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Clickable Buttons (Shown Prominently in WhatsApp PDF Mode) */
+    .wa-pdf-actions {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    body.mode-whatsapp .wa-pdf-actions {
+      display: flex;
+    }
+
+    .pdf-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pdf-action-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .pdf-link-emerald {
+      background: var(--emerald-deep);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+    }
+
+    .pdf-link-gold {
+      background: linear-gradient(135deg, #d4af37, #f3e5ab);
+      color: var(--emerald-deep);
+      border: 1px solid var(--gold-dark);
+    }
+
+    /* Rabta + QR Split Section (Used in Print Card Mode, Optional Compact in WhatsApp) */
+    .rabta-qr-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      background: var(--emerald-deep);
+      color: var(--ivory);
+      border-radius: 14px;
+      border: 1.5px solid var(--gold);
+      padding: 12px 14px;
+    }
+
+    body.mode-whatsapp .rabta-qr-grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    body.mode-whatsapp .qr-column {
+      display: none;
+    }
+
+    .rabta-heading {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .rabta-host {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .rabta-phone {
+      font-size: 0.76rem;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .rabta-guzarish {
+      font-size: 0.67rem;
+      color: rgba(253, 251, 247, 0.85);
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      line-height: 1.4;
+    }
+
+    /* High-Contrast Print-Safe QR Code Box (Cream BG + Dark Emerald Modules + Thin Gold Border) */
+    .qr-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 112px;
+    }
+
+    .qr-box {
+      width: 96px;
+      height: 96px;
+      background: #fdfbf7;
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .qr-box svg,
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-caption {
+      font-size: 0.61rem;
+      color: var(--gold-light);
+      margin-top: 5px;
+      line-height: 1.25;
+      font-weight: 600;
+    }
+
+    /* Sharai Adab Note & Raza Custom Craft Luxury Footer */
+    .back-bottom-meta {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .adab-note {
+      font-size: 0.65rem;
+      color: var(--emerald-royal);
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-weight: 600;
+    }
+
+    .rcc-print-footer {
+      width: 100%;
+      border-top: 1px solid rgba(212, 175, 55, 0.45);
+      padding-top: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .rcc-credit-line {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .rcc-credit-line a {
+      color: var(--emerald-deep);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.7);
+    }
+
+    .rcc-wa-cta-link {
+      display: none;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--emerald-deep);
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      text-decoration: none;
+    }
+
+    body.mode-whatsapp .rcc-wa-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Square 6x6 Compact Back Side Adjustments */
+    body.mode-print.size-6x6 .back-frame-inner { padding: 12px 14px 10px; gap: 6px; }
+    body.mode-print.size-6x6 .back-title { font-size: 1.08rem; }
+    body.mode-print.size-6x6 .event-row { padding: 6px 10px; }
+    body.mode-print.size-6x6 .event-badge-icon { width: 26px; height: 26px; }
+    body.mode-print.size-6x6 .venue-box { padding: 7px 10px; }
+    body.mode-print.size-6x6 .rabta-qr-grid { padding: 8px 10px; }
+    body.mode-print.size-6x6 .qr-box { width: 78px; height: 78px; }
+    body.mode-print.size-6x6 .qr-column { width: 96px; }
+
+    /* ===================================================================== */
+    /* MODAL EDITOR                                                          */
+    /* ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(2, 20, 16, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--ivory);
+      border-top: 3px solid var(--gold);
+      border-radius: 24px 24px 0 0;
+      width: 100%;
+      max-width: 580px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px 20px 26px;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      color: var(--emerald-deep);
+      font-weight: 700;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--ivory-warm);
+      color: var(--emerald-deep);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .form-section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald-royal);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 14px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: #ffffff;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.82rem;
+    }
+
+    .toggle-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(4, 47, 38, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      margin-bottom: 10px;
+    }
+
+    .toggle-box input {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--emerald-deep);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-reset {
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--ivory-warm);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      color: var(--emerald-deep);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 16px;
+      z-index: 120;
+      background: var(--emerald-deep);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===================================================================== */
+    /* MOBILE SCREEN ADAPTATION                                              */
+    /* ===================================================================== */
+    @media (max-width: 600px) {
+      .studio-bar-inner { justify-content: center; }
+      .studio-controls { justify-content: center; }
+      .form-grid { grid-template-columns: 1fr; }
+      .cover-arch { border-radius: 150px 150px 18px 18px; }
+      .cover-arch-inner { border-radius: 142px 142px 12px 12px; padding: 18px 14px 16px; }
+      .cover-name { font-size: 1.24rem; }
+      .rabta-qr-grid { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    }
+
+    /* ===================================================================== */
+    /* EXACT PRINT & CLICKABLE PDF EXPORT RULES                              */
+    /* ===================================================================== */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .stage {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        display: block !important;
+      }
+
+      .sheet-wrapper {
+        max-width: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .sheet-wrapper:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .card-sheet {
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+      }
+
+      /* Exact Physical Print Sizes */
+      body.mode-print.size-5x7 .card-sheet {
+        width: 5in !important;
+        height: 7in !important;
+        min-height: 7in !important;
+      }
+
+      body.mode-print.size-a5 .card-sheet {
+        width: 148mm !important;
+        height: 210mm !important;
+        min-height: 210mm !important;
+      }
+
+      body.mode-print.size-6x6 .card-sheet {
+        width: 6in !important;
+        height: 6in !important;
+        min-height: 6in !important;
+      }
+
+      /* Exact Mobile-Friendly WhatsApp PDF Size (4.5in x 7.8in) */
+      body.mode-whatsapp .card-sheet {
+        width: 4.5in !important;
+        height: 7.8in !important;
+        min-height: 7.8in !important;
+      }
+
+      /* Never print red margin guides in final PDF */
+      .bleed-guide {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="lang-ro mode-print size-5x7">
+
+  <!-- ===================================================================== -->
+  <!-- TOP STUDIO TOOLBAR (HIDDEN AUTOMATICALLY IN PDF / PRINT)              -->
+  <!-- ===================================================================== -->
+  <header class="studio-bar no-print">
+    <div class="studio-bar-inner">
+      <div class="studio-brand">
+        <div class="studio-badge arabic-font" lang="ur">نِکَاح</div>
+        <div>
+          <div id="t-studio-title" class="studio-brand-title">Print &amp; WhatsApp PDF Studio</div>
+          <div id="t-studio-sub" class="studio-brand-sub">Raza Custom Craft • Matching Sharai Suite</div>
+        </div>
+      </div>
+
+      <div class="studio-controls">
+        <!-- Format Switcher: Print Card vs WhatsApp PDF -->
+        <div class="pill-group" role="group" aria-label="Format Switcher">
+          <button type="button" class="pill-btn active" data-mode="print" id="t-mode-print">Print Card (QR)</button>
+          <button type="button" class="pill-btn" data-mode="whatsapp" id="t-mode-wa">WhatsApp PDF</button>
+        </div>
+
+        <!-- Language Switcher: Hindi (Urdu Script) vs Roman -->
+        <div class="pill-group" role="group" aria-label="Language Switcher">
+          <button type="button" class="pill-btn" data-lang="hi">हिन्दी</button>
+          <button type="button" class="pill-btn active" data-lang="ro">Roman</button>
+        </div>
+
+        <!-- Edit Details & QR Link -->
+        <button type="button" id="open-editor-btn" class="btn-outline-gold">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+          </svg>
+          <span id="t-btn-edit">Tafseel &amp; QR Edit</span>
+        </button>
+
+        <!-- 1-Click PDF Export / Print -->
+        <button type="button" id="btn-export-pdf" class="btn-gold">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M6 9V2h12v7" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span id="t-btn-pdf">PDF Save / Print</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Helpful Export Tip Strip -->
+  <div class="studio-tip-bar no-print" id="t-export-tip">
+    <strong>PDF Tip:</strong> "PDF Save / Print" dabayein → Destination: <strong>Save as PDF</strong> → <strong>Background Graphics: ON</strong> aur <strong>Margins: None</strong> rakhein. WhatsApp PDF mein saare links clickable rahenge!
+  </div>
+
+  <!-- Secondary Options Row (Paper Size & Guides — Only Relevant in Print Mode) -->
+  <div class="size-bar-wrap no-print" id="print-options-bar">
+    <div class="pill-group" role="group" aria-label="Paper Size">
+      <button type="button" class="pill-btn active" data-size="5x7">5 × 7 inch</button>
+      <button type="button" class="pill-btn" data-size="a5">A5 (148×210 mm)</button>
+      <button type="button" class="pill-btn" data-size="6x6">6 × 6 Square</button>
+    </div>
+
+    <label class="mini-chip">
+      <input type="checkbox" id="chk-guides" />
+      <span id="t-lbl-guides">5mm Safe Margin Guide</span>
+    </label>
+
+    <label class="mini-chip">
+      <input type="checkbox" id="chk-arabic-print" checked />
+      <span id="t-lbl-arabic-print">Arabic Kalmaat (Bismillah/Dua)</span>
+    </label>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CARD PREVIEW & PRINTABLE STAGE                                   -->
+  <!-- ===================================================================== -->
+  <main class="stage">
+
+    <!-- =================================================================== -->
+    <!-- SHEET 1: FRONT COVER (PRINT) / PAGE 1 (WHATSAPP PDF)                -->
+    <!-- =================================================================== -->
+    <section class="sheet-wrapper">
+      <div class="sheet-caption no-print" id="t-caption-1">Front Side (Cover)</div>
+
+      <article class="card-sheet emerald-pattern">
+        <div class="bleed-guide" aria-hidden="true"></div>
+
+        <div class="cover-outer">
+          <div class="cover-arch">
+            <div class="cover-arch-inner">
+              <!-- Top Section: Urdu "Nikah" Seal + Optional Arabic Bismillah -->
+              <div style="display:flex;flex-direction:column;align-items:center;width:100%;">
+                <div class="wax-seal-card" aria-label="Nikah">
+                  <span class="wax-seal-card-ring" aria-hidden="true"></span>
+                  <span class="arabic-font wax-seal-card-text" lang="ur">نِکَاح</span>
+                </div>
+
+                <div id="cover-bismillah-block">
+                  <p class="arabic-font cover-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                </div>
+                <p id="p-bismillah-trans" class="cover-bismillah-trans"></p>
+
+                <!-- Masnoon Nikah Dua Box -->
+                <div class="cover-dua-box">
+                  <p id="cover-dua-ar" class="arabic-font cover-dua-ar">بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+                  <p id="p-dua-trans" class="cover-dua-tr"></p>
+                </div>
+              </div>
+
+              <!-- Middle Section: Formal Bride-Side Invitation & Couple Panel -->
+              <div style="width:100%;">
+                <p id="p-cover-kicker" class="cover-kicker"></p>
+                <div class="ornament-divider">
+                  <span class="ornament-line"></span>
+                  <span class="diamond-dot"></span>
+                  <span class="ornament-line"></span>
+                </div>
+                <p id="p-hero-invite" class="cover-invite-text"></p>
+
+                <div class="cover-couple-panel">
+                  <p id="p-bride-badge" class="cover-role"></p>
+                  <h1 id="p-bride-name" class="heading-font cover-name"></h1>
+                  <p id="p-bride-parent" class="cover-parent"></p>
+
+                  <div class="cover-weds-pill">
+                    <span class="diamond-dot"></span>
+                    <span id="p-weds-word"></span>
+                    <span class="diamond-dot"></span>
+                  </div>
+
+                  <p id="p-groom-badge" class="cover-role"></p>
+                  <h2 id="p-groom-name" class="heading-font cover-name"></h2>
+                  <p id="p-groom-parent" class="cover-parent"></p>
+                </div>
+              </div>
+
+              <!-- Bottom Section: Wedding Date Pill & Sunnah Line -->
+              <div style="display:flex;flex-direction:column;align-items:center;">
+                <div class="cover-date-pill">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                  <span id="p-main-date"></span>
+                </div>
+                <p id="cover-sunnah-ar" class="arabic-font cover-sunnah">النِّكَاحُ مِنْ سُنَّتِي</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SHEET 2: BACK SIDE (PRINT + QR) / PAGE 2 (WHATSAPP CLICKABLE PDF)   -->
+    <!-- =================================================================== -->
+    <section class="sheet-wrapper">
+      <div class="sheet-caption no-print" id="t-caption-2">Back Side (Tafseel + QR Code)</div>
+
+      <article class="card-sheet ivory-pattern">
+        <div class="bleed-guide" aria-hidden="true"></div>
+
+        <div class="back-outer">
+          <div class="back-frame">
+            <div class="back-frame-inner">
+
+              <!-- Header -->
+              <div class="back-header">
+                <h2 id="p-schedule-title" class="heading-font back-title"></h2>
+                <div class="ornament-divider" style="margin:6px auto 0;">
+                  <span class="ornament-line"></span>
+                  <span class="diamond-dot"></span>
+                  <span class="ornament-line"></span>
+                </div>
+              </div>
+
+              <!-- 3 Sharai Events (Bride's Side) -->
+              <div class="events-list">
+                <!-- 1. Nikah-e-Masnoon -->
+                <div class="event-row">
+                  <div class="event-badge-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M32 10V15" />
+                      <path d="M32 15C22 20 18 27 18 35H46C46 27 42 20 32 15Z" />
+                      <path d="M12 35H52V54H12V35Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div id="p-ev1-title" class="heading-font event-row-title"></div>
+                    <div id="p-nikah-time" class="event-row-time"></div>
+                    <div id="p-nikah-place" class="event-row-place"></div>
+                  </div>
+                </div>
+
+                <!-- 2. Dawat-e-Ta'am + Purdah Badge -->
+                <div class="event-row">
+                  <div class="event-badge-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M32 8V14" />
+                      <path d="M14 40C14 28 22 18 32 18C42 18 50 28 50 40H14Z" />
+                      <path d="M10 46H54" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div id="p-ev2-title" class="heading-font event-row-title"></div>
+                    <div id="p-dawat-time" class="event-row-time"></div>
+                    <div id="p-dawat-place" class="event-row-place"></div>
+                    <div class="purdah-strip">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2.2" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      </svg>
+                      <span id="p-pardah-badge"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. Rukhsati -->
+                <div class="event-row">
+                  <div class="event-badge-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div id="p-ev3-title" class="heading-font event-row-title"></div>
+                    <div id="p-rukhsati-time" class="event-row-time"></div>
+                    <div id="p-rukhsati-place" class="event-row-place"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Venue Box -->
+              <div class="venue-box">
+                <div id="p-venue-title" class="venue-label"></div>
+                <div id="p-venue-name" class="heading-font venue-title-txt"></div>
+                <div id="p-venue-address" class="venue-addr-txt"></div>
+              </div>
+
+              <!-- Clickable Buttons (Active in WhatsApp PDF Mode) -->
+              <div class="wa-pdf-actions">
+                <a id="p-link-maps" href="#" target="_blank" rel="noopener noreferrer" class="pdf-action-link pdf-link-emerald">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                  </svg>
+                  <span id="p-btn-maps"></span>
+                </a>
+                <div class="pdf-btn-row">
+                  <a id="p-link-call" href="#" class="pdf-action-link pdf-link-emerald">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    <span id="p-btn-call"></span>
+                  </a>
+                  <a id="p-link-wa" href="#" target="_blank" rel="noopener noreferrer" class="pdf-action-link pdf-link-gold">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.96.56 3.79 1.54 5.33L2 22l4.82-1.5A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.15c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.28-5.06-4.48-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.69.52.25.6.86 2.08.93 2.23.08.15.13.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.11 1.33 2.41 1.48.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.22.58.35.08.13.08.73-.17 1.41z" />
+                    </svg>
+                    <span id="p-btn-wa"></span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Rabta (Ahl-e-Khana) + High-Contrast Scannable QR Code -->
+              <div class="rabta-qr-grid emerald-pattern">
+                <div>
+                  <div id="p-rabta-title" class="rabta-heading"></div>
+                  <div id="p-rabta-host" class="rabta-host"></div>
+                  <div id="p-rabta-contact" class="rabta-phone"></div>
+                  <div id="p-guzarish" class="rabta-guzarish"></div>
+                </div>
+
+                <!-- Print-Safe QR Box (Cream Box, Dark Emerald QR, Thin Gold Border) -->
+                <div class="qr-column">
+                  <div id="qr-container" class="qr-box" aria-label="Digital Card QR Code"></div>
+                  <div id="p-qr-caption" class="qr-caption"></div>
+                </div>
+              </div>
+
+              <!-- Bottom: Sharai Adab Note & Raza Custom Craft Luxury Credit -->
+              <div class="back-bottom-meta">
+                <div id="p-adab-note" class="adab-note"></div>
+
+                <div class="rcc-print-footer">
+                  <div class="rcc-credit-line">
+                    <span id="p-rcc-label"></span>
+                    <a id="p-rcc-brand" href="https://razacustomcraft.in" target="_blank" rel="noopener noreferrer">Raza Custom Craft</a>
+                    <span> • </span>
+                    <a href="https://razacustomcraft.in" target="_blank" rel="noopener noreferrer">razacustomcraft.in</a>
+                  </div>
+                  <a id="p-rcc-cta-link" href="https://razacustomcraft.in" target="_blank" rel="noopener noreferrer" class="rcc-wa-cta-link">
+                    <span id="p-rcc-cta"></span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- EDIT DETAILS & QR LINK MODAL (SYNCS WITH WEB CARD STORAGE)            -->
+  <!-- ===================================================================== -->
+  <div id="editor-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="t-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="t-modal-title" class="modal-title">Tafseelat aur QR Code Edit Karein</h3>
+        <button id="close-editor-btn" type="button" class="close-btn" aria-label="Close">✕</button>
+      </div>
+
+      <form id="editor-form">
+        <!-- Sharai Privacy Toggle -->
+        <div class="toggle-box">
+          <input id="in-hide-bride" type="checkbox" />
+          <label for="in-hide-bride">
+            <strong>Sharai Privacy (दुलहन का नाम पर्दे में रखें)</strong><br />
+            <span style="font-size:0.73rem;color:#2d4c43;">ON hone par "Dukhtar-e-Nek Akhtar / दुख़्तर-ए-नेक अख़्तर" dikhega.</span>
+          </label>
+        </div>
+
+        <!-- QR Code Live Web Card URL -->
+        <p class="form-section-title">QR Code Link (Digital Web Card)</p>
+        <div class="form-group">
+          <label for="in-qr-url">Web Card URL (Print Card ka QR ise scan karega)</label>
+          <input id="in-qr-url" type="url" placeholder="https://razacustomcraft.in/dawat-e-nikah" />
+        </div>
+
+        <p class="form-section-title">Mezban &amp; Naam</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="in-host-ro">Mezban (Roman)</label>
+            <input id="in-host-ro" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-host-hi">मेज़बान (हिन्दी)</label>
+            <input id="in-host-hi" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-bride-ro">Dulhan ka Naam (Roman)</label>
+            <input id="in-bride-ro" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-bride-hi">दुलहन का नाम (हिन्दी)</label>
+            <input id="in-bride-hi" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-groom-ro">Dulha ka Naam (Roman)</label>
+            <input id="in-groom-ro" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-groom-hi">दूल्हे का नाम (हिन्दी)</label>
+            <input id="in-groom-hi" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-groom-father-ro">Dulha ke Walid (Roman)</label>
+            <input id="in-groom-father-ro" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-groom-father-hi">दूल्हे के वालिद (हिन्दी)</label>
+            <input id="in-groom-father-hi" type="text" />
+          </div>
+        </div>
+
+        <p class="form-section-title">Tarikh aur Taqreebat ke Auqat</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="in-date-ro">Tarikh (Roman)</label>
+            <input id="in-date-ro" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-date-hi">तारीख़ (हिन्दी)</label>
+            <input id="in-date-hi" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-nikah-time-ro">Nikah Waqt (Roman)</label>
+            <input id="in-nikah-time-ro" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-nikah-time-hi">निकाह का वक़्त (हिन्दी)</label>
+            <input id="in-nikah-time-hi" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-nikah-place-ro">Nikah Jagah (Roman)</label>
+            <input id="in-nikah-place-ro" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-nikah-place-hi">निकाह की जगह (हिन्दी)</label>
+            <input id="in-nikah-place-hi" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-dawat-time-ro">Dawat-e-Ta'am Waqt (Roman)</label>
+            <input id="in-dawat-time-ro" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-dawat-time-hi">दावत-ए-तआम वक़्त (हिन्दी)</label>
+            <input id="in-dawat-time-hi" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-rukhsati-time-ro">Rukhsati Waqt (Roman)</label>
+            <input id="in-rukhsati-time-ro" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-rukhsati-time-hi">रुख़सती का वक़्त (हिन्दी)</label>
+            <input id="in-rukhsati-time-hi" type="text" />
+          </div>
+        </div>
+
+        <p class="form-section-title">Maqam-e-Taqreeb &amp; Map</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="in-venue-name-ro">Hall / Lawn (Roman)</label>
+            <input id="in-venue-name-ro" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-venue-name-hi">हॉल / लॉन का नाम (हिन्दी)</label>
+            <input id="in-venue-name-hi" type="text" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="in-venue-addr-ro">Pura Pata (Roman)</label>
+          <textarea id="in-venue-addr-ro" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="in-venue-addr-hi">पूरा पता (हिन्दी)</label>
+          <textarea id="in-venue-addr-hi" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="in-maps-url">Google Maps Link</label>
+          <input id="in-maps-url" type="url" />
+        </div>
+
+        <p class="form-section-title">Rabta &amp; Raza Custom Craft</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="in-contact-name-ro">Rabta Naam (Roman)</label>
+            <input id="in-contact-name-ro" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-contact-name-hi">राब्ता नाम (हिन्दी)</label>
+            <input id="in-contact-name-hi" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-family-call">Call Number</label>
+            <input id="in-family-call" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="in-family-wa">WhatsApp Number</label>
+            <input id="in-family-wa" type="text" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="in-rcc-wa">Raza Custom Craft Business WhatsApp (Optional)</label>
+          <input id="in-rcc-wa" type="text" placeholder="e.g. +91 9876543210 (blank = razacustomcraft.in)" />
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-reset" type="button" class="btn-reset">Default Bahal Karein</button>
+          <button type="submit" class="btn-gold">Tafseelat Save Karein</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast no-print"></div>
+
+  <!-- ===================================================================== -->
+  <!-- PURE VANILLA JAVASCRIPT (SYNCED DATA, DYNAMIC QR, EXACT PDF EXPORT)   -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Shared storage key with Web Card (shadi_card.html) + Print-specific QR URL
+      var STORAGE_KEY = 'sharai_shadi_card_rcc_v2';
+      var QR_STORAGE_KEY = 'sharai_shadi_card_qr_url_v1';
+
+      var DEFAULT_DATA = {
+        hideBrideName: true,
+        hostRo: 'Janab Muhammad Ahmad Sahab wa Ahl-e-Khana',
+        hostHi: 'जनाब मुहम्मद अहमद साहब व अहल-ए-ख़ाना',
+        brideRo: 'Ayesha Khatoon',
+        brideHi: 'आयशा ख़ातून',
+        groomRo: 'Muhammad Zaid Sahab',
+        groomHi: 'मुहम्मद ज़ैद साहब',
+        groomFatherRo: 'Janab Abdurrahman Sahab',
+        groomFatherHi: 'जनाब अब्दुर्रहमान साहब',
+        dateRo: 'Itwar, 27 December 2026',
+        dateHi: 'इतवार, 27 दिसम्बर 2026',
+        nikahTimeRo: 'Baad Namaz-e-Zuhar, Dopahar 1:30 baje',
+        nikahTimeHi: 'बाद नमाज़-ए-ज़ुहर, दोपहर 1:30 बजे',
+        nikahPlaceRo: 'Baad Namaz-e-Zuhar, Masjid-e-Noor',
+        nikahPlaceHi: 'बाद नमाज़-ए-ज़ुहर, मस्जिद-ए-नूर',
+        dawatTimeRo: 'Dopahar 2:15 baje se',
+        dawatTimeHi: 'दोपहर 2:15 बजे से',
+        rukhsatiTimeRo: 'Baad Namaz-e-Asr, Shaam 5:00 baje',
+        rukhsatiTimeHi: 'बाद नमाज़-ए-असर, शाम 5:00 बजे',
+        venueNameRo: 'Royal Emerald Banquet Lawn',
+        venueNameHi: 'रॉयल एमरल्ड बैंक्वेट लॉन',
+        venueAddrRo: 'Royal Emerald Banquet Lawn, Bypass Road, Modasa, Gujarat',
+        venueAddrHi: 'रॉयल एमरल्ड बैंक्वेट लॉन, बायपास रोड, मोडासा, गुजरात',
+        mapsUrl: 'https://maps.google.com/?q=Modasa,Gujarat',
+        contactNameRo: 'Janab Muhammad Ahmad Sahab',
+        contactNameHi: 'जनाब मुहम्मद अहमद साहब',
+        familyCall: '+91 98765 43210',
+        familyWa: '+91 98765 43210',
+        rccWa: '',
+        qrUrl: 'https://razacustomcraft.in'
+      };
+
+      // Strictly Pure Urdu Wording in Both Roman and Devanagari (हिन्दी)
+      var UI = {
+        ro: {
+          studioTitle: 'Print & WhatsApp PDF Studio',
+          studioSub: 'Raza Custom Craft • Matching Sharai Suite',
+          modePrint: 'Print Card (QR)',
+          modeWa: 'WhatsApp PDF',
+          btnEdit: 'Tafseel & QR Edit',
+          btnPdf: 'PDF Save / Print',
+          lblGuides: '5mm Safe Margin Guide',
+          lblArabicPrint: 'Arabic Kalmaat (Bismillah/Dua)',
+          caption1Print: 'Front Side (Print Cover)',
+          caption2Print: 'Back Side (Tafseel + QR Code)',
+          caption1Wa: 'Page 1 (Dawat-Nama Cover)',
+          caption2Wa: 'Page 2 (Tafseel + Clickable Links)',
+          bismillahTrans: 'Shuru Allah ke naam se jo bada Meherban aur Nihayat Rehem wala hai',
+          duaTrans: 'Allah tumhein barkat ata farmaye aur tum par barkat nazil farmaye aur tum dono ko khair wa bhalai mein jama rakhe.',
+          coverKicker: 'Dawat-e-Shadi',
+          heroInvite: function (host) {
+            return 'Dawat-Nama Ba-Janib: ' + host + ' — Aap ahl-o-ayal ke hamrah ba-izzat mad\'oo hain. Hamari sahibzadi ke Nikah-e-Masnoon mein shirkat ki pur-khuloos dawat hai.';
+          },
+          privateBride: 'Dukhtar-e-Nek Akhtar',
+          brideBadge: 'Dawat-Nama Ba-Janib',
+          brideParent: function (host) { return 'Bint-e ' + host; },
+          wedsWord: 'Hamrah',
+          groomBadge: 'Noshah-e-Masarrat',
+          groomParent: function (father) { return 'Ibn-e-' + father; },
+          scheduleTitle: 'Taqreebat Ki Tafseel',
+          ev1Title: 'Nikah-e-Masnoon',
+          ev2Title: 'Dawat-e-Ta\'am',
+          ev3Title: 'Rukhsati',
+          rukhsatiNote: 'Duaon ke saye mein',
+          pardahBadge: 'Khawateen ke liye purdah ka alag intizam hai',
+          venueTitle: 'Maqam-e-Taqreeb',
+          btnMaps: 'Google Map Location Kholein',
+          btnCall: 'Call Karein',
+          btnWa: 'WhatsApp Message',
+          rabtaTitle: 'Rabta (Ahl-e-Khana)',
+          guzarish: 'Khaas Guzarish: Waqt ki pabandi farmayein aur sharai purdah ka khaas khayal rakhein. Aapki duaein hamare liye sabse bada tohfa hain.',
+          qrCaption: 'Google Map Location aur Digital Card ke liye Scan Karein',
+          adabNote: 'Is card mein muqaddas kalmaat darj hain, barah-e-karam iski behurmati na karein.',
+          rccLabel: 'Tayyar Karda: ',
+          rccBrand: 'Raza Custom Craft',
+          rccCta: 'Apni shadi ke liye aisa card banwayein',
+          modalTitle: 'Tafseelat aur QR Code Edit Karein',
+          toastSaved: 'Tafseelat aur QR Code update ho gaye!',
+          toastReset: 'Default tafseelat bahal ho gayi hain.'
+        },
+        hi: {
+          studioTitle: 'प्रिंट व व्हाट्सऐप PDF स्टूडियो',
+          studioSub: 'रज़ा कस्टम क्राफ़्ट • मैचिंग शरई कार्ड',
+          modePrint: 'प्रिंट कार्ड (QR)',
+          modeWa: 'व्हाट्सऐप PDF',
+          btnEdit: 'तफ़सील व QR एडिट',
+          btnPdf: 'PDF सेव / प्रिंट',
+          lblGuides: '5mm सेफ़ मार्जिन गाइड',
+          lblArabicPrint: 'अरबी कलमात (बिस्मिल्लाह/दुआ)',
+          caption1Print: 'फ्रंट साइड (प्रिंट कवर)',
+          caption2Print: 'बैक साइड (तफ़सील + QR कोड)',
+          caption1Wa: 'पेज 1 (दावत-नामा कवर)',
+          caption2Wa: 'पेज 2 (तफ़सील + क्लिकेबल लिंक्स)',
+          bismillahTrans: 'शुरू अल्लाह के नाम से जो बड़ा मेहरबान और निहायत रहम वाला है',
+          duaTrans: 'अल्लाह तुम्हें बरकत अता फ़रमाए और तुम पर बरकत नाज़िल फ़रमाए और तुम दोनों को ख़ैर व भलाई में जमा रखे।',
+          coverKicker: 'दावत-ए-शादी',
+          heroInvite: function (host) {
+            return 'दावत-नामा ब-जानिब: ' + host + ' — आप अहल-ओ-अयाल के हमराह बा-इज़्ज़त मदऊ हैं। हमारी साहबज़ादी के निकाह-ए-मसनून में शिरकत की पुर-ख़ुलूस दावत है।';
+          },
+          privateBride: 'दुख़्तर-ए-नेक अख़्तर',
+          brideBadge: 'दावत-नामा ब-जानिब',
+          brideParent: function (host) { return 'बिन्त-ए ' + host; },
+          wedsWord: 'हमराह',
+          groomBadge: 'नौशाह-ए-मसर्रत',
+          groomParent: function (father) { return 'इब्न-ए-' + father; },
+          scheduleTitle: 'तक़रीबात की तफ़सील',
+          ev1Title: 'निकाह-ए-मसनून',
+          ev2Title: 'दावत-ए-तआम',
+          ev3Title: 'रुख़सती',
+          rukhsatiNote: 'दुआओं के साये में',
+          pardahBadge: 'ख़वातीन के लिए पर्दे का अलग इंतिज़ाम है',
+          venueTitle: 'मक़ाम-ए-तक़रीब',
+          btnMaps: 'गूगल मैप लोकेशन खोलें',
+          btnCall: 'कॉल करें',
+          btnWa: 'व्हाट्सऐप मैसेज',
+          rabtaTitle: 'राब्ता (अहल-ए-ख़ाना)',
+          guzarish: 'ख़ास गुज़ारिश: वक़्त की पाबंदी फ़रमाएँ और शरई पर्दे का ख़ास ख़याल रखें। आपकी दुआएँ हमारे लिए सबसे बड़ा तोहफ़ा हैं।',
+          qrCaption: 'गूगल मैप लोकेशन और डिजिटल कार्ड के लिए स्कैन करें',
+          adabNote: 'इस कार्ड में मुक़द्दस कलमात दर्ज हैं, बराह-ए-करम इसकी बेहुर्मती न करें।',
+          rccLabel: 'तैयार कर्दा: ',
+          rccBrand: 'रज़ा कस्टम क्राफ़्ट',
+          rccCta: 'अपनी शादी के लिए ऐसा कार्ड बनवाएँ',
+          modalTitle: 'तफ़सीलात और QR कोड एडिट करें',
+          toastSaved: 'तफ़सीलात और QR कोड अपडेट हो गए!',
+          toastReset: 'डिफ़ॉल्ट तफ़सीलात बहाल हो गई हैं।'
+        }
+      };
+
+      var currentLang = 'ro';
+      var currentMode = 'print';   // 'print' | 'whatsapp'
+      var currentSize = '5x7';     // '5x7' | 'a5' | '6x6'
+      var showArabic = true;
+      var cardData = loadData();
+      var toastTimer = null;
+
+      /* =================================================================== */
+      /* HELPER UTILITIES                                                    */
+      /* =================================================================== */
+      function byId(id) { return document.getElementById(id); }
+
+      function setText(id, val) {
+        var el = byId(id);
+        if (el) el.textContent = val || '';
+      }
+
+      function setVal(id, val) {
+        var el = byId(id);
+        if (el) el.value = val || '';
+      }
+
+      function getVal(id, fallback) {
+        var el = byId(id);
+        if (!el) return fallback || '';
+        var v = (el.value || '').trim();
+        return v !== '' ? v : (fallback || '');
+      }
+
+      function cleanTel(phone) {
+        return String(phone || '').replace(/[^+\d]/g, '');
+      }
+
+      function cleanWa(phone) {
+        var d = String(phone || '').replace(/\D/g, '');
+        if (d.length === 10) d = '91' + d;
+        return d;
+      }
+
+      function showToast(msg) {
+        var t = byId('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3000);
+      }
+
+      function cloneDefaults() {
+        var out = {};
+        for (var k in DEFAULT_DATA) {
+          if (Object.prototype.hasOwnProperty.call(DEFAULT_DATA, k)) out[k] = DEFAULT_DATA[k];
+        }
+        return out;
+      }
+
+      function loadData() {
+        var base = cloneDefaults();
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              for (var k in base) {
+                if (Object.prototype.hasOwnProperty.call(parsed, k)) base[k] = parsed[k];
+              }
+            }
+          }
+          var savedQr = window.localStorage.getItem(QR_STORAGE_KEY);
+          if (savedQr && savedQr.trim() !== '') {
+            base.qrUrl = savedQr.trim();
+          }
+        } catch (err) {
+          // Ignore sandbox storage errors
+        }
+        return base;
+      }
+
+      function saveData(data) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          window.localStorage.setItem(QR_STORAGE_KEY, data.qrUrl || DEFAULT_DATA.qrUrl);
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      /* =================================================================== */
+      /* HIGH-CONTRAST VECTOR QR CODE GENERATOR (EMERALD ON CREAM)           */
+      /* =================================================================== */
+      function renderQRCode(urlText) {
+        var container = byId('qr-container');
+        if (!container) return;
+
+        var safeUrl = (urlText || DEFAULT_DATA.qrUrl).trim();
+        container.innerHTML = '';
+
+        try {
+          if (typeof window.qrcode === 'function') {
+            var qr = window.qrcode(0, 'M');
+            qr.addData(safeUrl);
+            qr.make();
+
+            var count = qr.getModuleCount();
+            var margin = 2;
+            var total = count + margin * 2;
+            var paths = [];
+
+            for (var r = 0; r < count; r++) {
+              for (var c = 0; c < count; c++) {
+                if (qr.isDark(r, c)) {
+                  paths.push('M' + (c + margin) + ',' + (r + margin) + 'h1v1h-1z');
+                }
+              }
+            }
+
+            var svgHtml =
+              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" shape-rendering="crispEdges">' +
+              '<rect width="100%" height="100%" fill="#fdfbf7"/>' +
+              '<path d="' + paths.join('') + '" fill="#042f26"/>' +
+              '</svg>';
+
+            container.innerHTML = svgHtml;
+            return;
+          }
+        } catch (err) {
+          // Fallback to image API below
+        }
+
+        // Clean Fallback Image if CDN script didn't load
+        var img = document.createElement('img');
+        img.alt = 'Scan QR Code';
+        img.src =
+          'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&color=042f26&bgcolor=fdfbf7&data=' +
+          encodeURIComponent(safeUrl);
+        img.onerror = function () {
+          container.innerHTML =
+            '<div style="font-size:9px;color:#042f26;font-weight:700;text-align:center;padding:4px;">QR Ready<br/>' +
+            'razacustomcraft.in</div>';
+        };
+        container.appendChild(img);
+      }
+
+      /* =================================================================== */
+      /* DYNAMIC @page PRINT SIZE & LAYOUT STATE                             */
+      /* =================================================================== */
+      function updatePageCSS() {
+        var styleTag = byId('dynamic-page-size');
+        if (!styleTag) return;
+
+        if (currentMode === 'whatsapp') {
+          styleTag.textContent = '@page { size: 4.5in 7.8in; margin: 0; }';
+        } else if (currentSize === 'a5') {
+          styleTag.textContent = '@page { size: 148mm 210mm; margin: 0; }';
+        } else if (currentSize === '6x6') {
+          styleTag.textContent = '@page { size: 6in 6in; margin: 0; }';
+        } else {
+          styleTag.textContent = '@page { size: 5in 7in; margin: 0; }';
+        }
+      }
+
+      function syncBodyClasses() {
+        document.body.classList.toggle('lang-hi', currentLang === 'hi');
+        document.body.classList.toggle('lang-ro', currentLang === 'ro');
+        document.documentElement.lang = currentLang === 'hi' ? 'hi' : 'en';
+
+        document.body.classList.toggle('mode-print', currentMode === 'print');
+        document.body.classList.toggle('mode-whatsapp', currentMode === 'whatsapp');
+
+        document.body.classList.remove('size-5x7', 'size-a5', 'size-6x6');
+        document.body.classList.add('size-' + currentSize);
+
+        // Toggle paper size & margin guide bar visibility
+        var printBar = byId('print-options-bar');
+        if (printBar) {
+          printBar.style.display = currentMode === 'print' ? 'flex' : 'none';
+        }
+
+        // Update active button states
+        var langBtns = document.querySelectorAll('[data-lang]');
+        for (var i = 0; i < langBtns.length; i++) {
+          langBtns[i].classList.toggle('active', langBtns[i].getAttribute('data-lang') === currentLang);
+        }
+
+        var modeBtns = document.querySelectorAll('[data-mode]');
+        for (var j = 0; j < modeBtns.length; j++) {
+          modeBtns[j].classList.toggle('active', modeBtns[j].getAttribute('data-mode') === currentMode);
+        }
+
+        var sizeBtns = document.querySelectorAll('[data-size]');
+        for (var k = 0; k < sizeBtns.length; k++) {
+          sizeBtns[k].classList.toggle('active', sizeBtns[k].getAttribute('data-size') === currentSize);
+        }
+
+        updatePageCSS();
+      }
+
+      /* =================================================================== */
+      /* RENDER CARD CONTENT                                                 */
+      /* =================================================================== */
+      function renderAll() {
+        var isHi = currentLang === 'hi';
+        var t = UI[currentLang];
+
+        var host = isHi ? cardData.hostHi : cardData.hostRo;
+        var brideActual = isHi ? cardData.brideHi : cardData.brideRo;
+        var brideDisplay = cardData.hideBrideName ? t.privateBride : brideActual;
+        var groom = isHi ? cardData.groomHi : cardData.groomRo;
+        var groomFather = isHi ? cardData.groomFatherHi : cardData.groomFatherRo;
+        var dateText = isHi ? cardData.dateHi : cardData.dateRo;
+        var nikahTime = isHi ? cardData.nikahTimeHi : cardData.nikahTimeRo;
+        var nikahPlace = isHi ? cardData.nikahPlaceHi : cardData.nikahPlaceRo;
+        var dawatTime = isHi ? cardData.dawatTimeHi : cardData.dawatTimeRo;
+        var rukhsatiTime = isHi ? cardData.rukhsatiTimeHi : cardData.rukhsatiTimeRo;
+        var venueName = isHi ? cardData.venueNameHi : cardData.venueNameRo;
+        var venueAddr = isHi ? cardData.venueAddrHi : cardData.venueAddrRo;
+        var contactName = isHi ? cardData.contactNameHi : cardData.contactNameRo;
+
+        // Toolbar & Captions
+        setText('t-studio-title', t.studioTitle);
+        setText('t-studio-sub', t.studioSub);
+        setText('t-mode-print', t.modePrint);
+        setText('t-mode-wa', t.modeWa);
+        setText('t-btn-edit', t.btnEdit);
+        setText('t-btn-pdf', t.btnPdf);
+        setText('t-lbl-guides', t.lblGuides);
+        setText('t-lbl-arabic-print', t.lblArabicPrint);
+        setText('t-modal-title', t.modalTitle);
+
+        setText('t-caption-1', currentMode === 'print' ? t.caption1Print : t.caption1Wa);
+        setText('t-caption-2', currentMode === 'print' ? t.caption2Print : t.caption2Wa);
+
+        // Arabic Kalmaat Toggle (Print Adab Safety)
+        var showArNow = currentMode === 'whatsapp' ? true : showArabic;
+        var bismillahEl = byId('cover-bismillah-block');
+        var duaArEl = byId('cover-dua-ar');
+        var sunnahArEl = byId('cover-sunnah-ar');
+        var adabEl = byId('p-adab-note');
+
+        if (bismillahEl) bismillahEl.style.display = showArNow ? 'block' : 'none';
+        if (duaArEl) duaArEl.style.display = showArNow ? 'block' : 'none';
+        if (sunnahArEl) sunnahArEl.style.display = showArNow ? 'block' : 'none';
+        if (adabEl) {
+          adabEl.style.display = (currentMode === 'print' && showArNow) ? 'inline-block' : 'none';
+          adabEl.textContent = t.adabNote;
+        }
+
+        // Sheet 1: Cover
+        setText('p-bismillah-trans', t.bismillahTrans);
+        setText('p-dua-trans', t.duaTrans);
+        setText('p-cover-kicker', t.coverKicker);
+        setText('p-hero-invite', t.heroInvite(host));
+        setText('p-bride-badge', t.brideBadge);
+        setText('p-bride-name', brideDisplay);
+        setText('p-bride-parent', t.brideParent(host));
+        setText('p-weds-word', t.wedsWord);
+        setText('p-groom-badge', t.groomBadge);
+        setText('p-groom-name', groom);
+        setText('p-groom-parent', t.groomParent(groomFather));
+        setText('p-main-date', dateText);
+
+        // Sheet 2: Schedule & Venue
+        setText('p-schedule-title', t.scheduleTitle);
+        setText('p-ev1-title', t.ev1Title);
+        setText('p-nikah-time', dateText + ' • ' + nikahTime);
+        setText('p-nikah-place', nikahPlace);
+
+        setText('p-ev2-title', t.ev2Title);
+        setText('p-dawat-time', dateText + ' • ' + dawatTime);
+        setText('p-dawat-place', venueName);
+        setText('p-pardah-badge', t.pardahBadge);
+
+        setText('p-ev3-title', t.ev3Title);
+        setText('p-rukhsati-time', dateText + ' • ' + rukhsatiTime);
+        setText('p-rukhsati-place', t.rukhsatiNote);
+
+        setText('p-venue-title', t.venueTitle);
+        setText('p-venue-name', venueName);
+        setText('p-venue-address', venueAddr);
+
+        // Clickable Links (Active in Exported WhatsApp PDF)
+        setText('p-btn-maps', t.btnMaps);
+        setText('p-btn-call', t.btnCall);
+        setText('p-btn-wa', t.btnWa);
+
+        var mapsLink = byId('p-link-maps');
+        if (mapsLink) {
+          mapsLink.href = cardData.mapsUrl || ('https://maps.google.com/?q=' + encodeURIComponent(venueAddr));
+        }
+
+        var callLink = byId('p-link-call');
+        if (callLink) {
+          callLink.href = 'tel:' + cleanTel(cardData.familyCall);
+        }
+
+        var waLink = byId('p-link-wa');
+        if (waLink) {
+          var waDigits = cleanWa(cardData.familyWa || cardData.familyCall);
+          var waMsg = isHi
+            ? 'अस्सलामु अलैकुम, दावत-ए-शादी के बारे में मालूमात करनी है।'
+            : 'Assalamu Alaikum, Dawat-e-Shadi ke baare mein maloomat karni hai.';
+          waLink.href = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(waMsg);
+        }
+
+        // Rabta & QR
+        setText('p-rabta-title', t.rabtaTitle);
+        setText('p-rabta-host', host);
+        setText('p-rabta-contact', contactName + ' • ' + cardData.familyCall);
+        setText('p-guzarish', t.guzarish);
+        setText('p-qr-caption', t.qrCaption);
+
+        // Raza Custom Craft Footer
+        setText('p-rcc-label', t.rccLabel);
+        setText('p-rcc-brand', t.rccBrand);
+        setText('p-rcc-cta', t.rccCta);
+
+        var rccCtaLink = byId('p-rcc-cta-link');
+        if (rccCtaLink) {
+          var rccDigits = cleanWa(cardData.rccWa);
+          if (rccDigits.length >= 10) {
+            var rccMsg = isHi
+              ? 'अस्सलामु अलैकुम, मुझे अपनी शादी के लिए ऐसा ही डिजिटल और प्रिंट कार्ड बनवाना है।'
+              : 'Assalamu Alaikum, mujhe apni shadi ke liye aisa hi digital aur print card banwana hai.';
+            rccCtaLink.href = 'https://wa.me/' + rccDigits + '?text=' + encodeURIComponent(rccMsg);
+          } else {
+            rccCtaLink.href = 'https://razacustomcraft.in';
+          }
+        }
+
+        renderQRCode(cardData.qrUrl);
+      }
+
+      /* =================================================================== */
+      /* EDITOR MODAL FORM SYNC                                              */
+      /* =================================================================== */
+      function fillForm() {
+        var hideChk = byId('in-hide-bride');
+        if (hideChk) hideChk.checked = Boolean(cardData.hideBrideName);
+
+        setVal('in-qr-url', cardData.qrUrl);
+        setVal('in-host-ro', cardData.hostRo);
+        setVal('in-host-hi', cardData.hostHi);
+        setVal('in-bride-ro', cardData.brideRo);
+        setVal('in-bride-hi', cardData.brideHi);
+        setVal('in-groom-ro', cardData.groomRo);
+        setVal('in-groom-hi', cardData.groomHi);
+        setVal('in-groom-father-ro', cardData.groomFatherRo);
+        setVal('in-groom-father-hi', cardData.groomFatherHi);
+        setVal('in-date-ro', cardData.dateRo);
+        setVal('in-date-hi', cardData.dateHi);
+        setVal('in-nikah-time-ro', cardData.nikahTimeRo);
+        setVal('in-nikah-time-hi', cardData.nikahTimeHi);
+        setVal('in-nikah-place-ro', cardData.nikahPlaceRo);
+        setVal('in-nikah-place-hi', cardData.nikahPlaceHi);
+        setVal('in-dawat-time-ro', cardData.dawatTimeRo);
+        setVal('in-dawat-time-hi', cardData.dawatTimeHi);
+        setVal('in-rukhsati-time-ro', cardData.rukhsatiTimeRo);
+        setVal('in-rukhsati-time-hi', cardData.rukhsatiTimeHi);
+        setVal('in-venue-name-ro', cardData.venueNameRo);
+        setVal('in-venue-name-hi', cardData.venueNameHi);
+        setVal('in-venue-addr-ro', cardData.venueAddrRo);
+        setVal('in-venue-addr-hi', cardData.venueAddrHi);
+        setVal('in-maps-url', cardData.mapsUrl);
+        setVal('in-contact-name-ro', cardData.contactNameRo);
+        setVal('in-contact-name-hi', cardData.contactNameHi);
+        setVal('in-family-call', cardData.familyCall);
+        setVal('in-family-wa', cardData.familyWa);
+        setVal('in-rcc-wa', cardData.rccWa);
+      }
+
+      function readForm() {
+        var hideChk = byId('in-hide-bride');
+        var rccWaInput = byId('in-rcc-wa');
+
+        return {
+          hideBrideName: hideChk ? hideChk.checked : true,
+          qrUrl: getVal('in-qr-url', DEFAULT_DATA.qrUrl),
+          hostRo: getVal('in-host-ro', DEFAULT_DATA.hostRo),
+          hostHi: getVal('in-host-hi', DEFAULT_DATA.hostHi),
+          brideRo: getVal('in-bride-ro', DEFAULT_DATA.brideRo),
+          brideHi: getVal('in-bride-hi', DEFAULT_DATA.brideHi),
+          groomRo: getVal('in-groom-ro', DEFAULT_DATA.groomRo),
+          groomHi: getVal('in-groom-hi', DEFAULT_DATA.groomHi),
+          groomFatherRo: getVal('in-groom-father-ro', DEFAULT_DATA.groomFatherRo),
+          groomFatherHi: getVal('in-groom-father-hi', DEFAULT_DATA.groomFatherHi),
+          dateRo: getVal('in-date-ro', DEFAULT_DATA.dateRo),
+          dateHi: getVal('in-date-hi', DEFAULT_DATA.dateHi),
+          nikahTimeRo: getVal('in-nikah-time-ro', DEFAULT_DATA.nikahTimeRo),
+          nikahTimeHi: getVal('in-nikah-time-hi', DEFAULT_DATA.nikahTimeHi),
+          nikahPlaceRo: getVal('in-nikah-place-ro', DEFAULT_DATA.nikahPlaceRo),
+          nikahPlaceHi: getVal('in-nikah-place-hi', DEFAULT_DATA.nikahPlaceHi),
+          dawatTimeRo: getVal('in-dawat-time-ro', DEFAULT_DATA.dawatTimeRo),
+          dawatTimeHi: getVal('in-dawat-time-hi', DEFAULT_DATA.dawatTimeHi),
+          rukhsatiTimeRo: getVal('in-rukhsati-time-ro', DEFAULT_DATA.rukhsatiTimeRo),
+          rukhsatiTimeHi: getVal('in-rukhsati-time-hi', DEFAULT_DATA.rukhsatiTimeHi),
+          venueNameRo: getVal('in-venue-name-ro', DEFAULT_DATA.venueNameRo),
+          venueNameHi: getVal('in-venue-name-hi', DEFAULT_DATA.venueNameHi),
+          venueAddrRo: getVal('in-venue-addr-ro', DEFAULT_DATA.venueAddrRo),
+          venueAddrHi: getVal('in-venue-addr-hi', DEFAULT_DATA.venueAddrHi),
+          mapsUrl: getVal('in-maps-url', DEFAULT_DATA.mapsUrl),
+          contactNameRo: getVal('in-contact-name-ro', DEFAULT_DATA.contactNameRo),
+          contactNameHi: getVal('in-contact-name-hi', DEFAULT_DATA.contactNameHi),
+          familyCall: getVal('in-family-call', DEFAULT_DATA.familyCall),
+          familyWa: getVal('in-family-wa', DEFAULT_DATA.familyWa),
+          rccWa: rccWaInput ? (rccWaInput.value || '').trim() : ''
+        };
+      }
+
+      /* =================================================================== */
+      /* INITIALIZATION & EVENT BINDINGS                                     */
+      /* =================================================================== */
+      function init() {
+        // Mode Switcher (Print Card vs WhatsApp PDF)
+        var modeBtns = document.querySelectorAll('[data-mode]');
+        for (var i = 0; i < modeBtns.length; i++) {
+          modeBtns[i].addEventListener('click', function () {
+            currentMode = this.getAttribute('data-mode');
+            syncBodyClasses();
+            renderAll();
+          });
+        }
+
+        // Language Switcher
+        var langBtns = document.querySelectorAll('[data-lang]');
+        for (var j = 0; j < langBtns.length; j++) {
+          langBtns[j].addEventListener('click', function () {
+            currentLang = this.getAttribute('data-lang');
+            syncBodyClasses();
+            renderAll();
+          });
+        }
+
+        // Paper Size Switcher (5x7, A5, 6x6)
+        var sizeBtns = document.querySelectorAll('[data-size]');
+        for (var k = 0; k < sizeBtns.length; k++) {
+          sizeBtns[k].addEventListener('click', function () {
+            currentSize = this.getAttribute('data-size');
+            syncBodyClasses();
+          });
+        }
+
+        // 5mm Safe Margin Guide Toggle
+        var guideChk = byId('chk-guides');
+        if (guideChk) {
+          guideChk.addEventListener('change', function () {
+            document.body.classList.toggle('show-guides', guideChk.checked);
+          });
+        }
+
+        // Arabic Kalmaat on Print Card Toggle (Sharai Adab Choice)
+        var arabicChk = byId('chk-arabic-print');
+        if (arabicChk) {
+          arabicChk.addEventListener('change', function () {
+            showArabic = arabicChk.checked;
+            renderAll();
+          });
+        }
+
+        // Print / Save as PDF Button
+        var pdfBtn = byId('btn-export-pdf');
+        if (pdfBtn) {
+          pdfBtn.addEventListener('click', function () {
+            updatePageCSS();
+            window.print();
+          });
+        }
+
+        // Editor Modal Open / Close
+        var modal = byId('editor-modal');
+        var openEditBtn = byId('open-editor-btn');
+        var closeEditBtn = byId('close-editor-btn');
+
+        function closeModal() {
+          if (modal) modal.classList.remove('open');
+        }
+
+        if (openEditBtn && modal) {
+          openEditBtn.addEventListener('click', function () {
+            fillForm();
+            modal.classList.add('open');
+          });
+        }
+
+        if (closeEditBtn) {
+          closeEditBtn.addEventListener('click', closeModal);
+        }
+
+        if (modal) {
+          modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeModal();
+          });
+        }
+
+        // Save Form
+        var form = byId('editor-form');
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            cardData = readForm();
+            saveData(cardData);
+            renderAll();
+            closeModal();
+            showToast(UI[currentLang].toastSaved);
+          });
+        }
+
+        // Reset Defaults
+        var resetBtn = byId('btn-reset');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            cardData = cloneDefaults();
+            saveData(cardData);
+            fillForm();
+            renderAll();
+            showToast(UI[currentLang].toastReset);
+          });
+        }
+
+        syncBodyClasses();
+        renderAll();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
