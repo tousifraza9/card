@@ -1283,6 +1283,29 @@
       box-shadow: 0 4px 12px rgba(92, 22, 49, 0.12);
     }
 
+    .preset-chip-featured {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #f6f3f8, #ece6f0);
+      border-color: #5c525d;
+      justify-content: space-between;
+    }
+
+    .preset-chip-featured .preset-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .preset-tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: #5c525d;
+      color: #f3eff5;
+      letter-spacing: 0.04em;
+    }
+
     .preset-dots {
       display: inline-flex;
       align-items: center;
@@ -2044,6 +2067,13 @@
       <!-- 1-Click Luxury Theme Presets -->
       <p id="t-cg-presets" class="form-section-title" style="margin-top:0;">Ready-Made Shahi Themes (1-Click)</p>
       <div class="preset-grid">
+        <button type="button" class="preset-chip preset-chip-featured" data-preset="mauvePlum">
+          <span class="preset-main">
+            <span class="preset-dots"><span class="preset-dot" style="background:#faf8fb;"></span><span class="preset-dot" style="background:#bab0bf;"></span><span class="preset-dot" style="background:#5c525d;"></span></span>
+            <span>Mauve &amp; Plum</span>
+          </span>
+          <span class="preset-tag">#BAB0BF • #5C525D</span>
+        </button>
         <button type="button" class="preset-chip" data-preset="blushPink">
           <span class="preset-dots"><span class="preset-dot" style="background:#fdf0f5;"></span><span class="preset-dot" style="background:#cf507a;"></span><span class="preset-dot" style="background:#5c1631;"></span></span>
           <span>Blush Pink</span>
@@ -2249,6 +2279,44 @@
       };
 
       var COLOR_PRESETS = {
+        mauvePlum: {
+          paperBase: '#faf8fb',
+          paperGlow: '#bab0bf',
+          archBg: '#f3eff5',
+          borderOuter: '#8c7e91',
+          borderInner: '#bab0bf',
+          ornament: '#7a6d7e',
+          roseLight: '#d5cdd9',
+          roseMid: '#bab0bf',
+          roseDeep: '#5c525d',
+          leafGreen: '#6f7a73',
+          leafGold: '#9b8fa1',
+          sealBg: '#bab0bf',
+          sealText: '#5c525d',
+          sacredAr: '#5c525d',
+          duaBg: '#e5dfe8',
+          textSub: '#6e6370',
+          kicker: '#5c525d',
+          coupleBg: '#efebf1',
+          coupleName: '#4a404b',
+          hamrahBg: '#5c525d',
+          hamrahText: '#f3eff5',
+          dateBg: '#bab0bf',
+          dateText: '#3e363f',
+          evBg: '#fdfcfe',
+          evTitle: '#5c525d',
+          evAccent: '#7d6f82',
+          purdahBg: '#5c525d',
+          purdahText: '#f3eff5',
+          venueBg: '#efebf1',
+          bandBg: '#5c525d',
+          bandBorder: '#bab0bf',
+          bandGold: '#dfd8e3',
+          bandText: '#ffffff',
+          qrFg: '#5c525d',
+          qrBg: '#ffffff',
+          footerText: '#5c525d'
+        },
         blushPink: DEFAULT_COLORS,
         emeraldGold: {
           paperBase: '#fbfdf9',
