@@ -23,19 +23,13 @@
 
   <style>
     /* ===================================================================== */
-    /* DESIGN TOKENS & FULL ELEMENT-BY-ELEMENT LIVE CUSTOMIZABLE COLORS      */
+    /* DESIGN TOKENS & 36 LIVE CUSTOMIZABLE COLOR VARIABLES                  */
     /* ===================================================================== */
     :root {
       --studio-bg: #f6e8ee;
-      --pearl: #fffdfe;
-      --blush-bg: #fdf5f8;
-      --blush-soft: #faebf0;
       --rose-velvet: #5c1631;
-      --rose-deep: #7a1f42;
       --rose-mid: #a63a62;
       --gold: #c69653;
-      --gold-light: #f0d7a7;
-      --gold-dark: #8f642c;
       --text-dark: #3b1322;
       --text-muted: #6f4252;
       --shadow-card: 0 20px 50px rgba(92, 22, 49, 0.18);
@@ -44,7 +38,7 @@
       --sheet-w: 5in;
       --sheet-h: 7in;
 
-      /* Customizable Element Colors (36 Live Controls) */
+      /* Live Customizable Element Colors */
       --c-paper-base: #fffdfe;
       --c-paper-glow-1: rgba(246, 187, 209, 0.65);
       --c-paper-glow-2: rgba(246, 187, 209, 0.16);
@@ -59,8 +53,6 @@
       --c-ornament: #c69653;
 
       --c-seal-bg: #ebd097;
-      --c-seal-bg-light: #fff9eb;
-      --c-seal-bg-dark: #b9863e;
       --c-seal-text: #5c1631;
 
       --c-sacred-ar: #5c1631;
@@ -97,7 +89,7 @@
       --c-adab-bg: rgba(246, 201, 217, 0.5);
       --c-footer-text: #5c1631;
 
-      /* Live Customizable Fonts (English & Arabic/Urdu) */
+      /* Live Customizable Fonts */
       --font-en-heading: 'Cormorant Garamond', Georgia, serif;
       --font-ar: 'Amiri', 'Traditional Arabic', serif;
     }
@@ -108,9 +100,7 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -121,9 +111,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    body.lang-hi {
-      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
-    }
+    body.lang-hi { font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif; }
 
     .heading-font {
       font-family: var(--font-en-heading);
@@ -145,9 +133,7 @@
       direction: rtl;
     }
 
-    body.ar-font-nastaliq .arabic-font {
-      line-height: 1.72;
-    }
+    body.ar-font-nastaliq .arabic-font { line-height: 1.72; }
 
     /* ===================================================================== */
     /* GUMBAD-E-RAZA (BLACK & WHITE ZIGZAG) & CHEVRON PATTI                  */
@@ -180,47 +166,16 @@
     }
 
     body.gumbad-crown-strip .p-gumbad-zigzag-strip,
-    body.gumbad-strip-only .p-gumbad-zigzag-strip {
-      display: block;
-    }
+    body.gumbad-strip-only .p-gumbad-zigzag-strip { display: block; }
 
     body.gumbad-strip-only .p-gumbad-crown,
-    body.gumbad-off .p-gumbad-crown {
-      display: none;
-    }
+    body.gumbad-off .p-gumbad-crown { display: none; }
 
-    body.gumbad-replace-seal .nikah-seal {
-      display: none;
-    }
+    body.gumbad-replace-seal .nikah-seal { display: none; }
 
     body.gumbad-replace-seal .p-gumbad-crown svg {
-      width: 56px;
-      height: 48px;
-    }
-
-    .drawer-select {
-      width: 100%;
-      padding: 7px 9px;
-      border-radius: 8px;
-      border: 1px solid rgba(198, 150, 83, 0.6);
-      background: #ffffff;
-      color: var(--text-dark);
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .drawer-field {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .drawer-field label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-dark);
+      width: 54px;
+      height: 46px;
     }
 
     /* ===================================================================== */
@@ -259,7 +214,7 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #f7e4b6, #c69653);
+      background: #ebd097;
       color: #5c1631;
       display: flex;
       align-items: center;
@@ -339,9 +294,7 @@
       border: 1px solid rgba(240, 215, 167, 0.55);
     }
 
-    .btn-outline-gold:hover {
-      background: rgba(255, 255, 255, 0.18);
-    }
+    .btn-outline-gold:hover { background: rgba(255, 255, 255, 0.18); }
 
     .btn-gold {
       background: linear-gradient(135deg, #f5e0ad, #c69653);
@@ -350,13 +303,11 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
 
-    .btn-gold:hover {
-      transform: translateY(-1px);
-    }
+    .btn-gold:hover { transform: translateY(-1px); }
 
     /* Secondary Print Options Bar */
     .sub-bar {
-      background: rgba(255, 253, 254, 0.9);
+      background: rgba(255, 253, 254, 0.92);
       border-bottom: 1px solid rgba(198, 150, 83, 0.35);
       padding: 8px 16px;
     }
@@ -372,8 +323,7 @@
       font-size: 0.74rem;
     }
 
-    .size-pills,
-    .toggles-row {
+    .size-pills, .toggles-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -408,14 +358,8 @@
       user-select: none;
     }
 
-    .toggle-label input {
-      accent-color: var(--rose-velvet);
-      cursor: pointer;
-    }
-
-    body.mode-whatsapp .print-only-ctrl {
-      display: none !important;
-    }
+    .toggle-label input { accent-color: var(--rose-velvet); cursor: pointer; }
+    body.mode-whatsapp .print-only-ctrl { display: none !important; }
 
     /* ===================================================================== */
     /* MAIN STAGE & SINGLE-PAGE CARD SHEET (EXACT WYSIWYG DIMENSIONS)        */
@@ -428,14 +372,9 @@
       transition: padding-right 0.25s ease;
     }
 
-    body.colors-open .stage {
-      padding-right: 356px;
-    }
-
+    body.colors-open .stage { padding-right: 360px; }
     @media screen and (max-width: 860px) {
-      body.colors-open .stage {
-        padding-right: 16px;
-      }
+      body.colors-open .stage { padding-right: 16px; }
     }
 
     .sheet-caption {
@@ -454,26 +393,10 @@
       padding: 4px 0 12px;
     }
 
-    /* Exact Physical Print Dimensions */
-    body.size-5x7 {
-      --sheet-w: 5in;
-      --sheet-h: 7in;
-    }
-
-    body.size-a5 {
-      --sheet-w: 148mm;
-      --sheet-h: 210mm;
-    }
-
-    body.size-6x6 {
-      --sheet-w: 6in;
-      --sheet-h: 6in;
-    }
-
-    body.mode-whatsapp {
-      --sheet-w: 4.6in;
-      --sheet-h: 8.2in;
-    }
+    body.size-5x7 { --sheet-w: 5in; --sheet-h: 7in; }
+    body.size-a5 { --sheet-w: 148mm; --sheet-h: 210mm; }
+    body.size-6x6 { --sheet-w: 6in; --sheet-h: 6in; }
+    body.mode-whatsapp { --sheet-w: 4.6in; --sheet-h: 8.2in; }
 
     .card-sheet {
       position: relative;
@@ -509,9 +432,7 @@
       border-radius: 4px;
     }
 
-    body.show-guides .safe-margin-guide {
-      display: block;
-    }
+    body.show-guides .safe-margin-guide { display: block; }
 
     .petal-dust {
       position: absolute;
@@ -522,25 +443,18 @@
       z-index: 1;
     }
 
+    /* Reference-Style Watercolor 3-Rose Top Corners (Zero Bottom Overlap) */
     .floral-overlay {
       position: absolute;
-      width: 144px;
-      height: 144px;
+      width: 150px;
+      height: 150px;
       pointer-events: none;
       z-index: 6;
       opacity: 0.98;
     }
 
-    .rose-corner-tl {
-      top: 0;
-      left: 0;
-    }
-
-    .rose-corner-tr {
-      top: 0;
-      right: 0;
-      transform: scaleX(-1);
-    }
+    .rose-corner-tl { top: 0; left: 0; }
+    .rose-corner-tr { top: 0; right: 0; transform: scaleX(-1); }
 
     .floral-frame-outer {
       position: relative;
@@ -653,9 +567,7 @@
       line-height: 1.25;
     }
 
-    body.hide-arabic .arabic-sacred-only {
-      display: none !important;
-    }
+    body.hide-arabic .arabic-sacred-only { display: none !important; }
 
     /* 2. Bride-Side Invitation & Couple Showcase */
     .invite-block {
@@ -718,10 +630,7 @@
       margin: 1px 0;
     }
 
-    body.lang-hi .couple-name {
-      font-size: 0.98rem;
-      line-height: 1.28;
-    }
+    body.lang-hi .couple-name { font-size: 0.98rem; line-height: 1.28; }
 
     .couple-parent {
       font-size: 0.54rem;
@@ -744,11 +653,7 @@
       margin: 3.5px auto;
     }
 
-    .hamrah-pill .diamond-dot {
-      background: var(--c-hamrah-text);
-      width: 3.5px;
-      height: 3.5px;
-    }
+    .hamrah-pill .diamond-dot { background: var(--c-hamrah-text); width: 3.5px; height: 3.5px; }
 
     .date-ribbon {
       display: inline-flex;
@@ -803,28 +708,10 @@
       justify-content: center;
     }
 
-    .ev-col-title {
-      font-size: 0.68rem;
-      color: var(--c-ev-title);
-      line-height: 1.15;
-    }
-
-    body.lang-hi .ev-col-title {
-      font-size: 0.62rem;
-    }
-
-    .ev-col-time {
-      font-size: 0.51rem;
-      font-weight: 600;
-      color: var(--c-ev-accent);
-      line-height: 1.22;
-    }
-
-    .ev-col-place {
-      font-size: 0.49rem;
-      color: var(--c-text-sub);
-      line-height: 1.2;
-    }
+    .ev-col-title { font-size: 0.68rem; color: var(--c-ev-title); line-height: 1.15; }
+    body.lang-hi .ev-col-title { font-size: 0.62rem; }
+    .ev-col-time { font-size: 0.51rem; font-weight: 600; color: var(--c-ev-accent); line-height: 1.22; }
+    .ev-col-place { font-size: 0.49rem; color: var(--c-text-sub); line-height: 1.2; }
 
     .purdah-pill {
       display: inline-flex;
@@ -850,25 +737,9 @@
       text-align: center;
     }
 
-    .venue-kicker {
-      font-size: 0.49rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--c-ornament);
-    }
-
-    .venue-main {
-      font-size: 0.78rem;
-      color: var(--c-ev-title);
-      line-height: 1.18;
-    }
-
-    .venue-sub {
-      font-size: 0.52rem;
-      color: var(--c-text-sub);
-      line-height: 1.25;
-    }
+    .venue-kicker { font-size: 0.49rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-ornament); }
+    .venue-main { font-size: 0.78rem; color: var(--c-ev-title); line-height: 1.18; }
+    .venue-sub { font-size: 0.52rem; color: var(--c-text-sub); line-height: 1.25; }
 
     /* Clickable WhatsApp PDF Buttons */
     .wa-actions {
@@ -878,9 +749,7 @@
       gap: 6px;
     }
 
-    body.mode-whatsapp .wa-actions {
-      display: grid;
-    }
+    body.mode-whatsapp .wa-actions { display: grid; }
 
     .wa-btn {
       display: inline-flex;
@@ -895,15 +764,8 @@
       border: 1px solid var(--c-border-outer);
     }
 
-    .wa-btn-rose {
-      background: var(--c-band-bg);
-      color: var(--c-band-gold);
-    }
-
-    .wa-btn-gold {
-      background: linear-gradient(135deg, var(--c-date-bg-light), var(--c-date-bg));
-      color: var(--c-date-text);
-    }
+    .wa-btn-rose { background: var(--c-band-bg); color: var(--c-band-gold); }
+    .wa-btn-gold { background: linear-gradient(135deg, var(--c-date-bg-light), var(--c-date-bg)); color: var(--c-date-text); }
 
     /* 5. Bottom Velvet Rabta + Scannable QR Code Band */
     .rabta-qr-band {
@@ -919,75 +781,15 @@
       color: var(--c-band-text);
     }
 
-    .rabta-label {
-      font-size: 0.49rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--c-band-gold);
-    }
+    .rabta-label { font-size: 0.49rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--c-band-gold); }
+    .rabta-host { font-size: 0.62rem; font-weight: 700; color: var(--c-band-text); line-height: 1.24; margin-top: 1px; }
+    .rabta-phone { font-size: 0.56rem; font-weight: 600; color: var(--c-band-gold); margin-top: 1px; line-height: 1.22; }
+    .rabta-guzarish { font-size: 0.48rem; color: var(--c-band-text); opacity: 0.9; margin-top: 3px; padding-top: 3px; border-top: 0.6px solid rgba(255, 255, 255, 0.25); line-height: 1.26; }
 
-    .rabta-host {
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: var(--c-band-text);
-      line-height: 1.24;
-      margin-top: 1px;
-    }
-
-    .rabta-phone {
-      font-size: 0.56rem;
-      font-weight: 600;
-      color: var(--c-band-gold);
-      margin-top: 1px;
-      line-height: 1.22;
-    }
-
-    .rabta-guzarish {
-      font-size: 0.48rem;
-      color: var(--c-band-text);
-      opacity: 0.9;
-      margin-top: 3px;
-      padding-top: 3px;
-      border-top: 0.6px solid rgba(255, 255, 255, 0.25);
-      line-height: 1.26;
-    }
-
-    .qr-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      width: 68px;
-    }
-
-    .qr-box {
-      width: 58px;
-      height: 58px;
-      background: var(--c-qr-bg);
-      border-radius: 6px;
-      border: 1.2px solid var(--c-band-border);
-      padding: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .qr-box svg,
-    .qr-box img {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .qr-cap {
-      font-size: 0.44rem;
-      font-weight: 600;
-      color: var(--c-band-gold);
-      line-height: 1.18;
-      margin-top: 2px;
-    }
+    .qr-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; width: 68px; }
+    .qr-box { width: 58px; height: 58px; background: var(--c-qr-bg); border-radius: 6px; border: 1.2px solid var(--c-band-border); padding: 3px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .qr-box svg, .qr-box img { width: 100%; height: 100%; display: block; }
+    .qr-cap { font-size: 0.44rem; font-weight: 600; color: var(--c-band-gold); line-height: 1.18; margin-top: 2px; }
 
     /* 6. Sharai Adab Note & Raza Custom Craft Footer */
     .bottom-meta {
@@ -1020,11 +822,7 @@
       font-weight: 500;
     }
 
-    .rcc-footer-line a {
-      color: var(--c-footer-text);
-      font-weight: 700;
-      text-decoration: none;
-    }
+    .rcc-footer-line a { color: var(--c-footer-text); font-weight: 700; text-decoration: none; }
 
     .rcc-wa-pill {
       display: none;
@@ -1038,39 +836,18 @@
       margin-top: 1px;
     }
 
-    body.mode-whatsapp .rcc-wa-pill {
-      display: inline-block;
-    }
+    body.mode-whatsapp .rcc-wa-pill { display: inline-block; }
 
-    /* Size-Specific Refinements */
-    body.size-6x6 .floral-frame-outer {
-      border-radius: 26px;
-    }
-
-    body.size-6x6 .floral-frame-inner {
-      border-radius: 20px;
-      padding: 8px 14px 6px;
-    }
-
-    body.size-6x6 .floral-overlay {
-      width: 118px;
-      height: 118px;
-    }
-
-    body.size-a5 .floral-frame-inner {
-      padding: 12px 18px 10px;
-    }
-
-    body.size-a5 .frame-content-stack {
-      gap: 6.5px;
-    }
-
-    body.mode-whatsapp .frame-content-stack {
-      gap: 7px;
-    }
+    /* Size-Specific Adjustments */
+    body.size-6x6 .floral-frame-outer { border-radius: 26px; }
+    body.size-6x6 .floral-frame-inner { border-radius: 20px; padding: 8px 14px 6px; }
+    body.size-6x6 .floral-overlay { width: 122px; height: 122px; }
+    body.size-a5 .floral-frame-inner { padding: 12px 18px 10px; }
+    body.size-a5 .frame-content-stack { gap: 6.5px; }
+    body.mode-whatsapp .frame-content-stack { gap: 7px; }
 
     /* ===================================================================== */
-    /* MODALS & LIVE COLOR / FONT / GUMBAD DRAWER (NON-MERGING SCROLLABLE)   */
+    /* MODALS & NON-MERGING SCROLLABLE RANG, FONT & GUMBAD DRAWER            */
     /* ===================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1084,9 +861,7 @@
       padding: 14px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-sheet {
       width: 100%;
@@ -1109,11 +884,7 @@
       margin-bottom: 14px;
     }
 
-    .modal-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--rose-velvet);
-    }
+    .modal-title { font-size: 1rem; font-weight: 700; color: var(--rose-velvet); }
 
     .close-btn {
       width: 30px;
@@ -1142,10 +913,7 @@
       margin-bottom: 12px;
     }
 
-    .privacy-box input {
-      margin-top: 3px;
-      accent-color: var(--rose-velvet);
-    }
+    .privacy-box input { margin-top: 3px; accent-color: var(--rose-velvet); }
 
     .form-section-title {
       font-size: 0.74rem;
@@ -1156,33 +924,12 @@
       margin: 12px 0 6px;
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media screen and (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
 
-    @media screen and (max-width: 560px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      margin-bottom: 6px;
-    }
-
-    .form-group label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-dark);
-    }
-
-    .form-group input,
-    .form-group textarea {
+    .form-group { display: flex; flex-direction: column; gap: 3px; margin-bottom: 6px; }
+    .form-group label { font-size: 0.72rem; font-weight: 600; color: var(--text-dark); }
+    .form-group input, .form-group textarea {
       width: 100%;
       padding: 7px 10px;
       border-radius: 9px;
@@ -1221,7 +968,7 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: 344px;
+      width: 348px;
       max-width: 92vw;
       background: #fffcfd;
       border-left: 1.5px solid var(--gold);
@@ -1233,9 +980,7 @@
       transition: transform 0.25s ease;
     }
 
-    .color-drawer.open {
-      transform: translateX(0);
-    }
+    .color-drawer.open { transform: translateX(0); }
 
     .color-drawer-head {
       padding: 14px 16px;
@@ -1248,40 +993,38 @@
       flex-shrink: 0;
     }
 
-    .color-drawer-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #fff3da;
-    }
+    .color-drawer-title { font-size: 0.9rem; font-weight: 700; color: #fff3da; }
+    .color-drawer-sub { font-size: 0.68rem; color: rgba(240, 215, 167, 0.85); }
 
-    .color-drawer-sub {
-      font-size: 0.68rem;
-      color: rgba(240, 215, 167, 0.85);
-    }
-
-    /* Block scrolling body prevents flexbox shrinking/merging of <details> */
+    /* Block scrolling body guarantees ZERO merging/squashing of sections */
     .color-drawer-body {
       flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 12px 14px 22px;
+      padding: 12px 14px 24px;
       display: block;
     }
 
-    .color-drawer-body > * {
-      margin-bottom: 10px;
+    .color-drawer-body > * { margin-bottom: 10px; }
+    .color-drawer-body > *:last-child { margin-bottom: 0; }
+
+    .drawer-field { display: flex; flex-direction: column; gap: 4px; }
+    .drawer-field label { font-size: 0.72rem; font-weight: 600; color: var(--text-dark); }
+    .drawer-select {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(198, 150, 83, 0.6);
+      background: #ffffff;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
     }
 
-    .color-drawer-body > *:last-child {
-      margin-bottom: 0;
-    }
-
-    .preset-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-    }
+    .preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 
     .preset-chip {
       display: flex;
@@ -1299,10 +1042,7 @@
       text-align: left;
     }
 
-    .preset-chip:hover {
-      background: #fdf3f7;
-      border-color: var(--rose-mid);
-    }
+    .preset-chip:hover { background: #fdf3f7; border-color: var(--rose-mid); }
 
     .preset-chip-featured {
       grid-column: 1 / -1;
@@ -1311,33 +1051,10 @@
       border: 1.5px solid #5c525d;
     }
 
-    .preset-main {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .preset-tag {
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: #5c525d;
-      background: #e7e0eb;
-      padding: 2px 6px;
-      border-radius: 9999px;
-    }
-
-    .preset-dots {
-      display: inline-flex;
-      gap: 2px;
-      flex-shrink: 0;
-    }
-
-    .preset-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.15);
-    }
+    .preset-main { display: inline-flex; align-items: center; gap: 6px; }
+    .preset-tag { font-size: 0.62rem; font-weight: 700; color: #5c525d; background: #e7e0eb; padding: 2px 6px; border-radius: 9999px; }
+    .preset-dots { display: inline-flex; gap: 2px; flex-shrink: 0; }
+    .preset-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.15); }
 
     .color-group {
       display: block;
@@ -1363,74 +1080,17 @@
       user-select: none;
     }
 
-    .color-group summary::-webkit-details-marker {
-      display: none;
-    }
+    .color-group summary::-webkit-details-marker { display: none; }
+    .color-group summary::after { content: '▸'; font-size: 0.78rem; color: var(--rose-mid); transition: transform 0.2s ease; flex-shrink: 0; }
+    .color-group[open] summary { border-radius: 10px 10px 0 0; border-bottom: 1px solid rgba(198, 150, 83, 0.28); }
+    .color-group[open] summary::after { transform: rotate(90deg); }
 
-    .color-group summary::after {
-      content: '▸';
-      font-size: 0.78rem;
-      color: var(--rose-mid);
-      transition: transform 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .color-group[open] summary {
-      border-radius: 10px 10px 0 0;
-      border-bottom: 1px solid rgba(198, 150, 83, 0.28);
-    }
-
-    .color-group[open] summary::after {
-      transform: rotate(90deg);
-    }
-
-    .color-group-list {
-      padding: 10px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .color-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.72rem;
-      color: var(--text-dark);
-    }
-
-    .color-row label {
-      font-weight: 500;
-      line-height: 1.25;
-      cursor: pointer;
-    }
-
-    .color-picker-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .color-picker-wrap input[type="color"] {
-      width: 28px;
-      height: 24px;
-      padding: 1px;
-      border: 1px solid rgba(198, 150, 83, 0.7);
-      border-radius: 6px;
-      background: #ffffff;
-      cursor: pointer;
-    }
-
-    .color-hex {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.65rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      width: 54px;
-      text-align: right;
-    }
+    .color-group-list { padding: 10px 11px; display: flex; flex-direction: column; gap: 8px; }
+    .color-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.72rem; color: var(--text-dark); }
+    .color-row label { font-weight: 500; line-height: 1.25; cursor: pointer; }
+    .color-picker-wrap { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .color-picker-wrap input[type="color"] { width: 28px; height: 24px; padding: 1px; border: 1px solid rgba(198, 150, 83, 0.7); border-radius: 6px; background: #ffffff; cursor: pointer; }
+    .color-hex { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; width: 54px; text-align: right; }
 
     .color-drawer-foot {
       padding: 11px 14px;
@@ -1462,10 +1122,7 @@
       z-index: 120;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* ===================================================================== */
     /* EXACT SINGLE-PAGE PRINT & PDF OUTPUT RULES                            */
@@ -1481,13 +1138,8 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-
-      .no-print {
-        display: none !important;
-      }
-
-      .stage,
-      .sheet-viewport {
+      .no-print { display: none !important; }
+      .stage, .sheet-viewport {
         margin: 0 !important;
         padding: 0 !important;
         overflow: visible !important;
@@ -1495,7 +1147,6 @@
         width: var(--sheet-w) !important;
         height: var(--sheet-h) !important;
       }
-
       .card-sheet {
         margin: 0 !important;
         border-radius: 0 !important;
@@ -1505,10 +1156,7 @@
         page-break-after: avoid !important;
         break-after: avoid !important;
       }
-
-      .safe-margin-guide {
-        display: none !important;
-      }
+      .safe-margin-guide { display: none !important; }
     }
   </style>
 </head>
@@ -1519,7 +1167,6 @@
   <!-- ===================================================================== -->
   <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true">
     <defs>
-      <!-- Live-Colorable Watercolor Rose Gradients (Synced by Color Studio) -->
       <radialGradient id="roseHalo" cx="35%" cy="35%" r="65%">
         <stop id="stop-halo-1" offset="0%" stop-color="#f6bbd1" stop-opacity="0.52" />
         <stop id="stop-halo-2" offset="65%" stop-color="#fde3ed" stop-opacity="0.2" />
@@ -1550,33 +1197,22 @@
         <stop id="stop-lg-3" offset="100%" stop-color="#91682e" />
       </linearGradient>
 
-      <!-- Watercolor 3-Rose L-Shaped Corner Bouquet (Matches Reference Style) -->
+      <!-- Reference-Style Watercolor 3-Rose L-Shaped Corner Bouquet -->
       <g id="rose-bouquet-corner">
         <circle cx="58" cy="56" r="64" fill="url(#roseHalo)" opacity="0.72" />
 
-        <!-- Upper Horizontal Sweeping Sage-Green Foliage -->
+        <!-- Horizontal Sweeping Foliage -->
         <g stroke-linecap="round" stroke-linejoin="round">
           <path d="M84 44 C124 34 166 26 212 12" fill="none" stroke="url(#leafSage)" stroke-width="1.35" opacity="0.88" />
           <path d="M98 42 C136 28 168 18 198 16" fill="none" stroke="url(#leafSage)" stroke-width="1" opacity="0.72" />
           <path d="M108 40 C134 46 154 50 172 48" fill="none" stroke="url(#leafSage)" stroke-width="1.15" opacity="0.82" />
-
           <path d="M102 36 C106 16 118 6 126 12 C124 24 114 34 102 36 Z" fill="url(#leafSage)" opacity="0.62" />
-          <path d="M104 34 C112 22 119 15 124 13" fill="none" stroke="#f2f7ef" stroke-width="0.55" opacity="0.6" />
-
           <path d="M114 35 C124 14 142 6 154 14 C144 26 128 35 114 35 Z" fill="url(#leafSage)" opacity="0.86" />
           <path d="M117 34 C130 22 141 16 151 14" fill="none" stroke="#f2f7ef" stroke-width="0.6" opacity="0.65" />
-
           <path d="M138 28 C150 12 168 8 182 16 C168 25 152 30 138 28 Z" fill="url(#leafSage)" opacity="0.75" />
-          <path d="M141 27 C154 19 166 16 179 16" fill="none" stroke="#f2f7ef" stroke-width="0.55" opacity="0.6" />
-
           <path d="M148 30 C162 24 176 26 186 34 C172 37 158 36 148 30 Z" fill="url(#leafSage)" opacity="0.68" />
           <path d="M174 22 C186 14 198 14 208 20 C196 25 184 26 174 22 Z" fill="url(#leafSage)" opacity="0.78" />
           <path d="M188 18 C196 8 206 6 214 10 C206 16 198 20 188 18 Z" fill="url(#leafSage)" opacity="0.66" />
-
-          <path d="M176 32 C184 28 192 29 196 34 C188 36 180 35 176 32 Z" fill="url(#leafSage)" opacity="0.62" />
-          <path d="M192 25 C200 22 208 24 212 29 C204 30 196 29 192 25 Z" fill="url(#leafSage)" opacity="0.6" />
-          <path d="M164 36 C172 37 178 41 180 46 C173 45 167 41 164 36 Z" fill="url(#leafSage)" opacity="0.68" />
-
           <path d="M62 28 C58 12 68 4 78 12 C76 22 70 28 62 28 Z" fill="url(#leafSage)" opacity="0.76" />
           <path d="M40 34 C24 22 14 24 10 34 C22 40 32 40 40 34 Z" fill="url(#leafSage)" opacity="0.82" />
           <path d="M24 44 C10 40 4 48 6 58 C16 56 24 52 24 44 Z" fill="url(#leafSage)" opacity="0.74" />
@@ -1588,51 +1224,27 @@
           <path d="M38 92 C30 130 24 168 18 212" fill="none" stroke="url(#leafSage)" stroke-width="1.35" opacity="0.88" />
           <path d="M44 106 C38 142 36 172 42 206" fill="none" stroke="url(#leafSage)" stroke-width="1" opacity="0.72" />
           <path d="M52 114 C62 134 70 148 78 158" fill="none" stroke="url(#leafSage)" stroke-width="1.1" opacity="0.8" />
-
           <path d="M36 106 C18 112 8 124 14 136 C26 130 34 118 36 106 Z" fill="url(#leafSage)" opacity="0.82" />
-          <path d="M34 109 C24 118 18 126 15 133" fill="none" stroke="#f2f7ef" stroke-width="0.55" opacity="0.6" />
-
           <path d="M30 134 C12 144 6 160 12 174 C24 164 30 148 30 134 Z" fill="url(#leafSage)" opacity="0.86" />
           <path d="M28 138 C20 150 15 161 13 171" fill="none" stroke="#f2f7ef" stroke-width="0.6" opacity="0.65" />
-
           <path d="M32 148 C42 158 46 174 38 186 C30 176 28 162 32 148 Z" fill="url(#leafSage)" opacity="0.64" />
           <path d="M24 170 C12 182 10 198 16 210 C24 198 28 184 24 170 Z" fill="url(#leafSage)" opacity="0.76" />
-          <path d="M26 176 C36 184 38 196 34 206 C26 198 24 186 26 176 Z" fill="url(#leafSage)" opacity="0.66" />
-
           <path d="M74 96 C88 102 98 114 96 124 C86 118 78 108 74 96 Z" fill="url(#leafSage)" opacity="0.68" />
-          <path d="M84 110 C96 112 104 120 104 128 C94 126 86 118 84 110 Z" fill="url(#leafSage)" opacity="0.55" />
 
-          <!-- Delicate Tiny Pink Blossom Sprig (Top Corner) -->
+          <!-- Delicate Pink Blossom & Berry Sprigs -->
           <path d="M52 38 C50 24 54 14 60 6" fill="none" stroke="url(#leafGold)" stroke-width="0.95" opacity="0.85" />
           <g fill="url(#petalMid)" opacity="0.82">
-            <circle cx="52" cy="22" r="2.6" /><circle cx="56" cy="20" r="2.2" /><circle cx="54" cy="25" r="2" />
-            <circle cx="44" cy="28" r="2.4" /><circle cx="48" cy="26" r="2" />
-            <circle cx="58" cy="12" r="2.2" /><circle cx="62" cy="14" r="2" /><circle cx="55" cy="14" r="1.8" />
+            <circle cx="52" cy="22" r="2.6" /><circle cx="56" cy="20" r="2.2" /><circle cx="44" cy="28" r="2.4" />
+            <circle cx="58" cy="12" r="2.2" /><circle cx="62" cy="14" r="2" />
           </g>
-          <g fill="url(#petalLight)" opacity="0.9">
-            <circle cx="54" cy="22" r="1.2" /><circle cx="46" cy="27" r="1.1" /><circle cx="59" cy="13" r="1" />
-          </g>
-
-          <!-- Delicate Diagonal Blossom Sprig -->
           <path d="M102 68 C118 78 132 90 144 102" fill="none" stroke="url(#leafSage)" stroke-width="0.85" opacity="0.72" />
           <g fill="url(#petalMid)" opacity="0.72">
-            <circle cx="114" cy="76" r="2.3" /><circle cx="118" cy="79" r="2" />
-            <circle cx="126" cy="86" r="2.4" /><circle cx="123" cy="90" r="1.9" />
-            <circle cx="136" cy="95" r="2" /><circle cx="141" cy="99" r="1.7" />
+            <circle cx="114" cy="76" r="2.3" /><circle cx="126" cy="86" r="2.4" /><circle cx="136" cy="95" r="2" />
           </g>
-          <g fill="url(#leafSage)" opacity="0.62">
-            <ellipse cx="109" cy="77" rx="3.2" ry="1.4" transform="rotate(-35 109 77)" />
-            <ellipse cx="122" cy="81" rx="3" ry="1.3" transform="rotate(20 122 81)" />
-            <ellipse cx="132" cy="93" rx="2.8" ry="1.2" transform="rotate(-30 132 93)" />
-          </g>
-
-          <!-- Arching Berry Sprig -->
           <path d="M56 126 C64 146 68 164 88 176" fill="none" stroke="url(#leafGold)" stroke-width="0.9" opacity="0.82" />
-          <path d="M54 134 C58 152 60 166 72 178" fill="none" stroke="url(#leafGold)" stroke-width="0.8" opacity="0.75" />
           <g fill="url(#petalDeep)" opacity="0.78">
-            <circle cx="72" cy="166" r="2.1" /><circle cx="79" cy="171" r="2.2" />
-            <circle cx="86" cy="175" r="2" /><circle cx="64" cy="172" r="1.9" />
-            <circle cx="71" cy="178" r="2" /><circle cx="82" cy="164" r="1.7" />
+            <circle cx="72" cy="166" r="2.1" /><circle cx="79" cy="171" r="2.2" /><circle cx="86" cy="175" r="2" />
+            <circle cx="64" cy="172" r="1.9" /><circle cx="71" cy="178" r="2" />
           </g>
         </g>
 
@@ -1643,13 +1255,8 @@
           <path d="M-6 7 L0 14 L6 7" fill="url(#leafSage)" />
           <path id="svg-bud-sepals" d="M-7 6 C-3 12 0 15 0 15 C0 15 3 12 7 6" fill="none" stroke="#476640" stroke-width="1.2" stroke-linecap="round" />
         </g>
-        <g transform="translate(132 56) rotate(42)">
-          <path d="M0 -6 C4 -4 5 1 0 5 C-5 1 -4 -4 0 -6 Z" fill="url(#petalMid)" />
-          <path d="M-3 3 L0 7 L3 3" fill="url(#leafSage)" />
-        </g>
         <g transform="translate(26 98) rotate(-52)">
           <path d="M0 -10 C7 -8 9 1 0 8 C-9 1 -7 -8 0 -10 Z" fill="url(#petalMid)" opacity="0.92" />
-          <path d="M-2 -8 C4 -5 5 2 0 7 C-5 2 -5 -4 -2 -8 Z" fill="url(#petalLight)" opacity="0.72" />
           <path d="M-6 5 L0 12 L6 5" fill="url(#leafSage)" />
         </g>
         <g transform="translate(46 154) rotate(12)">
@@ -1661,12 +1268,8 @@
           <path d="M0 -9 C5 -6 6 2 0 7 C-6 2 -5 -6 0 -9 Z" fill="url(#petalMid)" />
           <path d="M-4 4 L0 10 L4 4" fill="url(#leafSage)" />
         </g>
-        <g transform="translate(68 156) rotate(172)">
-          <path d="M0 -7 C4 -5 5 1 0 5 C-5 1 -4 -5 0 -7 Z" fill="url(#petalLight)" />
-          <path d="M-3 3 L0 8 L3 3" fill="url(#leafSage)" />
-        </g>
 
-        <!-- Rose 3 (Bottom-Center Soft Blush-Peach Garden Rose) -->
+        <!-- Rose 3 (Bottom Soft Blush-Peach Rose) -->
         <g transform="translate(62 102) scale(0.84)">
           <g stroke="#e089a6" stroke-width="0.45">
             <path d="M0 -27 C13 -29 24 -18 17 -6 C8 0 -8 0 -17 -6 C-24 -18 -13 -29 0 -27 Z" fill="url(#petalLight)" opacity="0.94" />
@@ -1674,30 +1277,23 @@
             <path d="M15 24 C3 32 -14 27 -16 13 C-10 3 6 1 14 8 C20 14 19 20 15 24 Z" fill="url(#petalLight)" opacity="0.94" />
             <path d="M-24 13 C-32 1 -25 -15 -11 -16 C-1 -12 -1 4 -8 12 C-14 18 -20 17 -24 13 Z" fill="url(#petalLight)" opacity="0.92" />
           </g>
-          <g stroke="#fff2f6" stroke-width="0.45">
-            <path d="M-13 -11 C-3 -21 14 -17 15 -3 C7 4 -6 4 -13 -11 Z" fill="url(#petalMid)" opacity="0.68" />
-            <path d="M14 -5 C20 6 11 19 -2 15 C-6 6 2 -3 14 -5 Z" fill="url(#petalMid)" opacity="0.64" />
-            <path d="M5 15 C-8 20 -19 9 -13 -4 C-3 -5 5 4 5 15 Z" fill="url(#petalMid)" opacity="0.68" />
-          </g>
           <circle cx="0" cy="0" r="8.2" fill="url(#petalMid)" opacity="0.82" />
           <path d="M-5 -2 C-5 -7 3 -8 6 -3 C8 2 3 7 -2 5 C-6 3 -4 -2 0 -2 C2 -2 3 0 1 2" fill="none" stroke="#fff4f7" stroke-width="1" stroke-linecap="round" />
           <circle cx="0" cy="0" r="2.2" fill="url(#petalDeep)" opacity="0.85" />
         </g>
 
-        <!-- Rose 1 (Top-Inward Deeper Dusty-Rose Layered Cabbage Rose) -->
+        <!-- Rose 1 (Top-Inward Deeper Dusty-Rose Layered Rose) -->
         <g transform="translate(88 56) scale(0.94)">
           <g id="svg-outer-petals" stroke="#c44771" stroke-width="0.5">
             <path d="M0 -28 C13 -30 24 -19 17 -7 C8 -1 -8 -1 -17 -7 C-24 -19 -13 -30 0 -28 Z" fill="url(#petalMid)" opacity="0.92" />
             <path d="M26 -8 C33 5 24 19 10 17 C2 10 2 -6 8 -14 C18 -18 24 -14 26 -8 Z" fill="url(#petalMid)" opacity="0.9" />
             <path d="M16 24 C4 33 -13 28 -15 14 C-10 4 6 2 14 8 C20 14 20 20 16 24 Z" fill="url(#petalMid)" opacity="0.92" />
             <path d="M-24 14 C-32 2 -26 -14 -12 -16 C-2 -12 -2 4 -8 12 C-14 18 -20 18 -24 14 Z" fill="url(#petalMid)" opacity="0.9" />
-            <path d="M-18 -20 C-8 -29 8 -26 12 -14 C6 -4 -8 -4 -16 -10 C-20 -14 -20 -18 -18 -20 Z" fill="url(#petalLight)" opacity="0.82" />
           </g>
           <g id="svg-mid-petals" stroke="#fce2eb" stroke-width="0.55">
             <path d="M-15 -12 C-4 -23 15 -18 16 -4 C8 4 -7 4 -15 -12 Z" fill="url(#petalMid)" />
             <path d="M15 -6 C22 6 12 20 -2 16 C-6 6 2 -4 15 -6 Z" fill="url(#petalMid)" />
             <path d="M6 16 C-8 22 -20 10 -14 -4 C-4 -6 6 4 6 16 Z" fill="url(#petalMid)" />
-            <path d="M-16 2 C-18 -12 -4 -20 6 -12 C4 -2 -6 4 -16 2 Z" fill="url(#petalLight)" opacity="0.85" />
           </g>
           <g id="svg-inner-petals" stroke="#f7bdd0" stroke-width="0.5">
             <path d="M-9 -8 C0 -16 12 -9 10 3 C2 9 -9 4 -9 -8 Z" fill="url(#petalDeep)" />
@@ -1715,16 +1311,12 @@
             <path d="M27 -8 C34 5 25 20 10 18 C2 11 2 -6 9 -15 C19 -19 25 -14 27 -8 Z" fill="url(#petalLight)" />
             <path d="M17 25 C4 34 -14 29 -16 14 C-10 4 6 2 15 9 C21 15 21 21 17 25 Z" fill="url(#petalLight)" />
             <path d="M-25 14 C-33 1 -26 -16 -12 -18 C-1 -13 -1 4 -8 13 C-15 19 -21 19 -25 14 Z" fill="url(#petalLight)" />
-            <path d="M-19 -21 C-8 -30 9 -27 13 -14 C6 -4 -8 -4 -17 -11 C-21 -15 -21 -19 -19 -21 Z" fill="url(#petalLight)" opacity="0.92" />
           </g>
           <g stroke="#fff4f7" stroke-width="0.55">
             <path d="M-14 -12 C-4 -22 14 -17 15 -4 C7 4 -6 4 -14 -12 Z" fill="url(#petalLight)" />
             <path d="M14 -5 C21 6 11 19 -2 15 C-6 6 2 -4 14 -5 Z" fill="url(#petalMid)" opacity="0.62" />
             <path d="M6 15 C-8 21 -19 9 -13 -4 C-4 -6 6 4 6 15 Z" fill="url(#petalLight)" />
-            <path d="M-15 2 C-17 -11 -4 -19 6 -11 C4 -2 -6 4 -15 2 Z" fill="url(#petalMid)" opacity="0.52" />
           </g>
-          <path d="M-8 -7 C0 -14 11 -8 9 3 C2 8 -8 4 -8 -7 Z" fill="url(#petalMid)" opacity="0.88" />
-          <path d="M8 -1 C9 8 -2 12 -8 4 C-7 -3 2 -5 8 -1 Z" fill="url(#petalDeep)" opacity="0.72" />
           <circle cx="0" cy="0" r="5.6" fill="url(#petalDeep)" opacity="0.88" />
           <path d="M-3.5 -1 C-3.5 -4.5 2 -5.5 4.5 -2 C5.5 1.5 2 4.5 -1 3.5 C-3.5 2.5 -2.5 -1 0 -1 C1.5 -1 2 0 1 1" fill="none" stroke="#fff2f6" stroke-width="0.95" stroke-linecap="round" />
         </g>
@@ -1859,4 +1451,1427 @@
 
         <!-- Subtle Stardust & Floating Petal Silhouettes -->
         <svg class="petal-dust" viewBox="0 0 500 700" preserveAspectRatio="none" aria-hidden="true">
-          <circle cx="96" cy="215" r="2.1" style="fill:var(--c-ornament);" opacity="0.48"
+          <circle cx="96" cy="215" r="2.1" style="fill:var(--c-ornament);" opacity="0.48" />
+          <circle cx="408" cy="224" r="2.3" style="fill:var(--c-ornament);" opacity="0.45" />
+          <circle cx="52" cy="360" r="1.8" style="fill:var(--c-border-inner);" opacity="0.4" />
+          <circle cx="450" cy="355" r="1.9" style="fill:var(--c-border-inner);" opacity="0.4" />
+          <circle cx="72" cy="520" r="2" style="fill:var(--c-ornament);" opacity="0.42" />
+          <circle cx="430" cy="512" r="2.2" style="fill:var(--c-ornament);" opacity="0.42" />
+          <path d="M58 270 C65 264 72 268 68 275 C64 281 55 276 58 270 Z" style="fill:var(--c-dua-bg);" opacity="0.58" />
+          <path d="M432 282 C440 276 446 282 440 288 C435 293 428 287 432 282 Z" style="fill:var(--c-dua-bg);" opacity="0.56" />
+        </svg>
+
+        <!-- Reference-Style Watercolor 3-Rose Bouquets (Top-Left & Top-Right Only) -->
+        <svg class="floral-overlay rose-corner-tl" viewBox="0 0 220 220" aria-hidden="true">
+          <use href="#rose-bouquet-corner" />
+        </svg>
+        <svg class="floral-overlay rose-corner-tr" viewBox="0 0 220 220" aria-hidden="true">
+          <use href="#rose-bouquet-corner" />
+        </svg>
+
+        <!-- Double Arch Luxury Frame -->
+        <div class="floral-frame-outer">
+          <div class="floral-frame-inner">
+            <div id="frame-content-stack" class="frame-content-stack">
+
+              <!-- 1. Top Sacred Header: Gumbad-e-Raza, Solid Flat Nikah Seal, Bismillah & Dua -->
+              <div class="top-sacred">
+                <div class="p-gumbad-crown" aria-label="Gumbad-e-Raza">
+                  <span class="p-gumbad-line"></span>
+                  <svg width="38" height="32" viewBox="0 0 80 68" aria-hidden="true">
+                    <use href="#p-gumbad-raza" />
+                  </svg>
+                  <span class="p-gumbad-line"></span>
+                </div>
+
+                <div class="nikah-seal" aria-label="Nikah">
+                  <span class="nikah-seal-ring" aria-hidden="true"></span>
+                  <span class="arabic-font nikah-seal-txt" lang="ur">نِکَاح</span>
+                </div>
+
+                <p class="arabic-font bismillah-ar arabic-sacred-only">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                <p id="p-bismillah-tr" class="bismillah-tr"></p>
+
+                <div class="dua-strip">
+                  <p class="arabic-font dua-ar arabic-sacred-only">بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+                  <p id="p-dua-tr" class="dua-tr"></p>
+                </div>
+              </div>
+
+              <!-- Optional Sleek Black & White Zigzag Patti -->
+              <div class="p-gumbad-zigzag-strip" aria-hidden="true"></div>
+
+              <!-- 2. Bride-Side Invitation & Couple Showcase -->
+              <div class="invite-block">
+                <div class="kicker-row">
+                  <span class="diamond-dot"></span>
+                  <span id="p-kicker"></span>
+                  <span class="diamond-dot"></span>
+                </div>
+                <p id="p-invite-lead" class="invite-lead"></p>
+
+                <div class="couple-showcase">
+                  <p id="p-bride-role" class="couple-role"></p>
+                  <h1 id="p-bride-name" class="heading-font couple-name"></h1>
+                  <p id="p-bride-parent" class="couple-parent"></p>
+
+                  <div class="hamrah-pill">
+                    <span class="diamond-dot"></span>
+                    <span id="p-hamrah"></span>
+                    <span class="diamond-dot"></span>
+                  </div>
+
+                  <p id="p-groom-role" class="couple-role"></p>
+                  <h2 id="p-groom-name" class="heading-font couple-name"></h2>
+                  <p id="p-groom-parent" class="couple-parent"></p>
+                </div>
+
+                <div class="date-ribbon">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                  <span id="p-main-date"></span>
+                </div>
+              </div>
+
+              <!-- 3. 3-Column Sharai Events & Separate Purdah Pill -->
+              <div class="events-section">
+                <div class="events-grid-3">
+                  <div class="event-col">
+                    <div class="ev-mini-icon" aria-hidden="true">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                        <path d="M12 3v3" />
+                        <path d="M12 6c-4 2-6 5-6 8h12c0-3-2-6-6-8z" />
+                        <path d="M4 14h16v7H4z" />
+                      </svg>
+                    </div>
+                    <h3 id="p-ev1-title" class="heading-font ev-col-title"></h3>
+                    <p id="p-ev1-time" class="ev-col-time"></p>
+                    <p id="p-ev1-place" class="ev-col-place"></p>
+                  </div>
+
+                  <div class="event-col">
+                    <div class="ev-mini-icon" aria-hidden="true">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                        <path d="M12 4v2" />
+                        <path d="M4 16a8 8 0 0 1 16 0H4z" />
+                        <path d="M2 19h20" />
+                      </svg>
+                    </div>
+                    <h3 id="p-ev2-title" class="heading-font ev-col-title"></h3>
+                    <p id="p-ev2-time" class="ev-col-time"></p>
+                    <p id="p-ev2-place" class="ev-col-place"></p>
+                  </div>
+
+                  <div class="event-col">
+                    <div class="ev-mini-icon" aria-hidden="true">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                      </svg>
+                    </div>
+                    <h3 id="p-ev3-title" class="heading-font ev-col-title"></h3>
+                    <p id="p-ev3-time" class="ev-col-time"></p>
+                    <p id="p-ev3-place" class="ev-col-place"></p>
+                  </div>
+                </div>
+
+                <div class="purdah-pill">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                  <span id="p-pardah-badge"></span>
+                </div>
+              </div>
+
+              <!-- 4. Venue Strip -->
+              <div class="venue-strip">
+                <p id="p-venue-kicker" class="venue-kicker"></p>
+                <p id="p-venue-name" class="heading-font venue-main"></p>
+                <p id="p-venue-addr" class="venue-sub"></p>
+              </div>
+
+              <!-- Clickable WhatsApp PDF Buttons (WhatsApp Mode Only) -->
+              <div class="wa-actions">
+                <a id="wa-link-map" href="#" target="_blank" rel="noopener noreferrer" class="wa-btn wa-btn-rose"></a>
+                <a id="wa-link-call" href="#" class="wa-btn wa-btn-gold"></a>
+                <a id="wa-link-msg" href="#" target="_blank" rel="noopener noreferrer" class="wa-btn wa-btn-rose"></a>
+              </div>
+
+              <!-- 5. Bottom Velvet Rabta + Scannable QR Code Band -->
+              <div class="p-gumbad-zigzag-strip" aria-hidden="true"></div>
+              <div class="rabta-qr-band">
+                <div>
+                  <p id="p-rabta-label" class="rabta-label"></p>
+                  <p id="p-rabta-host" class="rabta-host"></p>
+                  <p id="p-rabta-phone" class="rabta-phone"></p>
+                  <p id="p-rabta-guzarish" class="rabta-guzarish"></p>
+                </div>
+
+                <div class="qr-wrap">
+                  <div id="qr-container" class="qr-box" aria-label="QR Code"></div>
+                  <p id="p-qr-cap" class="qr-cap"></p>
+                </div>
+              </div>
+
+              <!-- 6. Sharai Adab Note & Raza Custom Craft Footer -->
+              <div class="bottom-meta">
+                <p id="p-adab-note" class="adab-note arabic-sacred-only"></p>
+                <div class="rcc-footer-line">
+                  <span id="p-rcc-label"></span>
+                  <a id="p-rcc-link" href="https://razacustomcraft.in" target="_blank" rel="noopener noreferrer">Raza Custom Craft</a>
+                  <span>•</span>
+                  <a href="https://razacustomcraft.in" target="_blank" rel="noopener noreferrer">razacustomcraft.in</a>
+                </div>
+                <a id="p-rcc-wa-pill" href="https://razacustomcraft.in" target="_blank" rel="noopener noreferrer" class="rcc-wa-pill"></a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 3. TAFSEEL & QR LINK EDITOR MODAL                                     -->
+  <!-- ===================================================================== -->
+  <div id="editor-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="t-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="t-modal-title" class="modal-title">Tafseelat &amp; QR Code Edit Karein</h3>
+        <button id="close-editor-btn" type="button" class="close-btn" aria-label="Close">✕</button>
+      </div>
+
+      <form id="editor-form">
+        <div class="privacy-box">
+          <input id="in-hide-bride" type="checkbox" />
+          <label for="in-hide-bride">
+            <strong>Sharai Privacy (दुलहन का नाम पर्दे में रखें)</strong><br />
+            <span style="color:var(--text-muted);">ON hone par "Dukhtar-e-Nek Akhtar / दुख़्तर-ए-नेक अख़्तर" print hoga.</span>
+          </label>
+        </div>
+
+        <p class="form-section-title">QR Code Live Link (Web Card / Google Map)</p>
+        <div class="form-group">
+          <label for="in-qr-url">Web Card URL (Scan hone par yeh khulega)</label>
+          <input id="in-qr-url" type="url" placeholder="https://razacustomcraft.in/shadi-card" />
+        </div>
+
+        <p class="form-section-title">Mezban &amp; Couple Names</p>
+        <div class="form-grid">
+          <div class="form-group"><label for="in-host-ro">Host / Mezban (Roman)</label><input id="in-host-ro" type="text" /></div>
+          <div class="form-group"><label for="in-host-hi">मेज़बान (हिन्दी)</label><input id="in-host-hi" type="text" /></div>
+          <div class="form-group"><label for="in-bride-ro">Bride Name (Roman)</label><input id="in-bride-ro" type="text" /></div>
+          <div class="form-group"><label for="in-bride-hi">दुलहन का नाम (हिन्दी)</label><input id="in-bride-hi" type="text" /></div>
+          <div class="form-group"><label for="in-groom-ro">Groom Name (Roman)</label><input id="in-groom-ro" type="text" /></div>
+          <div class="form-group"><label for="in-groom-hi">दूल्हे का नाम (हिन्दी)</label><input id="in-groom-hi" type="text" /></div>
+          <div class="form-group"><label for="in-groom-father-ro">Groom's Father (Roman)</label><input id="in-groom-father-ro" type="text" /></div>
+          <div class="form-group"><label for="in-groom-father-hi">दूल्हे के वालिद (हिन्दी)</label><input id="in-groom-father-hi" type="text" /></div>
+        </div>
+
+        <p class="form-section-title">Tareekh &amp; Taqreebat Timings</p>
+        <div class="form-grid">
+          <div class="form-group"><label for="in-date-ro">Wedding Date (Roman)</label><input id="in-date-ro" type="text" /></div>
+          <div class="form-group"><label for="in-date-hi">तारीख़ (हिन्दी)</label><input id="in-date-hi" type="text" /></div>
+          <div class="form-group"><label for="in-nikah-time-ro">Nikah Time (Roman)</label><input id="in-nikah-time-ro" type="text" /></div>
+          <div class="form-group"><label for="in-nikah-time-hi">निकाह का वक़्त (हिन्दी)</label><input id="in-nikah-time-hi" type="text" /></div>
+          <div class="form-group"><label for="in-nikah-place-ro">Nikah Place (Roman)</label><input id="in-nikah-place-ro" type="text" /></div>
+          <div class="form-group"><label for="in-nikah-place-hi">निकाह की जगह (हिन्दी)</label><input id="in-nikah-place-hi" type="text" /></div>
+          <div class="form-group"><label for="in-dawat-time-ro">Dawat-e-Ta'am Time (Roman)</label><input id="in-dawat-time-ro" type="text" /></div>
+          <div class="form-group"><label for="in-dawat-time-hi">दावत-ए-तआम वक़्त (हिन्दी)</label><input id="in-dawat-time-hi" type="text" /></div>
+          <div class="form-group"><label for="in-rukhsati-time-ro">Rukhsati Time (Roman)</label><input id="in-rukhsati-time-ro" type="text" /></div>
+          <div class="form-group"><label for="in-rukhsati-time-hi">रुख़सती का वक़्त (हिन्दी)</label><input id="in-rukhsati-time-hi" type="text" /></div>
+        </div>
+
+        <p class="form-section-title">Maqam-e-Taqreeb &amp; Rabta</p>
+        <div class="form-grid">
+          <div class="form-group"><label for="in-venue-name-ro">Venue Name (Roman)</label><input id="in-venue-name-ro" type="text" /></div>
+          <div class="form-group"><label for="in-venue-name-hi">हॉल / लॉन का नाम (हिन्दी)</label><input id="in-venue-name-hi" type="text" /></div>
+        </div>
+        <div class="form-group"><label for="in-venue-addr-ro">Full Address (Roman)</label><textarea id="in-venue-addr-ro" rows="2"></textarea></div>
+        <div class="form-group"><label for="in-venue-addr-hi">पूरा पता (हिन्दी)</label><textarea id="in-venue-addr-hi" rows="2"></textarea></div>
+        <div class="form-group"><label for="in-maps-url">Google Maps URL (WhatsApp PDF Map Button)</label><input id="in-maps-url" type="url" /></div>
+        <div class="form-grid">
+          <div class="form-group"><label for="in-contact-name-ro">Contact Name (Roman)</label><input id="in-contact-name-ro" type="text" /></div>
+          <div class="form-group"><label for="in-contact-name-hi">राब्ता नाम (हिन्दी)</label><input id="in-contact-name-hi" type="text" /></div>
+          <div class="form-group"><label for="in-family-call">Family Call Number</label><input id="in-family-call" type="text" /></div>
+          <div class="form-group"><label for="in-family-wa">Family WhatsApp Number</label><input id="in-family-wa" type="text" /></div>
+        </div>
+        <div class="form-group">
+          <label for="in-rcc-wa">Raza Custom Craft Business WhatsApp (Optional)</label>
+          <input id="in-rcc-wa" type="text" placeholder="e.g. +91 9876543210 (blank = razacustomcraft.in)" />
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-reset" type="button" class="btn-reset">Default Bahal Karein</button>
+          <button type="submit" class="btn-gold">Tafseelat Save Karein</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. LIVE RANG, FONT & GUMBAD STUDIO DRAWER                             -->
+  <!-- ===================================================================== -->
+  <aside id="color-drawer" class="color-drawer no-print" aria-label="Color, Font & Gumbad Studio">
+    <div class="color-drawer-head">
+      <div>
+        <div id="t-color-title" class="color-drawer-title">Rang, Font &amp; Gumbad Studio</div>
+        <div id="t-color-sub" class="color-drawer-sub">Live Preview • PDF mein bilkul yahi style aayega</div>
+      </div>
+      <button id="close-colors-btn" type="button" class="close-btn" aria-label="Close">✕</button>
+    </div>
+
+    <div class="color-drawer-body">
+      <!-- 0. Gumbad-e-Raza & Fonts -->
+      <details class="color-group" open>
+        <summary id="t-cg-fonts">0. Gumbad-e-Raza &amp; Fonts (Eng / Arabic)</summary>
+        <div class="color-group-list">
+          <div class="drawer-field">
+            <label for="sel-gumbad-mode">Gumbad-e-Raza (Black &amp; White Zigzag)</label>
+            <select id="sel-gumbad-mode" class="drawer-select">
+              <option value="crown">Top Crown (Seal ke Upar — Best)</option>
+              <option value="replace-seal">Top Center (Seal ki Jagah Gumbad)</option>
+              <option value="crown-strip">Top Crown + Black &amp; White Zigzag Patti</option>
+              <option value="strip-only">Sirf Black &amp; White Zigzag Patti</option>
+              <option value="off">Hide (Band Rakhein)</option>
+            </select>
+          </div>
+          <div class="drawer-field">
+            <label for="sel-en-font">English / Roman Font</label>
+            <select id="sel-en-font" class="drawer-select">
+              <option value="cormorant">Cormorant Garamond (Royal Serif)</option>
+              <option value="playfair">Playfair Display (Classic Editorial)</option>
+              <option value="cinzel">Cinzel (Shahi Engraved)</option>
+              <option value="greatvibes">Great Vibes (Calligraphy Script)</option>
+              <option value="lora">Lora (Graceful Serif)</option>
+              <option value="montserrat">Montserrat (Modern Clean)</option>
+            </select>
+          </div>
+          <div class="drawer-field">
+            <label for="sel-ar-font">Arabic / Urdu Font</label>
+            <select id="sel-ar-font" class="drawer-select">
+              <option value="amiri">Amiri (Classic Royal Naskh)</option>
+              <option value="scheherazade">Scheherazade New (Indo-Pak Naskh)</option>
+              <option value="nastaliq">Noto Nastaliq Urdu (Asli Nastaliq)</option>
+              <option value="ruqaa">Aref Ruqaa (Artistic Ruqaa)</option>
+              <option value="kufi">Reem Kufi (Modern Kufi)</option>
+              <option value="lateef">Lateef (Soft Classic Naskh)</option>
+            </select>
+          </div>
+        </div>
+      </details>
+
+      <!-- 1-Click Luxury Theme Presets -->
+      <p id="t-cg-presets" class="form-section-title" style="margin-top:4px;">Ready-Made Shahi Themes (1-Click)</p>
+      <div class="preset-grid">
+        <button type="button" class="preset-chip preset-chip-featured" data-preset="mauvePlum">
+          <span class="preset-main">
+            <span class="preset-dots"><span class="preset-dot" style="background:#faf8fb;"></span><span class="preset-dot" style="background:#bab0bf;"></span><span class="preset-dot" style="background:#5c525d;"></span></span>
+            <span>Mauve &amp; Plum</span>
+          </span>
+          <span class="preset-tag">#BAB0BF • #5C525D</span>
+        </button>
+        <button type="button" class="preset-chip" data-preset="blushPink">
+          <span class="preset-dots"><span class="preset-dot" style="background:#fdf0f5;"></span><span class="preset-dot" style="background:#cf507a;"></span><span class="preset-dot" style="background:#5c1631;"></span></span>
+          <span>Blush Pink</span>
+        </button>
+        <button type="button" class="preset-chip" data-preset="emeraldGold">
+          <span class="preset-dots"><span class="preset-dot" style="background:#f3f9f5;"></span><span class="preset-dot" style="background:#c69653;"></span><span class="preset-dot" style="background:#0d4a3a;"></span></span>
+          <span>Emerald Gold</span>
+        </button>
+        <button type="button" class="preset-chip" data-preset="royalMaroon">
+          <span class="preset-dots"><span class="preset-dot" style="background:#fdf6f2;"></span><span class="preset-dot" style="background:#c99648;"></span><span class="preset-dot" style="background:#6b1122;"></span></span>
+          <span>Royal Maroon</span>
+        </button>
+        <button type="button" class="preset-chip" data-preset="ivoryGold">
+          <span class="preset-dots"><span class="preset-dot" style="background:#fffdf7;"></span><span class="preset-dot" style="background:#d4a756;"></span><span class="preset-dot" style="background:#4a3520;"></span></span>
+          <span>Ivory &amp; Gold</span>
+        </button>
+        <button type="button" class="preset-chip" data-preset="lavenderRose">
+          <span class="preset-dots"><span class="preset-dot" style="background:#f7f2fb;"></span><span class="preset-dot" style="background:#9d58b5;"></span><span class="preset-dot" style="background:#421c5c;"></span></span>
+          <span>Lavender Rose</span>
+        </button>
+        <button type="button" class="preset-chip" data-preset="royalNavy">
+          <span class="preset-dots"><span class="preset-dot" style="background:#f3f6fb;"></span><span class="preset-dot" style="background:#cfa056;"></span><span class="preset-dot" style="background:#14284b;"></span></span>
+          <span>Royal Navy</span>
+        </button>
+      </div>
+
+      <!-- Group 1: Paper & Background -->
+      <details class="color-group" open>
+        <summary id="t-cg-bg">1. Card Background &amp; Paper</summary>
+        <div class="color-group-list">
+          <div class="color-row"><label for="clr-paperBase">Paper Base Background</label><span class="color-picker-wrap"><input id="clr-paperBase" data-color="paperBase" type="color" /><span class="color-hex" data-hex="paperBase"></span></span></div>
+          <div class="color-row"><label for="clr-paperGlow">Corners Watercolor Glow</label><span class="color-picker-wrap"><input id="clr-paperGlow" data-color="paperGlow" type="color" /><span class="color-hex" data-hex="paperGlow"></span></span></div>
+          <div class="color-row"><label for="clr-archBg">Inner Arch Card Fill</label><span class="color-picker-wrap"><input id="clr-archBg" data-color="archBg" type="color" /><span class="color-hex" data-hex="archBg"></span></span></div>
+        </div>
+      </details>
+
+      <!-- Group 2: Borders & Frame -->
+      <details class="color-group">
+        <summary id="t-cg-border">2. Borders &amp; Frame</summary>
+        <div class="color-group-list">
+          <div class="color-row"><label for="clr-borderOuter">Outer Arch Border</label><span class="color-picker-wrap"><input id="clr-borderOuter" data-color="borderOuter" type="color" /><span class="color-hex" data-hex="borderOuter"></span></span></div>
+          <div class="color-row"><label for="clr-borderInner">Inner Fine Border</label><span class="color-picker-wrap"><input id="clr-borderInner" data-color="borderInner" type="color" /><span class="color-hex" data-hex="borderInner"></span></span></div>
+          <div class="color-row"><label for="clr-ornament">Gold Accents &amp; Labels</label><span class="color-picker-wrap"><input id="clr-ornament" data-color="ornament" type="color" /><span class="color-hex" data-hex="ornament"></span></span></div>
+        </div>
+      </details>
+
+      <!-- Group 3: Gulab Flowers & Leaves -->
+      <details class="color-group">
+        <summary id="t-cg-flowers">3. Gulab Flowers &amp; Leaves</summary>
+        <div class="color-group-list">
+          <div class="color-row"><label for="clr-roseLight">Gulab Outer Petals</label><span class="color-picker-wrap"><input id="clr-roseLight" data-color="roseLight" type="color" /><span class="color-hex" data-hex="roseLight"></span></span></div>
+          <div class="color-row"><label for="clr-roseMid">Gulab Middle Petals</label><span class="color-picker-wrap"><input id="clr-roseMid" data-color="roseMid" type="color" /><span class="color-hex" data-hex="roseMid"></span></span></div>
+          <div class="color-row"><label for="clr-roseDeep">Gulab Deep Center</label><span class="color-picker-wrap"><input id="clr-roseDeep" data-color="roseDeep" type="color" /><span class="color-hex" data-hex="roseDeep"></span></span></div>
+          <div class="color-row"><label for="clr-leafGreen">Green Rose Leaves</label><span class="color-picker-wrap"><input id="clr-leafGreen" data-color="leafGreen" type="color" /><span class="color-hex" data-hex="leafGreen"></span></span></div>
+          <div class="color-row"><label for="clr-leafGold">Gold Vines &amp; Sprigs</label><span class="color-picker-wrap"><input id="clr-leafGold" data-color="leafGold" type="color" /><span class="color-hex" data-hex="leafGold"></span></span></div>
+        </div>
+      </details>
+
+      <!-- Group 4: Seal, Bismillah & Dua -->
+      <details class="color-group">
+        <summary id="t-cg-sacred">4. Nikah Seal, Bismillah &amp; Dua</summary>
+        <div class="color-group-list">
+          <div class="color-row"><label for="clr-sealBg">Nikah Seal Background</label><span class="color-picker-wrap"><input id="clr-sealBg" data-color="sealBg" type="color" /><span class="color-hex" data-hex="sealBg"></span></span></div>
+          <div class="color-row"><label for="clr-sealText">Seal Text ("نِکَاح")</label><span class="color-picker-wrap"><input id="clr-sealText" data-color="sealText" type="color" /><span class="color-hex" data-hex="sealText"></span></span></div>
+          <div class="color-row"><label for="clr-sacredAr">Bismillah &amp; Dua Arabic</label><span class="color-picker-wrap"><input id="clr-sacredAr" data-color="sacredAr" type="color" /><span class="color-hex" data-hex="sacredAr"></span></span></div>
+          <div class="color-row"><label for="clr-duaBg">Dua Strip Background</label><span class="color-picker-wrap"><input id="clr-duaBg" data-color="duaBg" type="color" /><span class="color-hex" data-hex="duaBg"></span></span></div>
+          <div class="color-row"><label for="clr-textSub">Subtitles &amp; Tarjuma Text</label><span class="color-picker-wrap"><input id="clr-textSub" data-color="textSub" type="color" /><span class="color-hex" data-hex="textSub"></span></span></div>
+        </div>
+      </details>
+
+      <!-- Group 5: Couple Showcase & Date Ribbon -->
+      <details class="color-group">
+        <summary id="t-cg-couple">5. Couple Names &amp; Date Ribbon</summary>
+        <div class="color-group-list">
+          <div class="color-row"><label for="clr-kicker">"Dawat-e-Shadi" Heading</label><span class="color-picker-wrap"><input id="clr-kicker" data-color="kicker" type="color" /><span class="color-hex" data-hex="kicker"></span></span></div>
+          <div class="color-row"><label for="clr-coupleBg">Couple Box Background</label><span class="color-picker-wrap"><input id="clr-coupleBg" data-color="coupleBg" type="color" /><span class="color-hex" data-hex="coupleBg"></span></span></div>
+          <div class="color-row"><label for="clr-coupleName">Dulhan &amp; Dulha Names</label><span class="color-picker-wrap"><input id="clr-coupleName" data-color="coupleName" type="color" /><span class="color-hex" data-hex="coupleName"></span></span></div>
+          <div class="color-row"><label for="clr-hamrahBg">"Hamrah" Pill BG</label><span class="color-picker-wrap"><input id="clr-hamrahBg" data-color="hamrahBg" type="color" /><span class="color-hex" data-hex="hamrahBg"></span></span></div>
+          <div class="color-row"><label for="clr-hamrahText">"Hamrah" Pill Text</label><span class="color-picker-wrap"><input id="clr-hamrahText" data-color="hamrahText" type="color" /><span class="color-hex" data-hex="hamrahText"></span></span></div>
+          <div class="color-row"><label for="clr-dateBg">Date Ribbon Background</label><span class="color-picker-wrap"><input id="clr-dateBg" data-color="dateBg" type="color" /><span class="color-hex" data-hex="dateBg"></span></span></div>
+          <div class="color-row"><label for="clr-dateText">Date Ribbon Text</label><span class="color-picker-wrap"><input id="clr-dateText" data-color="dateText" type="color" /><span class="color-hex" data-hex="dateText"></span></span></div>
+        </div>
+      </details>
+
+      <!-- Group 6: Events, Purdah Pill & Venue -->
+      <details class="color-group">
+        <summary id="t-cg-events">6. Taqreebat, Purdah &amp; Venue</summary>
+        <div class="color-group-list">
+          <div class="color-row"><label for="clr-evBg">Event Box Background</label><span class="color-picker-wrap"><input id="clr-evBg" data-color="evBg" type="color" /><span class="color-hex" data-hex="evBg"></span></span></div>
+          <div class="color-row"><label for="clr-evTitle">Event &amp; Venue Titles</label><span class="color-picker-wrap"><input id="clr-evTitle" data-color="evTitle" type="color" /><span class="color-hex" data-hex="evTitle"></span></span></div>
+          <div class="color-row"><label for="clr-evAccent">Event Timings &amp; Top Line</label><span class="color-picker-wrap"><input id="clr-evAccent" data-color="evAccent" type="color" /><span class="color-hex" data-hex="evAccent"></span></span></div>
+          <div class="color-row"><label for="clr-purdahBg">Purdah Badge Background</label><span class="color-picker-wrap"><input id="clr-purdahBg" data-color="purdahBg" type="color" /><span class="color-hex" data-hex="purdahBg"></span></span></div>
+          <div class="color-row"><label for="clr-purdahText">Purdah Badge Text</label><span class="color-picker-wrap"><input id="clr-purdahText" data-color="purdahText" type="color" /><span class="color-hex" data-hex="purdahText"></span></span></div>
+          <div class="color-row"><label for="clr-venueBg">Venue Box Background</label><span class="color-picker-wrap"><input id="clr-venueBg" data-color="venueBg" type="color" /><span class="color-hex" data-hex="venueBg"></span></span></div>
+        </div>
+      </details>
+
+      <!-- Group 7: Bottom Rabta Band, QR Code & Footer -->
+      <details class="color-group">
+        <summary id="t-cg-band">7. Rabta Band, QR Code &amp; Footer</summary>
+        <div class="color-group-list">
+          <div class="color-row"><label for="clr-bandBg">Bottom Band Background</label><span class="color-picker-wrap"><input id="clr-bandBg" data-color="bandBg" type="color" /><span class="color-hex" data-hex="bandBg"></span></span></div>
+          <div class="color-row"><label for="clr-bandBorder">Bottom Band Border</label><span class="color-picker-wrap"><input id="clr-bandBorder" data-color="bandBorder" type="color" /><span class="color-hex" data-hex="bandBorder"></span></span></div>
+          <div class="color-row"><label for="clr-bandGold">Band Headings &amp; Number</label><span class="color-picker-wrap"><input id="clr-bandGold" data-color="bandGold" type="color" /><span class="color-hex" data-hex="bandGold"></span></span></div>
+          <div class="color-row"><label for="clr-bandText">Band Main Text</label><span class="color-picker-wrap"><input id="clr-bandText" data-color="bandText" type="color" /><span class="color-hex" data-hex="bandText"></span></span></div>
+          <div class="color-row"><label for="clr-qrFg">QR Code Dots Color</label><span class="color-picker-wrap"><input id="clr-qrFg" data-color="qrFg" type="color" /><span class="color-hex" data-hex="qrFg"></span></span></div>
+          <div class="color-row"><label for="clr-qrBg">QR Box Background</label><span class="color-picker-wrap"><input id="clr-qrBg" data-color="qrBg" type="color" /><span class="color-hex" data-hex="qrBg"></span></span></div>
+          <div class="color-row"><label for="clr-footerText">Adab Note &amp; Footer Links</label><span class="color-picker-wrap"><input id="clr-footerText" data-color="footerText" type="color" /><span class="color-hex" data-hex="footerText"></span></span></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="color-drawer-foot">
+      <button id="btn-reset-colors" type="button" class="btn-reset">Default Rang Bahal</button>
+      <button id="btn-done-colors" type="button" class="btn-gold">Done</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast no-print"></div>
+
+  <!-- ===================================================================== -->
+  <!-- STUDIO APPLICATION SCRIPT (PURE VANILLA JS — ERROR-SAFE & PRINT-READY) -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'sharai_shadi_card_rcc_v2';
+      var QR_STORAGE_KEY = 'sharai_shadi_card_qr_url_v1';
+      var COLOR_STORAGE_KEY = 'sharai_shadi_card_colors_v1';
+      var STYLE_STORAGE_KEY = 'sharai_shadi_card_style_v1';
+
+      var EN_FONTS = {
+        cormorant: "'Cormorant Garamond', Georgia, serif",
+        playfair: "'Playfair Display', Georgia, serif",
+        cinzel: "'Cinzel', Georgia, serif",
+        greatvibes: "'Great Vibes', cursive",
+        lora: "'Lora', Georgia, serif",
+        montserrat: "'Montserrat', sans-serif"
+      };
+
+      var AR_FONTS = {
+        amiri: "'Amiri', 'Traditional Arabic', serif",
+        scheherazade: "'Scheherazade New', 'Traditional Arabic', serif",
+        nastaliq: "'Noto Nastaliq Urdu', 'Amiri', serif",
+        ruqaa: "'Aref Ruqaa', 'Amiri', serif",
+        kufi: "'Reem Kufi', 'Amiri', sans-serif",
+        lateef: "'Lateef', 'Amiri', serif"
+      };
+
+      var DEFAULT_STYLE = { gumbadMode: 'crown', enFont: 'cormorant', arFont: 'amiri' };
+
+      var DEFAULT_DATA = {
+        hideBrideName: true,
+        qrUrl: 'https://razacustomcraft.in',
+        hostRo: 'Janab Muhammad Ahmad Sahab wa Ahl-e-Khana',
+        hostHi: 'जनाब मुहम्मद अहमद साहब व अहल-ए-ख़ाना',
+        brideRo: 'Ayesha Khatoon',
+        brideHi: 'आयशा ख़ातून',
+        groomRo: 'Muhammad Zaid Sahab',
+        groomHi: 'मुहम्मद ज़ैद साहब',
+        groomFatherRo: 'Janab Abdurrahman Sahab',
+        groomFatherHi: 'जनाब अब्दुर्रहमान साहब',
+        dateRo: 'Itwar, 27 December 2026',
+        dateHi: 'इतवार, 27 दिसम्बर 2026',
+        nikahTimeRo: 'Baad Namaz-e-Zuhar, 1:30 PM',
+        nikahTimeHi: 'बाद नमाज़-ए-ज़ुहर, 1:30 बजे',
+        nikahPlaceRo: 'Masjid-e-Noor',
+        nikahPlaceHi: 'मस्जिद-ए-नूर',
+        dawatTimeRo: 'Dopahar 2:15 PM se',
+        dawatTimeHi: 'दोपहर 2:15 बजे से',
+        rukhsatiTimeRo: 'Baad Asr, 5:00 PM',
+        rukhsatiTimeHi: 'बाद असर, शाम 5:00 बजे',
+        venueNameRo: 'Royal Blossom Banquet Lawn',
+        venueNameHi: 'रॉयल ब्लॉसम बैंक्वेट लॉन',
+        venueAddrRo: 'Royal Blossom Banquet Lawn, Bypass Road, Modasa, Gujarat',
+        venueAddrHi: 'रॉयल ब्लॉसम बैंक्वेट लॉन, बायपास रोड, मोडासा, गुजरात',
+        mapsUrl: 'https://maps.google.com/?q=Modasa,Gujarat',
+        contactNameRo: 'Janab Muhammad Ahmad Sahab',
+        contactNameHi: 'जनाब मुहम्मद अहमद साहब',
+        familyCall: '+91 98765 43210',
+        familyWa: '+91 98765 43210',
+        rccWa: ''
+      };
+
+      var DEFAULT_COLORS = {
+        paperBase: '#fffdfe', paperGlow: '#f6bbd1', archBg: '#fdf0f5',
+        borderOuter: '#c69653', borderInner: '#d86e92', ornament: '#c69653',
+        roseLight: '#f6afc7', roseMid: '#cf507a', roseDeep: '#8f1f48',
+        leafGreen: '#65885c', leafGold: '#cfa05a',
+        sealBg: '#ebd097', sealText: '#5c1631', sacredAr: '#5c1631',
+        duaBg: '#f6c9d9', textSub: '#6f4252',
+        kicker: '#a63a62', coupleBg: '#fdebf1', coupleName: '#5c1631',
+        hamrahBg: '#5c1631', hamrahText: '#f0d7a7', dateBg: '#d7ab66', dateText: '#5c1631',
+        evBg: '#fffdfe', evTitle: '#5c1631', evAccent: '#a63a62',
+        purdahBg: '#5c1631', purdahText: '#f0d7a7', venueBg: '#fdebf1',
+        bandBg: '#5c1631', bandBorder: '#c69653', bandGold: '#f0d7a7', bandText: '#ffffff',
+        qrFg: '#5c1631', qrBg: '#fffdfe', footerText: '#5c1631'
+      };
+
+      var COLOR_PRESETS = {
+        mauvePlum: {
+          paperBase: '#faf8fb', paperGlow: '#bab0bf', archBg: '#f3eff5',
+          borderOuter: '#8c7e91', borderInner: '#bab0bf', ornament: '#7a6d7e',
+          roseLight: '#d5cdd9', roseMid: '#bab0bf', roseDeep: '#5c525d',
+          leafGreen: '#6f7a73', leafGold: '#9b8fa1',
+          sealBg: '#bab0bf', sealText: '#5c525d', sacredAr: '#5c525d',
+          duaBg: '#e5dfe8', textSub: '#6e6370',
+          kicker: '#5c525d', coupleBg: '#efebf1', coupleName: '#4a404b',
+          hamrahBg: '#5c525d', hamrahText: '#f3eff5', dateBg: '#bab0bf', dateText: '#3e363f',
+          evBg: '#fdfcfe', evTitle: '#5c525d', evAccent: '#7d6f82',
+          purdahBg: '#5c525d', purdahText: '#f3eff5', venueBg: '#efebf1',
+          bandBg: '#5c525d', bandBorder: '#bab0bf', bandGold: '#dfd8e3', bandText: '#ffffff',
+          qrFg: '#5c525d', qrBg: '#ffffff', footerText: '#5c525d'
+        },
+        blushPink: DEFAULT_COLORS,
+        emeraldGold: {
+          paperBase: '#fbfdf9', paperGlow: '#b8dcc8', archBg: '#eff7f2',
+          borderOuter: '#c69653', borderInner: '#2e7d63', ornament: '#a87b35',
+          roseLight: '#f5d7b0', roseMid: '#d49a54', roseDeep: '#9c6324',
+          leafGreen: '#2c6e56', leafGold: '#d4a659',
+          sealBg: '#ebd097', sealText: '#0d4a3a', sacredAr: '#0d4a3a',
+          duaBg: '#d5ece0', textSub: '#35574b',
+          kicker: '#196650', coupleBg: '#e7f4ec', coupleName: '#0d4a3a',
+          hamrahBg: '#0d4a3a', hamrahText: '#f2dba8', dateBg: '#d4a659', dateText: '#0d4a3a',
+          evBg: '#ffffff', evTitle: '#0d4a3a', evAccent: '#1f7058',
+          purdahBg: '#0d4a3a', purdahText: '#f2dba8', venueBg: '#e7f4ec',
+          bandBg: '#0d4a3a', bandBorder: '#d4a659', bandGold: '#f2dba8', bandText: '#ffffff',
+          qrFg: '#0d4a3a', qrBg: '#ffffff', footerText: '#0d4a3a'
+        },
+        royalMaroon: {
+          paperBase: '#fffcf9', paperGlow: '#e8b5b8', archBg: '#fcf1ee',
+          borderOuter: '#c99648', borderInner: '#9e2a3b', ornament: '#a6742b',
+          roseLight: '#f09ca6', roseMid: '#b8293d', roseDeep: '#6b1122',
+          leafGreen: '#55754d', leafGold: '#d4a14f',
+          sealBg: '#edd095', sealText: '#6b1122', sacredAr: '#6b1122',
+          duaBg: '#f2d3d5', textSub: '#5e353b',
+          kicker: '#9e2a3b', coupleBg: '#faeae8', coupleName: '#6b1122',
+          hamrahBg: '#6b1122', hamrahText: '#f5dc9f', dateBg: '#d4a14f', dateText: '#5c0c1c',
+          evBg: '#fffdfb', evTitle: '#6b1122', evAccent: '#9e2a3b',
+          purdahBg: '#6b1122', purdahText: '#f5dc9f', venueBg: '#faeae8',
+          bandBg: '#6b1122', bandBorder: '#d4a14f', bandGold: '#f5dc9f', bandText: '#ffffff',
+          qrFg: '#6b1122', qrBg: '#fffdfb', footerText: '#6b1122'
+        },
+        ivoryGold: {
+          paperBase: '#fffef9', paperGlow: '#ebd8b0', archBg: '#faf4e6',
+          borderOuter: '#b8893d', borderInner: '#d4ab66', ornament: '#996d27',
+          roseLight: '#f7e1c1', roseMid: '#d6a265', roseDeep: '#96612d',
+          leafGreen: '#758c65', leafGold: '#cfa052',
+          sealBg: '#edd49d', sealText: '#4a3520', sacredAr: '#4a3520',
+          duaBg: '#f0e2c2', textSub: '#66513a',
+          kicker: '#996d27', coupleBg: '#f7eedb', coupleName: '#4a3520',
+          hamrahBg: '#4a3520', hamrahText: '#f5dfb0', dateBg: '#d6a95c', dateText: '#422e1a',
+          evBg: '#fffef9', evTitle: '#4a3520', evAccent: '#996d27',
+          purdahBg: '#4a3520', purdahText: '#f5dfb0', venueBg: '#f7eedb',
+          bandBg: '#4a3520', bandBorder: '#d6a95c', bandGold: '#f5dfb0', bandText: '#ffffff',
+          qrFg: '#4a3520', qrBg: '#fffef9', footerText: '#4a3520'
+        },
+        lavenderRose: {
+          paperBase: '#fdfbff', paperGlow: '#dfc4f2', archBg: '#f5edfb',
+          borderOuter: '#be9157', borderInner: '#9d58b5', ornament: '#966b38',
+          roseLight: '#e3b5f0', roseMid: '#a552bd', roseDeep: '#5b1f75',
+          leafGreen: '#5e8264', leafGold: '#cfa05a',
+          sealBg: '#ebd4a2', sealText: '#421c5c', sacredAr: '#421c5c',
+          duaBg: '#e8d4f5', textSub: '#5b436e',
+          kicker: '#8a3fa6', coupleBg: '#f1e5fa', coupleName: '#421c5c',
+          hamrahBg: '#421c5c', hamrahText: '#f0dab0', dateBg: '#d4a762', dateText: '#3b1654',
+          evBg: '#fdfbff', evTitle: '#421c5c', evAccent: '#8a3fa6',
+          purdahBg: '#421c5c', purdahText: '#f0dab0', venueBg: '#f1e5fa',
+          bandBg: '#421c5c', bandBorder: '#d4a762', bandGold: '#f0dab0', bandText: '#ffffff',
+          qrFg: '#421c5c', qrBg: '#fdfbff', footerText: '#421c5c'
+        },
+        royalNavy: {
+          paperBase: '#fcfdff', paperGlow: '#bfd3f0', archBg: '#eff4fb',
+          borderOuter: '#c8984f', borderInner: '#2c4f82', ornament: '#9e7230',
+          roseLight: '#f5d2dc', roseMid: '#cf6f8d', roseDeep: '#8c2d4e',
+          leafGreen: '#4e7568', leafGold: '#cfa056',
+          sealBg: '#edd39d', sealText: '#14284b', sacredAr: '#14284b',
+          duaBg: '#d7e4f5', textSub: '#3d5170',
+          kicker: '#274c82', coupleBg: '#e8f0fa', coupleName: '#14284b',
+          hamrahBg: '#14284b', hamrahText: '#f2dba8', dateBg: '#d4a659', dateText: '#14284b',
+          evBg: '#ffffff', evTitle: '#14284b', evAccent: '#274c82',
+          purdahBg: '#14284b', purdahText: '#f2dba8', venueBg: '#e8f0fa',
+          bandBg: '#14284b', bandBorder: '#d4a659', bandGold: '#f2dba8', bandText: '#ffffff',
+          qrFg: '#14284b', qrBg: '#ffffff', footerText: '#14284b'
+        }
+      };
+
+      var UI = {
+        ro: {
+          studioTitle: 'Single-Page Print & WhatsApp PDF Studio',
+          studioSub: 'Floral Rose Edition • 100% Sharai • Raza Custom Craft',
+          modePrint: 'Print Card (1 Page + QR)',
+          modeWa: 'WhatsApp PDF (1 Page)',
+          btnEdit: 'Tafseel & QR Edit',
+          btnColors: 'Rang, Font & Gumbad',
+          btnPdf: '1-Page PDF Save / Print',
+          lblSize: 'Print Size:',
+          lblGuides: '5mm Safe Margin Guide',
+          lblArabic: 'Arabic Kalmaat (Adab Option)',
+          colorTitle: 'Rang, Font & Gumbad Studio',
+          colorSub: 'Live Preview • PDF mein bilkul yahi style aayega',
+          cgFonts: '0. Gumbad-e-Raza & Fonts (Eng / Arabic)',
+          cgPresets: 'Ready-Made Shahi Themes (1-Click)',
+          cgBg: '1. Card Background & Paper',
+          cgBorder: '2. Borders & Frame',
+          cgFlowers: '3. Gulab Flowers & Leaves',
+          cgSacred: '4. Nikah Seal, Bismillah & Dua',
+          cgCouple: '5. Couple Names & Date Ribbon',
+          cgEvents: '6. Taqreebat, Purdah & Venue',
+          cgBand: '7. Rabta Band, QR Code & Footer',
+          btnResetColors: 'Default Rang Bahal',
+          bismillahTr: 'Shuru Allah ke naam se jo bada Meherban aur Nihayat Rehem wala hai',
+          duaTr: 'Allah tumhein barkat ata farmaye aur tum dono ko khair wa bhalai mein jama rakhe.',
+          kicker: 'Dawat-e-Shadi',
+          inviteLead: function (host) {
+            return 'Dawat-Nama Ba-Janib: ' + host + ' — Aap ahl-o-ayal ke hamrah hamari sahibzadi ke Nikah-e-Masnoon mein ba-izzat mad\'oo hain.';
+          },
+          privateBride: 'Dukhtar-e-Nek Akhtar',
+          brideRole: 'Dawat-Nama Ba-Janib (Ladki Wale)',
+          brideParent: function (host) { return 'Bint-e ' + host; },
+          hamrah: 'Hamrah',
+          groomRole: 'Noshah-e-Masarrat',
+          groomParent: function (father) { return 'Ibn-e-' + father; },
+          ev1Title: 'Nikah-e-Masnoon',
+          ev2Title: 'Dawat-e-Ta\'am',
+          ev3Title: 'Rukhsati',
+          rukhsatiNote: 'Duaon ke saye mein',
+          pardahBadge: 'Khawateen ke liye purdah ka alag intizam hai',
+          venueKicker: 'Maqam-e-Taqreeb',
+          waMap: 'Google Map',
+          waCall: 'Call Karein',
+          waMsg: 'WhatsApp',
+          rabtaLabel: 'Rabta (Ahl-e-Khana)',
+          guzarish: 'Khaas Guzarish: Waqt ki pabandi farmayein aur sharai purdah ka khayal rakhein. Aapki duaein hamare liye sabse bada tohfa hain.',
+          qrCap: 'Map & Digital Card ke liye Scan Karein',
+          adabNote: 'Is card mein muqaddas kalmaat darj hain, barah-e-karam iski behurmati na karein.',
+          rccLabel: 'Tayyar Karda:',
+          rccBrand: 'Raza Custom Craft',
+          rccWaPill: 'Apni shadi ke liye aisa card banwayein →',
+          modalTitle: 'Tafseelat & QR Code Edit Karein',
+          toastSaved: 'Tafseelat aur QR Code update ho gaya!',
+          toastReset: 'Default tafseelat bahal ho gayi hain.',
+          toastColorsReset: 'Default rang, font aur gumbad bahal ho gaya!',
+          toastPreset: 'Naya Shahi Theme apply ho gaya!'
+        },
+        hi: {
+          studioTitle: 'सिंगल-पेज प्रिंट व व्हाट्सऐप PDF स्टूडियो',
+          studioSub: 'गुलाब फ्लोरल एडिशन • 100% शरई • रज़ा कस्टम क्राफ़्ट',
+          modePrint: 'प्रिंट कार्ड (1 पेज + QR)',
+          modeWa: 'व्हाट्सऐप PDF (1 पेज)',
+          btnEdit: 'तफ़सील व QR एडिट',
+          btnColors: 'रंग, फ़ॉन्ट व गुंबद',
+          btnPdf: '1-पेज PDF सेव / प्रिंट',
+          lblSize: 'प्रिंट साइज़:',
+          lblGuides: '5mm सेफ़ मार्जिन गाइड',
+          lblArabic: 'अरबी कलमात (अदब ऑप्शन)',
+          colorTitle: 'रंग, फ़ॉन्ट व गुंबद स्टूडियो',
+          colorSub: 'लाइव प्रीव्यू • PDF में बिल्कुल यही स्टाइल आएगा',
+          cgFonts: '0. गुंबद-ए-रज़ा व फ़ॉन्ट्स (Eng / Arabic)',
+          cgPresets: 'रेडी-मेड शाही थीम्स (1-क्लिक)',
+          cgBg: '1. कार्ड बैकग्राउंड व पेपर',
+          cgBorder: '2. बॉर्डर और फ़्रेम',
+          cgFlowers: '3. गुलाब के फूल और पत्तियाँ',
+          cgSacred: '4. निकाह मोहर, बिस्मिल्लाह व दुआ',
+          cgCouple: '5. दुलहन-दूल्हा व तारीख़ रिबन',
+          cgEvents: '6. तक़रीबात, पर्दा और मक़ाम',
+          cgBand: '7. राब्ता बैंड, QR कोड व फ़ुटर',
+          btnResetColors: 'डिफ़ॉल्ट रंग बहाल',
+          bismillahTr: 'शुरू अल्लाह के नाम से जो बड़ा मेहरबान और निहायत रहम वाला है',
+          duaTr: 'अल्लाह तुम्हें बरकत अता फ़रमाए और तुम दोनों को ख़ैर व भलाई में जमा रखे।',
+          kicker: 'दावत-ए-शादी',
+          inviteLead: function (host) {
+            return 'दावत-नामा ब-जानिब: ' + host + ' — आप अहल-ओ-अयाल के हमराह हमारी साहबज़ादी के निकाह-ए-मसनून में बा-इज़्ज़त मदऊ हैं।';
+          },
+          privateBride: 'दुख़्तर-ए-नेक अख़्तर',
+          brideRole: 'दावत-नामा ब-जानिब (लड़की वाले)',
+          brideParent: function (host) { return 'बिन्त-ए ' + host; },
+          hamrah: 'हमराह',
+          groomRole: 'नौशाह-ए-मसर्रत',
+          groomParent: function (father) { return 'इब्न-ए-' + father; },
+          ev1Title: 'निकाह-ए-मसनून',
+          ev2Title: 'दावत-ए-तआम',
+          ev3Title: 'रुख़सती',
+          rukhsatiNote: 'दुआओं के साये में',
+          pardahBadge: 'ख़वातीन के लिए पर्दे का अलग इंतिज़ाम है',
+          venueKicker: 'मक़ाम-ए-तक़रीब',
+          waMap: 'गूगल मैप',
+          waCall: 'कॉल करें',
+          waMsg: 'व्हाट्सऐप',
+          rabtaLabel: 'राब्ता (अहल-ए-ख़ाना)',
+          guzarish: 'ख़ास गुज़ारिश: वक़्त की पाबंदी फ़रमाएँ और शरई पर्दे का ख़याल रखें। आपकी दुआएँ हमारे लिए सबसे बड़ा तोहफ़ा हैं।',
+          qrCap: 'मैप व डिजिटल कार्ड के लिए स्कैन करें',
+          adabNote: 'इस कार्ड में मुक़द्दस कलमात दर्ज हैं, बराह-ए-करम इसकी बेहुर्मती न करें।',
+          rccLabel: 'तैयार कर्दा:',
+          rccBrand: 'रज़ा कस्टम क्राफ़्ट',
+          rccWaPill: 'अपनी शादी के लिए ऐसा कार्ड बनवाएँ →',
+          modalTitle: 'तफ़सीलात व QR कोड एडिट करें',
+          toastSaved: 'तफ़सीलात और QR कोड सेव हो गया!',
+          toastReset: 'डिफ़ॉल्ट तफ़सीलात बहाल हो गई हैं।',
+          toastColorsReset: 'डिफ़ॉल्ट रंग, फ़ॉन्ट और गुंबद बहाल हो गया!',
+          toastPreset: 'नया शाही थीम लागू हो गया!'
+        }
+      };
+
+      var currentLang = 'ro';
+      var currentMode = 'print';
+      var currentSize = '5x7';
+      var showArabic = true;
+      var showGuides = false;
+      var cardData = loadData();
+      var colorData = loadColors();
+      var styleData = loadStyle();
+      var toastTimer = null;
+
+      function byId(id) { return document.getElementById(id); }
+      function setText(id, text) { var el = byId(id); if (el) el.textContent = text || ''; }
+      function setVal(id, value) { var el = byId(id); if (el) el.value = value || ''; }
+      function getVal(id, fallback) {
+        var el = byId(id);
+        if (!el) return fallback || '';
+        var v = (el.value || '').trim();
+        return v !== '' ? v : (fallback || '');
+      }
+      function cleanTel(phone) { return String(phone || '').replace(/[^+\d]/g, ''); }
+      function cleanWa(phone) {
+        var d = String(phone || '').replace(/\D/g, '');
+        if (d.length === 10) d = '91' + d;
+        return d;
+      }
+      function showToast(msg) {
+        var el = byId('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3000);
+      }
+
+      /* Storage Helpers */
+      function cloneDefaults() {
+        var out = {};
+        for (var k in DEFAULT_DATA) {
+          if (Object.prototype.hasOwnProperty.call(DEFAULT_DATA, k)) out[k] = DEFAULT_DATA[k];
+        }
+        return out;
+      }
+      function loadData() {
+        var base = cloneDefaults();
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              for (var k in base) {
+                if (Object.prototype.hasOwnProperty.call(parsed, k)) base[k] = parsed[k];
+              }
+            }
+          }
+          var savedQr = window.localStorage.getItem(QR_STORAGE_KEY);
+          if (savedQr && savedQr.trim()) base.qrUrl = savedQr.trim();
+        } catch (err) {}
+        return base;
+      }
+      function saveData(data) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          if (data && data.qrUrl) window.localStorage.setItem(QR_STORAGE_KEY, data.qrUrl);
+        } catch (err) {}
+      }
+
+      /* Color & Style Engine */
+      function sanitizeHex(val, fallback) {
+        return (typeof val === 'string' && /^#[0-9a-fA-F]{6}$/.test(val.trim())) ? val.trim().toLowerCase() : fallback;
+      }
+      function cloneColors(src) {
+        var out = {};
+        var ref = src || DEFAULT_COLORS;
+        for (var k in DEFAULT_COLORS) {
+          if (Object.prototype.hasOwnProperty.call(DEFAULT_COLORS, k)) out[k] = sanitizeHex(ref[k], DEFAULT_COLORS[k]);
+        }
+        return out;
+      }
+      function loadColors() {
+        var base = cloneColors(DEFAULT_COLORS);
+        try {
+          var raw = window.localStorage.getItem(COLOR_STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') base = cloneColors(parsed);
+          }
+        } catch (err) {}
+        return base;
+      }
+      function saveColors(colors) {
+        try { window.localStorage.setItem(COLOR_STORAGE_KEY, JSON.stringify(colors)); } catch (err) {}
+      }
+      function loadStyle() {
+        var out = { gumbadMode: DEFAULT_STYLE.gumbadMode, enFont: DEFAULT_STYLE.enFont, arFont: DEFAULT_STYLE.arFont };
+        try {
+          var raw = window.localStorage.getItem(STYLE_STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              if (parsed.gumbadMode) out.gumbadMode = parsed.gumbadMode;
+              if (EN_FONTS[parsed.enFont]) out.enFont = parsed.enFont;
+              if (AR_FONTS[parsed.arFont]) out.arFont = parsed.arFont;
+            }
+          }
+        } catch (err) {}
+        return out;
+      }
+      function saveStyle(st) {
+        try { window.localStorage.setItem(STYLE_STORAGE_KEY, JSON.stringify(st)); } catch (err) {}
+      }
+
+      function applyStyle(st) {
+        styleData = st;
+        var root = document.documentElement.style;
+        root.setProperty('--font-en-heading', EN_FONTS[st.enFont] || EN_FONTS.cormorant);
+        root.setProperty('--font-ar', AR_FONTS[st.arFont] || AR_FONTS.amiri);
+        document.body.classList.toggle('en-font-script', st.enFont === 'greatvibes');
+        document.body.classList.toggle('ar-font-nastaliq', st.arFont === 'nastaliq');
+
+        var modes = ['crown', 'replace-seal', 'crown-strip', 'strip-only', 'off'];
+        for (var i = 0; i < modes.length; i++) {
+          document.body.classList.toggle('gumbad-' + modes[i], st.gumbadMode === modes[i]);
+        }
+
+        setVal('sel-gumbad-mode', st.gumbadMode);
+        setVal('sel-en-font', st.enFont);
+        setVal('sel-ar-font', st.arFont);
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () { setTimeout(autoFitSheet, 40); });
+        } else {
+          setTimeout(autoFitSheet, 60);
+        }
+      }
+
+      function hexToRgb(hex) {
+        var h = sanitizeHex(hex, '#5c1631').slice(1);
+        return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16) };
+      }
+      function hexToRgba(hex, alpha) {
+        var c = hexToRgb(hex);
+        return 'rgba(' + c.r + ', ' + c.g + ', ' + c.b + ', ' + alpha + ')';
+      }
+      function shadeHex(hex, percent) {
+        var c = hexToRgb(hex);
+        var mix = percent >= 0 ? 255 : 0;
+        var p = Math.min(1, Math.max(0, Math.abs(percent) / 100));
+        var r = Math.round(c.r + (mix - c.r) * p);
+        var g = Math.round(c.g + (mix - c.g) * p);
+        var b = Math.round(c.b + (mix - c.b) * p);
+        return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+      }
+      function setStop(id, color) { var el = byId(id); if (el) el.setAttribute('stop-color', color); }
+      function setAttr(id, attr, val) { var el = byId(id); if (el) el.setAttribute(attr, val); }
+
+      function applyColors(colors, shouldRenderQr) {
+        var c = cloneColors(colors);
+        colorData = c;
+        var root = document.documentElement.style;
+
+        root.setProperty('--c-paper-base', c.paperBase);
+        root.setProperty('--c-paper-glow-1', hexToRgba(c.paperGlow, 0.65));
+        root.setProperty('--c-paper-glow-2', hexToRgba(c.paperGlow, 0.16));
+        root.setProperty('--c-paper-glow-3', hexToRgba(c.paperGlow, 0.42));
+        root.setProperty('--c-paper-tint-gold', hexToRgba(c.leafGold, 0.2));
+        root.setProperty('--c-arch-bg', c.archBg);
+        root.setProperty('--c-arch-bg-top', hexToRgba(c.paperBase, 0.92));
+        root.setProperty('--c-arch-bg-bot', hexToRgba(c.archBg, 0.96));
+
+        root.setProperty('--c-border-outer', c.borderOuter);
+        root.setProperty('--c-border-inner', c.borderInner);
+        root.setProperty('--c-ornament', c.ornament);
+
+        root.setProperty('--c-seal-bg', c.sealBg);
+        root.setProperty('--c-seal-text', c.sealText);
+        root.setProperty('--c-sacred-ar', c.sacredAr);
+        root.setProperty('--c-dua-bg', c.duaBg);
+        root.setProperty('--c-dua-bg-soft', hexToRgba(c.duaBg, 0.56));
+        root.setProperty('--c-dua-bg-edge', hexToRgba(c.duaBg, 0.18));
+        root.setProperty('--c-text-sub', c.textSub);
+
+        root.setProperty('--c-kicker', c.kicker);
+        root.setProperty('--c-couple-bg', c.coupleBg);
+        root.setProperty('--c-couple-name', c.coupleName);
+        root.setProperty('--c-hamrah-bg', c.hamrahBg);
+        root.setProperty('--c-hamrah-bg-2', shadeHex(c.hamrahBg, 18));
+        root.setProperty('--c-hamrah-text', c.hamrahText);
+        root.setProperty('--c-date-bg', c.dateBg);
+        root.setProperty('--c-date-bg-light', shadeHex(c.dateBg, 34));
+        root.setProperty('--c-date-bg-dark', shadeHex(c.dateBg, -18));
+        root.setProperty('--c-date-text', c.dateText);
+
+        root.setProperty('--c-ev-bg', c.evBg);
+        root.setProperty('--c-ev-title', c.evTitle);
+        root.setProperty('--c-ev-accent', c.evAccent);
+        root.setProperty('--c-ev-icon-bg', shadeHex(c.coupleBg, 25));
+        root.setProperty('--c-purdah-bg', c.purdahBg);
+        root.setProperty('--c-purdah-text', c.purdahText);
+        root.setProperty('--c-venue-bg', c.venueBg);
+
+        root.setProperty('--c-band-bg', c.bandBg);
+        root.setProperty('--c-band-border', c.bandBorder);
+        root.setProperty('--c-band-gold', c.bandGold);
+        root.setProperty('--c-band-text', c.bandText);
+        root.setProperty('--c-qr-bg', c.qrBg);
+        root.setProperty('--c-adab-bg', hexToRgba(c.duaBg, 0.5));
+        root.setProperty('--c-footer-text', c.footerText);
+
+        // Sync SVG Watercolor Roses & Foliage Gradients
+        setStop('stop-halo-1', c.paperGlow);
+        setStop('stop-halo-2', shadeHex(c.paperGlow, 45));
+        setStop('stop-pl-1', shadeHex(c.roseLight, 68));
+        setStop('stop-pl-2', c.roseLight);
+        setStop('stop-pl-3', shadeHex(c.roseLight, -22));
+        setStop('stop-pm-1', shadeHex(c.roseMid, 38));
+        setStop('stop-pm-2', c.roseMid);
+        setStop('stop-pm-3', shadeHex(c.roseMid, -24));
+        setStop('stop-pd-1', shadeHex(c.roseDeep, 22));
+        setStop('stop-pd-2', shadeHex(c.roseDeep, -26));
+        setStop('stop-ls-1', shadeHex(c.leafGreen, 34));
+        setStop('stop-ls-2', c.leafGreen);
+        setStop('stop-ls-3', shadeHex(c.leafGreen, -34));
+        setStop('stop-lg-1', shadeHex(c.leafGold, 55));
+        setStop('stop-lg-2', c.leafGold);
+        setStop('stop-lg-3', shadeHex(c.leafGold, -28));
+
+        setAttr('svg-outer-petals', 'stroke', shadeHex(c.roseMid, -5));
+        setAttr('svg-mid-petals', 'stroke', shadeHex(c.roseLight, 55));
+        setAttr('svg-inner-petals', 'stroke', shadeHex(c.roseLight, 20));
+        setAttr('svg-rose-core', 'fill', shadeHex(c.roseDeep, -14));
+        setAttr('svg-rose-swirl', 'stroke', shadeHex(c.roseLight, 58));
+        setAttr('svg-rose-dot', 'fill', shadeHex(c.roseDeep, -42));
+        setAttr('svg-bud-sepals', 'stroke', shadeHex(c.leafGreen, -22));
+
+        if (shouldRenderQr !== false) renderQRCode(cardData.qrUrl);
+      }
+
+      function syncColorInputs() {
+        var inputs = document.querySelectorAll('[data-color]');
+        for (var i = 0; i < inputs.length; i++) {
+          var key = inputs[i].getAttribute('data-color');
+          var hex = sanitizeHex(colorData[key], DEFAULT_COLORS[key]);
+          inputs[i].value = hex;
+          var badge = document.querySelector('[data-hex="' + key + '"]');
+          if (badge) badge.textContent = hex;
+        }
+      }
+
+      /* Crisp Vector QR Code Generator */
+      function renderQRCode(urlText) {
+        var container = byId('qr-container');
+        if (!container) return;
+        var safeUrl = (urlText || DEFAULT_DATA.qrUrl).trim();
+        var qrFg = sanitizeHex(colorData.qrFg, DEFAULT_COLORS.qrFg);
+        var qrBg = sanitizeHex(colorData.qrBg, DEFAULT_COLORS.qrBg);
+        container.innerHTML = '';
+
+        try {
+          if (typeof window.qrcode === 'function') {
+            var qr = window.qrcode(0, 'M');
+            qr.addData(safeUrl);
+            qr.make();
+            var count = qr.getModuleCount();
+            var margin = 2;
+            var total = count + margin * 2;
+            var paths = [];
+            for (var r = 0; r < count; r++) {
+              for (var c = 0; c < count; c++) {
+                if (qr.isDark(r, c)) paths.push('M' + (c + margin) + ',' + (r + margin) + 'h1v1h-1z');
+              }
+            }
+            container.innerHTML =
+              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" shape-rendering="crispEdges">' +
+              '<rect width="100%" height="100%" fill="' + qrBg + '"/>' +
+              '<path d="' + paths.join('') + '" fill="' + qrFg + '"/>' +
+              '</svg>';
+            return;
+          }
+        } catch (err) {}
+
+        var img = document.createElement('img');
+        img.alt = 'Scan QR Code';
+        img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&color=' + qrFg.slice(1) + '&bgcolor=' + qrBg.slice(1) + '&data=' + encodeURIComponent(safeUrl);
+        img.onerror = function () {
+          container.innerHTML = '<div style="font-size:8px;color:' + qrFg + ';font-weight:700;text-align:center;">QR Ready</div>';
+        };
+        container.appendChild(img);
+      }
+
+      /* Dynamic @page Size & Zero-Clip Auto-Fit Safety */
+      function updatePageRule() {
+        var styleTag = byId('dynamic-page-style');
+        if (!styleTag) return;
+        var pageSize = '5in 7in';
+        if (currentMode === 'whatsapp') pageSize = '4.6in 8.2in';
+        else if (currentSize === 'a5') pageSize = '148mm 210mm';
+        else if (currentSize === '6x6') pageSize = '6in 6in';
+        styleTag.textContent = '@page { size: ' + pageSize + '; margin: 0; }';
+      }
+
+      function autoFitSheet() {
+        var inner = document.querySelector('.floral-frame-inner');
+        var stack = byId('frame-content-stack');
+        if (!inner || !stack) return;
+
+        stack.style.transform = 'none';
+        stack.style.width = '100%';
+
+        var cs = window.getComputedStyle(inner);
+        var padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+        var availH = inner.clientHeight - padY;
+        var neededH = stack.scrollHeight;
+
+        if (availH > 0 && neededH > availH + 1) {
+          var scale = Math.max(0.75, (availH - 1) / neededH);
+          stack.style.transform = 'scale(' + scale.toFixed(4) + ')';
+        }
+      }
+
+      function syncBodyClasses() {
+        document.body.classList.toggle('lang-hi', currentLang === 'hi');
+        document.body.classList.toggle('lang-ro', currentLang === 'ro');
+        document.body.classList.toggle('mode-print', currentMode === 'print');
+        document.body.classList.toggle('mode-whatsapp', currentMode === 'whatsapp');
+        document.body.classList.toggle('size-5x7', currentSize === '5x7');
+        document.body.classList.toggle('size-a5', currentSize === 'a5');
+        document.body.classList.toggle('size-6x6', currentSize === '6x6');
+        document.body.classList.toggle('hide-arabic', !showArabic);
+        document.body.classList.toggle('show-guides', showGuides);
+
+        var langBtns = document.querySelectorAll('[data-lang]');
+        for (var i = 0; i < langBtns.length; i++) langBtns[i].classList.toggle('active', langBtns[i].getAttribute('data-lang') === currentLang);
+        var modeBtns = document.querySelectorAll('[data-mode]');
+        for (var j = 0; j < modeBtns.length; j++) modeBtns[j].classList.toggle('active', modeBtns[j].getAttribute('data-mode') === currentMode);
+        var sizeBtns = document.querySelectorAll('[data-size]');
+        for (var k = 0; k < sizeBtns.length; k++) sizeBtns[k].classList.toggle('active', sizeBtns[k].getAttribute('data-size') === currentSize);
+
+        updatePageRule();
+        setTimeout(autoFitSheet, 40);
+      }
+
+      /* Render All Card Text, Links & QR Code */
+      function renderAll() {
+        var isHi = currentLang === 'hi';
+        var t = UI[currentLang];
+
+        var host = isHi ? cardData.hostHi : cardData.hostRo;
+        var brideActual = isHi ? cardData.brideHi : cardData.brideRo;
+        var brideDisplay = cardData.hideBrideName ? t.privateBride : brideActual;
+        var groom = isHi ? cardData.groomHi : cardData.groomRo;
+        var groomFather = isHi ? cardData.groomFatherHi : cardData.groomFatherRo;
+        var dateTxt = isHi ? cardData.dateHi : cardData.dateRo;
+        var nikahTime = isHi ? cardData.nikahTimeHi : cardData.nikahTimeRo;
+        var nikahPlace = isHi ? cardData.nikahPlaceHi : cardData.nikahPlaceRo;
+        var dawatTime = isHi ? cardData.dawatTimeHi : cardData.dawatTimeRo;
+        var rukhsatiTime = isHi ? cardData.rukhsatiTimeHi : cardData.rukhsatiTimeRo;
+        var venueName = isHi ? cardData.venueNameHi : cardData.venueNameRo;
+        var venueAddr = isHi ? cardData.venueAddrHi : cardData.venueAddrRo;
+        var contactName = isHi ? cardData.contactNameHi : cardData.contactNameRo;
+
+        setText('t-studio-title', t.studioTitle);
+        setText('t-studio-sub', t.studioSub);
+        setText('t-mode-print', t.modePrint);
+        setText('t-mode-wa', t.modeWa);
+        setText('t-btn-edit', t.btnEdit);
+        setText('t-btn-colors', t.btnColors);
+        setText('t-btn-pdf', t.btnPdf);
+        setText('t-lbl-size', t.lblSize);
+        setText('t-lbl-guides', t.lblGuides);
+        setText('t-lbl-arabic', t.lblArabic);
+        setText('t-color-title', t.colorTitle);
+        setText('t-color-sub', t.colorSub);
+        setText('t-cg-fonts', t.cgFonts);
+        setText('t-cg-presets', t.cgPresets);
+        setText('t-cg-bg', t.cgBg);
+        setText('t-cg-border', t.cgBorder);
+        setText('t-cg-flowers', t.cgFlowers);
+        setText('t-cg-sacred', t.cgSacred);
+        setText('t-cg-couple', t.cgCouple);
+        setText('t-cg-events', t.cgEvents);
+        setText('t-cg-band', t.cgBand);
+        setText('btn-reset-colors', t.btnResetColors);
+        setText('t-modal-title', t.modalTitle);
+
+        setText('p-bismillah-tr', t.bismillahTr);
+        setText('p-dua-tr', t.duaTr);
+        setText('p-kicker', t.kicker);
+        setText('p-invite-lead', t.inviteLead(host));
+        setText('p-bride-role', t.brideRole);
+        setText('p-bride-name', brideDisplay);
+        setText('p-bride-parent', t.brideParent(host));
+        setText('p-hamrah', t.hamrah);
+        setText('p-groom-role', t.groomRole);
+        setText('p-groom-name', groom);
+        setText('p-groom-parent', t.groomParent(groomFather));
+        setText('p-main-date', dateTxt);
+
+        setText('p-ev1-title', t.ev1Title);
+        setText('p-ev1-time', nikahTime);
+        setText('p-ev1-place', nikahPlace);
+        setText('p-ev2-title', t.ev2Title);
+        setText('p-ev2-time', dawatTime);
+        setText('p-ev2-place', venueName);
+        setText('p-ev3-title', t.ev3Title);
+        setText('p-ev3-time', rukhsatiTime);
+        setText('p-ev3-place', t.rukhsatiNote);
+        setText('p-pardah-badge', t.pardahBadge);
+
+        setText('p-venue-kicker', t.venueKicker);
+        setText('p-venue-name', venueName);
+        setText('p-venue-addr', venueAddr);
+
+        var mapBtn = byId('wa-link-map');
+        var callBtn = byId('wa-link-call');
+        var msgBtn = byId('wa-link-msg');
+        if (mapBtn) {
+          mapBtn.textContent = t.waMap;
+          mapBtn.href = cardData.mapsUrl || 'https://maps.google.com/?q=' + encodeURIComponent(venueAddr);
+        }
+        if (callBtn) {
+          callBtn.textContent = t.waCall;
+          callBtn.href = 'tel:' + cleanTel(cardData.familyCall);
+        }
+        if (msgBtn) {
+          var famWa = cleanWa(cardData.familyWa || cardData.familyCall);
+          var waGreeting = isHi
+            ? 'अस्सलामु अलैकुम, दावत-ए-शादी के बारे में मालूमात करनी है।'
+            : 'Assalamu Alaikum, Dawat-e-Shadi ke baare mein maloomat karni hai.';
+          msgBtn.textContent = t.waMsg;
+          msgBtn.href = 'https://wa.me/' + famWa + '?text=' + encodeURIComponent(waGreeting);
+        }
+
+        setText('p-rabta-label', t.rabtaLabel);
+        setText('p-rabta-host', host);
+        setText('p-rabta-phone', contactName + ' • ' + cardData.familyCall);
+        setText('p-rabta-guzarish', t.guzarish);
+        setText('p-qr-cap', t.qrCap);
+
+        setText('p-adab-note', t.adabNote);
+        setText('p-rcc-label', t.rccLabel);
+        setText('p-rcc-link', t.rccBrand);
+
+        var rccPill = byId('p-rcc-wa-pill');
+        if (rccPill) {
+          rccPill.textContent = t.rccWaPill;
+          var rccNum = cleanWa(cardData.rccWa);
+          if (rccNum.length >= 10) {
+            var rccMsg = isHi
+              ? 'अस्सलामु अलैकुम, मुझे अपनी शादी के लिए ऐसा ही डिजिटल और प्रिंट कार्ड बनवाना है।'
+              : 'Assalamu Alaikum, mujhe apni shadi ke liye aisa hi digital aur print card banwana hai.';
+            rccPill.href = 'https://wa.me/' + rccNum + '?text=' + encodeURIComponent(rccMsg);
+          } else {
+            rccPill.href = 'https://razacustomcraft.in';
+          }
+        }
+
+        renderQRCode(cardData.qrUrl);
+        setTimeout(autoFitSheet, 60);
+      }
+
+      /* Form Sync */
+      function fillForm() {
+        var hideEl = byId('in-hide-bride');
+        if (hideEl) hideEl.checked = Boolean(cardData.hideBrideName);
+        setVal('in-qr-url', cardData.qrUrl);
+        setVal('in-host-ro', cardData.hostRo);
+        setVal('in-host-hi', cardData.hostHi);
+        setVal('in-bride-ro', cardData.brideRo);
+        setVal('in-bride-hi', cardData.brideHi);
+        setVal('in-groom-ro', cardData.groomRo);
+        setVal('in-groom-hi', cardData.groomHi);
+        setVal('in-groom-father-ro', cardData.groomFatherRo);
+        setVal('in-groom-father-hi', cardData.groomFatherHi);
+        setVal('in-date-ro', cardData.dateRo);
+        setVal('in-date-hi', cardData.dateHi);
+        setVal('in-nikah-time-ro', cardData.nikahTimeRo);
+        setVal('in-nikah-time-hi', cardData.nikahTimeHi);
+        setVal('in-nikah-place-ro', cardData.nikahPlaceRo);
+        setVal('in-nikah-place-hi', cardData.nikahPlaceHi);
+        setVal('in-dawat-time-ro', cardData.dawatTimeRo);
+        setVal('in-dawat-time-hi', cardData.dawatTimeHi);
+        setVal('in-rukhsati-time-ro', cardData.rukhsatiTimeRo);
+        setVal('in-rukhsati-time-hi', cardData.rukhsatiTimeHi);
+        setVal('in-venue-name-ro', cardData.venueNameRo);
+        setVal('in-venue-name-hi', cardData.venueNameHi);
+        setVal('in-venue-addr-ro', cardData.venueAddrRo);
+        setVal('in-venue-addr-hi', cardData.venueAddrHi);
+        setVal('in-maps-url', cardData.mapsUrl);
+        setVal('in-contact-name-ro', cardData.contactNameRo);
+        setVal('in-contact-name-hi', cardData.contactNameHi);
+        setVal('in-family-call', cardData.familyCall);
+        setVal('in-family-wa', cardData.familyWa);
+        setVal('in-rcc-wa', cardData.rccWa);
+      }
+
+      function readForm() {
+        var hideEl = byId('in-hide-bride');
+        var rccWaEl = byId('in-rcc-wa');
+        return {
+          hideBrideName: hideEl ? hideEl.checked : true,
+          qrUrl: getVal('in-qr-url', DEFAULT_DATA.qrUrl),
+          hostRo: getVal('in-host-ro', DEFAULT_DATA.hostRo),
+          hostHi: getVal('in-host-hi', DEFAULT_DATA.hostHi),
+          brideRo: getVal('in-bride-ro', DEFAULT_DATA.brideRo),
+          brideHi: getVal('in-bride-hi', DEFAULT_DATA.brideHi),
+          groomRo: getVal('in-groom-ro', DEFAULT_DATA.groomRo),
+          groomHi: getVal('in-groom-hi', DEFAULT_DATA.groomHi),
+          groomFatherRo: getVal('in-groom-father-ro', DEFAULT_DATA.groomFatherRo),
+          groomFatherHi: getVal('in-groom-father-hi', DEFAULT_DATA.groomFatherHi),
+          dateRo: getVal('in-date-ro', DEFAULT_DATA.dateRo),
+          dateHi: getVal('in-date-hi', DEFAULT_DATA.dateHi),
+          nikahTimeRo: getVal('in-nikah-time-ro', DEFAULT_DATA.nikahTimeRo),
+          nikahTimeHi: getVal('in-nikah-time-hi', DEFAULT_DATA.nikahTimeHi),
+          nikahPlaceRo: getVal('in-nikah-place-ro', DEFAULT_DATA.nikahPlaceRo),
+          nikahPlaceHi: getVal('in-nikah-place-hi', DEFAULT_DATA.nikahPlaceHi),
+          dawatTimeRo: getVal('in-dawat-time-ro', DEFAULT_DATA.dawatTimeRo),
+          dawatTimeHi: getVal('in-dawat-time-hi', DEFAULT_DATA.dawatTimeHi),
+          rukhsatiTimeRo: getVal('in-rukhsati-time-ro', DEFAULT_DATA.rukhsatiTimeRo),
+          rukhsatiTimeHi: getVal('in-rukhsati-time-hi', DEFAULT_DATA.rukhsatiTimeHi),
+          venueNameRo: getVal('in-venue-name-ro', DEFAULT_DATA.venueNameRo),
+          venueNameHi: getVal('in-venue-name-hi', DEFAULT_DATA.venueNameHi),
+          venueAddrRo: getVal('in-venue-addr-ro', DEFAULT_DATA.venueAddrRo),
+          venueAddrHi: getVal('in-venue-addr-hi', DEFAULT_DATA.venueAddrHi),
+          mapsUrl: getVal('in-maps-url', DEFAULT_DATA.mapsUrl),
+          contactNameRo: getVal('in-contact-name-ro', DEFAULT_DATA.contactNameRo),
+          contactNameHi: getVal('in-contact-name-hi', DEFAULT_DATA.contactNameHi),
+          familyCall: getVal('in-family-call', DEFAULT_DATA.familyCall),
+          familyWa: getVal('in-family-wa', DEFAULT_DATA.familyWa),
+          rccWa: rccWaEl ? (rccWaEl.value || '').trim() : ''
+        };
+      }
+
+      /* Initialization */
+      function init() {
+        try {
+          var langBtns = document.querySelectorAll('[data-lang]');
+          for (var i = 0; i < langBtns.length; i++) {
+            langBtns[i].addEventListener('click', function () {
+              currentLang = this.getAttribute('data-lang') === 'hi' ? 'hi' : 'ro';
+              syncBodyClasses();
+              renderAll();
+            });
+          }
+
+          var modeBtns = document.querySelectorAll('[data-mode]');
+          for (var j = 0; j < modeBtns.length; j++) {
+            modeBtns[j].addEventListener('click', function () {
+              currentMode = this.getAttribute('data-mode') === 'whatsapp' ? 'whatsapp' : 'print';
+              syncBodyClasses();
+              renderAll();
+            });
+          }
+
+          var sizeBtns = document.querySelectorAll('[data-size]');
+          for (var k = 0; k < sizeBtns.length; k++) {
+            sizeBtns[k].addEventListener('click', function () {
+              currentSize = this.getAttribute('data-size') || '5x7';
+              syncBodyClasses();
+              autoFitSheet();
+            });
+          }
+
+          var guideToggle = byId('toggle-guides');
+          if (guideToggle) guideToggle.addEventListener('change', function () { showGuides = this.checked; syncBodyClasses(); });
+
+          var arabicToggle = byId('toggle-arabic');
+          if (arabicToggle) arabicToggle.addEventListener('change', function () { showArabic = this.checked; syncBodyClasses(); autoFitSheet(); });
+
+          var pdfBtn = byId('btn-print-pdf');
+          if (pdfBtn) pdfBtn.addEventListener('click', function () { autoFitSheet(); window.print(); });
+
+          window.addEventListener('beforeprint', autoFitSheet);
+          window.addEventListener('resize', autoFitSheet);
+
+          var modal = byId('editor-modal');
+          var openEditBtn = byId('open-editor-btn');
+          var closeEditBtn = byId('close-editor-btn');
+          var form = byId('editor-form');
+          var resetBtn = byId('btn-reset');
+
+          function closeModal() { if (modal) modal.classList.remove('open'); }
+          if (openEditBtn && modal) openEditBtn.addEventListener('click', function () { fillForm(); modal.classList.add('open'); });
+          if (closeEditBtn) closeEditBtn.addEventListener('click', closeModal);
+          if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+
+          if (form) {
+            form.addEventListener('submit', function (e) {
+              e.preventDefault();
+              cardData = readForm();
+              saveData(cardData);
+              renderAll();
+              closeModal();
+              showToast(UI[currentLang].toastSaved);
+            });
+          }
+
+          if (resetBtn) {
+            resetBtn.addEventListener('click', function () {
+              cardData = cloneDefaults();
+              saveData(cardData);
+              fillForm();
+              renderAll();
+              showToast(UI[currentLang].toastReset);
+            });
+          }
+
+          var colorDrawer = byId('color-drawer');
+          var openColorsBtn = byId('open-colors-btn');
+          var closeColorsBtn = byId('close-colors-btn');
+          var doneColorsBtn = byId('btn-done-colors');
+          var resetColorsBtn = byId('btn-reset-colors');
+
+          function toggleColorDrawer(open) {
+            if (!colorDrawer) return;
+            colorDrawer.classList.toggle('open', open);
+            document.body.classList.toggle('colors-open', open);
+            if (open) syncColorInputs();
+          }
+
+          if (openColorsBtn) openColorsBtn.addEventListener('click', function () { toggleColorDrawer(!colorDrawer.classList.contains('open')); });
+          if (closeColorsBtn) closeColorsBtn.addEventListener('click', function () { toggleColorDrawer(false); });
+          if (doneColorsBtn) doneColorsBtn.addEventListener('click', function () { toggleColorDrawer(false); });
+
+          var colorInputs = document.querySelectorAll('[data-color]');
+          for (var m = 0; m < colorInputs.length; m++) {
+            colorInputs[m].addEventListener('input', function () {
+              var key = this.getAttribute('data-color');
+              var val = sanitizeHex(this.value, DEFAULT_COLORS[key]);
+              colorData[key] = val;
+              var badge = document.querySelector('[data-hex="' + key + '"]');
+              if (badge) badge.textContent = val;
+              applyColors(colorData, key === 'qrFg' || key === 'qrBg');
+              saveColors(colorData);
+            });
+          }
+
+          var presetBtns = document.querySelectorAll('[data-preset]');
+          for (var p = 0; p < presetBtns.length; p++) {
+            presetBtns[p].addEventListener('click', function () {
+              var name = this.getAttribute('data-preset');
+              if (COLOR_PRESETS[name]) {
+                colorData = cloneColors(COLOR_PRESETS[name]);
+                applyColors(colorData, true);
+                saveColors(colorData);
+                syncColorInputs();
+                showToast(UI[currentLang].toastPreset);
+              }
+            });
+          }
+
+          if (resetColorsBtn) {
+            resetColorsBtn.addEventListener('click', function () {
+              colorData = cloneColors(DEFAULT_COLORS);
+              applyColors(colorData, true);
+              saveColors(colorData);
+              syncColorInputs();
+              styleData = { gumbadMode: DEFAULT_STYLE.gumbadMode, enFont: DEFAULT_STYLE.enFont, arFont: DEFAULT_STYLE.arFont };
+              applyStyle(styleData);
+              saveStyle(styleData);
+              showToast(UI[currentLang].toastColorsReset);
+            });
+          }
+
+          var gumbadSel = byId('sel-gumbad-mode');
+          var enFontSel = byId('sel-en-font');
+          var arFontSel = byId('sel-ar-font');
+
+          if (gumbadSel) gumbadSel.addEventListener('change', function () { styleData.gumbadMode = this.value; applyStyle(styleData); saveStyle(styleData); });
+          if (enFontSel) enFontSel.addEventListener('change', function () { styleData.enFont = this.value; applyStyle(styleData); saveStyle(styleData); });
+          if (arFontSel) arFontSel.addEventListener('change', function () { styleData.arFont = this.value; applyStyle(styleData); saveStyle(styleData); });
+
+          applyColors(colorData, false);
+          applyStyle(styleData);
+          syncColorInputs();
+          syncBodyClasses();
+          renderAll();
+
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(autoFitSheet);
+          }
+        } catch (err) {
+          console.error('Studio init error:', err);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
