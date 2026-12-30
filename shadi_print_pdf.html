@@ -23,7 +23,7 @@
 
   <style>
     /* ===================================================================== */
-    /* DESIGN TOKENS & 36 LIVE CUSTOMIZABLE COLOR VARIABLES                  */
+    /* DESIGN TOKENS & LIVE CUSTOMIZABLE COLOR VARIABLES                     */
     /* ===================================================================== */
     :root {
       --studio-bg: #f6e8ee;
@@ -76,8 +76,6 @@
       --c-ev-accent: #a63a62;
       --c-ev-title: #5c1631;
       --c-ev-icon-bg: #faebf0;
-      --c-purdah-bg: #5c1631;
-      --c-purdah-text: #f0d7a7;
       --c-venue-bg: #fdebf1;
 
       --c-band-bg: #5c1631;
@@ -184,7 +182,7 @@
     .studio-bar {
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 50;
       background: rgba(92, 22, 49, 0.96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
@@ -194,46 +192,46 @@
     }
 
     .studio-bar-inner {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 10px 16px;
+      padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .studio-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .studio-badge {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: #ebd097;
       color: #5c1631;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
       flex-shrink: 0;
       border: 1.5px solid #fff5db;
     }
 
     .studio-title {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: #fff6e5;
       line-height: 1.25;
     }
 
     .studio-sub {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: rgba(240, 215, 167, 0.85);
     }
 
@@ -241,7 +239,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .pill-group {
@@ -258,9 +256,9 @@
       background: transparent;
       color: #f8e5c5;
       font-family: inherit;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 9999px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -277,14 +275,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       border-radius: 9999px;
       font-family: inherit;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 7px 13px;
+      padding: 6px 12px;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.15s ease;
       text-decoration: none;
     }
 
@@ -294,7 +292,11 @@
       border: 1px solid rgba(240, 215, 167, 0.55);
     }
 
-    .btn-outline-gold:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn-outline-gold:hover,
+    .btn-outline-gold.active {
+      background: rgba(245, 224, 173, 0.24);
+      border-color: #fff0c8;
+    }
 
     .btn-gold {
       background: linear-gradient(135deg, #f5e0ad, #c69653);
@@ -307,27 +309,27 @@
 
     /* Secondary Print Options Bar */
     .sub-bar {
-      background: rgba(255, 253, 254, 0.92);
+      background: rgba(255, 253, 254, 0.94);
       border-bottom: 1px solid rgba(198, 150, 83, 0.35);
-      padding: 8px 16px;
+      padding: 7px 14px;
     }
 
     .sub-bar-inner {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 0.74rem;
+      gap: 8px;
+      font-size: 0.72rem;
     }
 
     .size-pills, .toggles-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .size-btn {
@@ -335,7 +337,7 @@
       background: #ffffff;
       color: var(--rose-velvet);
       font-family: inherit;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 9999px;
@@ -351,7 +353,7 @@
     .toggle-label {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       cursor: pointer;
       font-weight: 500;
       color: var(--text-dark);
@@ -362,10 +364,129 @@
     body.mode-whatsapp .print-only-ctrl { display: none !important; }
 
     /* ===================================================================== */
+    /* STICKY / FLOATING TEXT ADJUSTER BAR (SCREEN ONLY)                     */
+    /* ===================================================================== */
+    .text-adjuster-bar {
+      width: 100%;
+      max-width: 820px;
+      background: #ffffff;
+      border: 1.5px solid rgba(198, 150, 83, 0.65);
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(92, 22, 49, 0.12);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .text-adjuster-bar.is-collapsed { display: none; }
+
+    .ta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.71rem;
+    }
+
+    .ta-label {
+      font-weight: 700;
+      color: var(--rose-velvet);
+      font-size: 0.7rem;
+    }
+
+    .ta-select {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(198, 150, 83, 0.65);
+      background: #fffafc;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      max-width: 230px;
+      cursor: pointer;
+    }
+
+    .ta-btn {
+      border: 1px solid rgba(198, 150, 83, 0.6);
+      background: #fdf3f7;
+      color: var(--rose-velvet);
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .ta-btn:hover {
+      background: var(--rose-velvet);
+      color: #f7e4bc;
+    }
+
+    .ta-btn-danger {
+      background: #fff1f2;
+      color: #be123c;
+      border-color: #fda4af;
+    }
+
+    .ta-btn-danger:hover {
+      background: #be123c;
+      color: #ffffff;
+    }
+
+    .ta-slider {
+      width: 90px;
+      accent-color: var(--rose-velvet);
+      cursor: pointer;
+    }
+
+    .ta-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--rose-mid);
+      min-width: 38px;
+      text-align: center;
+    }
+
+    /* Interactive Selectable Text Elements on Card (Screen Only) */
+    [data-text-id] {
+      position: relative;
+      cursor: pointer;
+      transition: outline 0.12s ease, background-color 0.12s ease;
+      border-radius: 4px;
+    }
+
+    [data-text-id]:hover {
+      outline: 1px dashed rgba(166, 58, 98, 0.55);
+      outline-offset: 1px;
+    }
+
+    [data-text-id].is-selected {
+      outline: 1.5px dashed #5c1631 !important;
+      outline-offset: 2px;
+      background-color: rgba(235, 208, 151, 0.18);
+    }
+
+    .is-text-hidden { display: none !important; }
+
+    /* ===================================================================== */
     /* MAIN STAGE & SINGLE-PAGE CARD SHEET (EXACT WYSIWYG DIMENSIONS)        */
     /* ===================================================================== */
     .stage {
-      padding: 18px 16px 40px;
+      padding: 16px 16px 40px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -378,11 +499,11 @@
     }
 
     .sheet-caption {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       text-align: center;
-      margin-bottom: 14px;
-      max-width: 580px;
+      margin-bottom: 10px;
+      max-width: 640px;
     }
 
     .sheet-viewport {
@@ -486,8 +607,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4.5px;
+      gap: 5.5px;
       transform-origin: top center;
+    }
+
+    .card-section-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     /* 1. Top Sacred Header (Gumbad + Solid Flat Nikah Seal + Bismillah + Dua) */
@@ -668,7 +796,7 @@
       border: 0.8px solid var(--c-border-outer);
     }
 
-    /* 3. Events 3-Column Grid & Separate Purdah Pill */
+    /* 3. Events 2-Column Grid (Nikah-e-Masnoon & Dawat-e-Ta'am ONLY) */
     .events-section {
       width: 100%;
       display: flex;
@@ -677,29 +805,29 @@
       gap: 4px;
     }
 
-    .events-grid-3 {
+    .events-grid-2 {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 5px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
     }
 
     .event-col {
       background: var(--c-ev-bg);
       border: 0.8px solid var(--c-border-outer);
       border-top: 2px solid var(--c-ev-accent);
-      border-radius: 8px;
-      padding: 5px 4px;
+      border-radius: 9px;
+      padding: 6px 8px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.5px;
+      gap: 2px;
     }
 
     .ev-mini-icon {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       border-radius: 50%;
       background: var(--c-ev-icon-bg);
       color: var(--c-ev-accent);
@@ -708,24 +836,10 @@
       justify-content: center;
     }
 
-    .ev-col-title { font-size: 0.68rem; color: var(--c-ev-title); line-height: 1.15; }
-    body.lang-hi .ev-col-title { font-size: 0.62rem; }
-    .ev-col-time { font-size: 0.51rem; font-weight: 600; color: var(--c-ev-accent); line-height: 1.22; }
-    .ev-col-place { font-size: 0.49rem; color: var(--c-text-sub); line-height: 1.2; }
-
-    .purdah-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      background: var(--c-purdah-bg);
-      color: var(--c-purdah-text);
-      font-size: 0.53rem;
-      font-weight: 600;
-      padding: 3px 11px;
-      border-radius: 9999px;
-      border: 0.8px solid var(--c-border-outer);
-    }
+    .ev-col-title { font-size: 0.72rem; color: var(--c-ev-title); line-height: 1.15; }
+    body.lang-hi .ev-col-title { font-size: 0.66rem; }
+    .ev-col-time { font-size: 0.54rem; font-weight: 600; color: var(--c-ev-accent); line-height: 1.24; }
+    .ev-col-place { font-size: 0.51rem; color: var(--c-text-sub); line-height: 1.22; }
 
     /* 4. Venue Strip */
     .venue-strip {
@@ -733,13 +847,13 @@
       background: var(--c-venue-bg);
       border: 0.8px solid var(--c-border-outer);
       border-radius: 9px;
-      padding: 4.5px 9px;
+      padding: 5px 10px;
       text-align: center;
     }
 
     .venue-kicker { font-size: 0.49rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-ornament); }
-    .venue-main { font-size: 0.78rem; color: var(--c-ev-title); line-height: 1.18; }
-    .venue-sub { font-size: 0.52rem; color: var(--c-text-sub); line-height: 1.25; }
+    .venue-main { font-size: 0.8rem; color: var(--c-ev-title); line-height: 1.18; }
+    .venue-sub { font-size: 0.53rem; color: var(--c-text-sub); line-height: 1.25; }
 
     /* Clickable WhatsApp PDF Buttons */
     .wa-actions {
@@ -773,7 +887,7 @@
       background: var(--c-band-bg);
       border: 1.2px solid var(--c-band-border);
       border-radius: 10px;
-      padding: 6px 9px;
+      padding: 6.5px 10px;
       display: grid;
       grid-template-columns: 1fr auto;
       align-items: center;
@@ -838,13 +952,49 @@
 
     body.mode-whatsapp .rcc-wa-pill { display: inline-block; }
 
+    /* Custom Added Text Blocks inside Card */
+    .custom-text-block {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .custom-text-el {
+      width: 100%;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.32;
+      padding: 2px 4px;
+    }
+
+    .ct-style-normal { font-weight: 500; }
+    .ct-style-subheading { font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; }
+    .ct-style-heading { font-family: var(--font-en-heading); font-weight: 700; line-height: 1.18; }
+    .ct-style-arabic { font-family: var(--font-ar); direction: rtl; font-weight: 700; line-height: 1.55; }
+    .ct-style-pill {
+      width: auto;
+      display: inline-block;
+      background: var(--c-hamrah-bg);
+      border: 0.8px solid var(--c-border-outer);
+      border-radius: 9999px;
+      padding: 3px 12px;
+      font-weight: 600;
+    }
+    .ct-style-boxed {
+      background: var(--c-couple-bg);
+      border: 0.9px solid var(--c-border-outer);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-weight: 500;
+    }
+
     /* Size-Specific Adjustments */
     body.size-6x6 .floral-frame-outer { border-radius: 26px; }
     body.size-6x6 .floral-frame-inner { border-radius: 20px; padding: 8px 14px 6px; }
     body.size-6x6 .floral-overlay { width: 122px; height: 122px; }
     body.size-a5 .floral-frame-inner { padding: 12px 18px 10px; }
-    body.size-a5 .frame-content-stack { gap: 6.5px; }
-    body.mode-whatsapp .frame-content-stack { gap: 7px; }
+    body.size-a5 .frame-content-stack { gap: 7px; }
+    body.mode-whatsapp .frame-content-stack { gap: 7.5px; }
 
     /* ===================================================================== */
     /* MODALS & NON-MERGING SCROLLABLE RANG, FONT & GUMBAD DRAWER            */
@@ -929,7 +1079,7 @@
 
     .form-group { display: flex; flex-direction: column; gap: 3px; margin-bottom: 6px; }
     .form-group label { font-size: 0.72rem; font-weight: 600; color: var(--text-dark); }
-    .form-group input, .form-group textarea {
+    .form-group input, .form-group textarea, .form-group select {
       width: 100%;
       padding: 7px 10px;
       border-radius: 9px;
@@ -963,6 +1113,35 @@
       cursor: pointer;
     }
 
+    /* Existing Custom Text List inside Add Text Modal */
+    .custom-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .custom-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fdf3f7;
+      border: 1px solid rgba(198, 150, 83, 0.45);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.74rem;
+    }
+
+    .custom-list-txt {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    /* Color, Font & Gumbad Drawer */
     .color-drawer {
       position: fixed;
       top: 0;
@@ -996,7 +1175,6 @@
     .color-drawer-title { font-size: 0.9rem; font-weight: 700; color: #fff3da; }
     .color-drawer-sub { font-size: 0.68rem; color: rgba(240, 215, 167, 0.85); }
 
-    /* Block scrolling body guarantees ZERO merging/squashing of sections */
     .color-drawer-body {
       flex: 1 1 auto;
       min-height: 0;
@@ -1125,7 +1303,7 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* ===================================================================== */
-    /* EXACT SINGLE-PAGE PRINT & PDF OUTPUT RULES                            */
+    /* EXACT SINGLE-PAGE PRINT & PDF OUTPUT RULES (ZERO UI ARTIFACTS)        */
     /* ===================================================================== */
     @media print {
       html, body {
@@ -1139,6 +1317,12 @@
         print-color-adjust: exact !important;
       }
       .no-print { display: none !important; }
+      [data-text-id],
+      [data-text-id]:hover,
+      [data-text-id].is-selected {
+        outline: none !important;
+        background-color: transparent !important;
+      }
       .stage, .sheet-viewport {
         margin: 0 !important;
         padding: 0 !important;
@@ -1383,30 +1567,22 @@
         </div>
 
         <button type="button" id="open-editor-btn" class="btn-outline-gold">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-            <path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-          </svg>
           <span id="t-btn-edit">Tafseel &amp; QR Edit</span>
         </button>
 
+        <button type="button" id="toggle-text-bar-btn" class="btn-outline-gold active">
+          <span id="t-btn-text-move">Text Size / Move</span>
+        </button>
+
+        <button type="button" id="open-add-text-btn" class="btn-outline-gold">
+          <span id="t-btn-add-text">+ Naya Text</span>
+        </button>
+
         <button type="button" id="open-colors-btn" class="btn-outline-gold">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
-            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
-            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
-            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
-            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
-          </svg>
           <span id="t-btn-colors">Rang, Font &amp; Gumbad</span>
         </button>
 
         <button type="button" id="btn-print-pdf" class="btn-gold">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <polyline points="6 9 6 2 18 2 18 9" />
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-            <rect x="6" y="14" width="12" height="8" />
-          </svg>
           <span id="t-btn-pdf">1-Page PDF Save / Print</span>
         </button>
       </div>
@@ -1440,8 +1616,50 @@
   <!-- 2. MAIN SINGLE-PAGE CARD PREVIEW & PRINT STAGE                        -->
   <!-- ===================================================================== -->
   <main class="stage">
+    <!-- Floating / Sticky Text Adjuster Bar (No-Print) -->
+    <section id="text-adjuster-bar" class="text-adjuster-bar no-print" aria-label="Text Size and Position Adjuster">
+      <div class="ta-row">
+        <div class="ta-group">
+          <span id="t-ta-pick" class="ta-label">Text Chunein:</span>
+          <select id="ta-element-select" class="ta-select"></select>
+        </div>
+
+        <div class="ta-group">
+          <span id="t-ta-size" class="ta-label">Size:</span>
+          <button type="button" id="ta-size-dec" class="ta-btn" title="Chhota Karein">A−</button>
+          <input type="range" id="ta-size-slider" class="ta-slider" min="55" max="200" value="100" />
+          <button type="button" id="ta-size-inc" class="ta-btn" title="Bada Karein">A+</button>
+          <span id="ta-size-val" class="ta-val">100%</span>
+        </div>
+
+        <div class="ta-group">
+          <span id="t-ta-pos" class="ta-label">Upar / Niche:</span>
+          <button type="button" id="ta-pos-up" class="ta-btn" title="Upar Khiskayein">▲ Upar</button>
+          <input type="range" id="ta-pos-slider" class="ta-slider" min="-40" max="40" value="0" />
+          <button type="button" id="ta-pos-down" class="ta-btn" title="Niche Khiskayein">▼ Niche</button>
+          <span id="ta-pos-val" class="ta-val">0px</span>
+        </div>
+      </div>
+
+      <div class="ta-row">
+        <div class="ta-group">
+          <span id="t-ta-sec" class="ta-label">Section Order:</span>
+          <button type="button" id="ta-sec-up" class="ta-btn">↑ Section Upar</button>
+          <button type="button" id="ta-sec-down" class="ta-btn">↓ Section Niche</button>
+          <button type="button" id="ta-toggle-hide" class="ta-btn">Hide / Show</button>
+          <button type="button" id="ta-edit-custom" class="ta-btn" style="display:none;">Edit Text</button>
+          <button type="button" id="ta-del-custom" class="ta-btn ta-btn-danger" style="display:none;">Delete</button>
+        </div>
+
+        <div class="ta-group">
+          <button type="button" id="ta-reset-one" class="ta-btn">Reset Selected</button>
+          <button type="button" id="ta-reset-all" class="ta-btn ta-btn-danger">Reset All Layout</button>
+        </div>
+      </div>
+    </section>
+
     <p id="t-sheet-tip" class="sheet-caption no-print">
-      PDF Save karte waqt Print window mein <strong>Margins: None</strong> aur <strong>Background graphics: ON</strong> rakhein.
+      Card par kisi bhi text par <strong>click</strong> karke use chhota/bada ya upar/niche karein. PDF Save karte waqt <strong>Margins: None</strong> aur <strong>Background graphics: ON</strong> rakhein.
     </p>
 
     <div class="sheet-viewport">
@@ -1474,9 +1692,9 @@
           <div class="floral-frame-inner">
             <div id="frame-content-stack" class="frame-content-stack">
 
-              <!-- 1. Top Sacred Header: Gumbad-e-Raza, Solid Flat Nikah Seal, Bismillah & Dua -->
-              <div class="top-sacred">
-                <div class="p-gumbad-crown" aria-label="Gumbad-e-Raza">
+              <!-- SECTION 1: Top Sacred Header -->
+              <div class="card-section-block top-sacred" data-section-id="sec-sacred">
+                <div class="p-gumbad-crown" data-text-id="gumbad-crown" data-scale-mode="transform" aria-label="Gumbad-e-Raza">
                   <span class="p-gumbad-line"></span>
                   <svg width="38" height="32" viewBox="0 0 80 68" aria-hidden="true">
                     <use href="#p-gumbad-raza" />
@@ -1484,49 +1702,47 @@
                   <span class="p-gumbad-line"></span>
                 </div>
 
-                <div class="nikah-seal" aria-label="Nikah">
+                <div class="nikah-seal" data-text-id="nikah-seal" data-scale-mode="transform" aria-label="Nikah">
                   <span class="nikah-seal-ring" aria-hidden="true"></span>
                   <span class="arabic-font nikah-seal-txt" lang="ur">نِکَاح</span>
                 </div>
 
-                <p class="arabic-font bismillah-ar arabic-sacred-only">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-                <p id="p-bismillah-tr" class="bismillah-tr"></p>
+                <p class="arabic-font bismillah-ar arabic-sacred-only" data-text-id="bismillah-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                <p id="p-bismillah-tr" class="bismillah-tr" data-text-id="bismillah-tr"></p>
 
                 <div class="dua-strip">
-                  <p class="arabic-font dua-ar arabic-sacred-only">بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
-                  <p id="p-dua-tr" class="dua-tr"></p>
+                  <p class="arabic-font dua-ar arabic-sacred-only" data-text-id="dua-ar">بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+                  <p id="p-dua-tr" class="dua-tr" data-text-id="dua-tr"></p>
                 </div>
+                <div class="p-gumbad-zigzag-strip" style="margin-top:3px;" aria-hidden="true"></div>
               </div>
 
-              <!-- Optional Sleek Black & White Zigzag Patti -->
-              <div class="p-gumbad-zigzag-strip" aria-hidden="true"></div>
-
-              <!-- 2. Bride-Side Invitation & Couple Showcase -->
-              <div class="invite-block">
-                <div class="kicker-row">
+              <!-- SECTION 2: Bride-Side Invitation & Couple Showcase -->
+              <div class="card-section-block invite-block" data-section-id="sec-couple">
+                <div class="kicker-row" data-text-id="kicker">
                   <span class="diamond-dot"></span>
                   <span id="p-kicker"></span>
                   <span class="diamond-dot"></span>
                 </div>
-                <p id="p-invite-lead" class="invite-lead"></p>
+                <p id="p-invite-lead" class="invite-lead" data-text-id="invite-lead"></p>
 
                 <div class="couple-showcase">
-                  <p id="p-bride-role" class="couple-role"></p>
-                  <h1 id="p-bride-name" class="heading-font couple-name"></h1>
-                  <p id="p-bride-parent" class="couple-parent"></p>
+                  <p id="p-bride-role" class="couple-role" data-text-id="bride-role"></p>
+                  <h1 id="p-bride-name" class="heading-font couple-name" data-text-id="bride-name"></h1>
+                  <p id="p-bride-parent" class="couple-parent" data-text-id="bride-parent"></p>
 
-                  <div class="hamrah-pill">
+                  <div class="hamrah-pill" data-text-id="hamrah-pill">
                     <span class="diamond-dot"></span>
                     <span id="p-hamrah"></span>
                     <span class="diamond-dot"></span>
                   </div>
 
-                  <p id="p-groom-role" class="couple-role"></p>
-                  <h2 id="p-groom-name" class="heading-font couple-name"></h2>
-                  <p id="p-groom-parent" class="couple-parent"></p>
+                  <p id="p-groom-role" class="couple-role" data-text-id="groom-role"></p>
+                  <h2 id="p-groom-name" class="heading-font couple-name" data-text-id="groom-name"></h2>
+                  <p id="p-groom-parent" class="couple-parent" data-text-id="groom-parent"></p>
                 </div>
 
-                <div class="date-ribbon">
+                <div class="date-ribbon" data-text-id="date-ribbon">
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
                     <rect x="3" y="4" width="18" height="18" rx="2" />
                     <line x1="16" y1="2" x2="16" y2="6" />
@@ -1537,9 +1753,9 @@
                 </div>
               </div>
 
-              <!-- 3. 3-Column Sharai Events & Separate Purdah Pill -->
-              <div class="events-section">
-                <div class="events-grid-3">
+              <!-- SECTION 3: 2-Column Sharai Events (Nikah-e-Masnoon & Dawat-e-Ta'am ONLY) -->
+              <div class="card-section-block events-section" data-section-id="sec-events">
+                <div class="events-grid-2">
                   <div class="event-col">
                     <div class="ev-mini-icon" aria-hidden="true">
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
@@ -1548,9 +1764,9 @@
                         <path d="M4 14h16v7H4z" />
                       </svg>
                     </div>
-                    <h3 id="p-ev1-title" class="heading-font ev-col-title"></h3>
-                    <p id="p-ev1-time" class="ev-col-time"></p>
-                    <p id="p-ev1-place" class="ev-col-place"></p>
+                    <h3 id="p-ev1-title" class="heading-font ev-col-title" data-text-id="ev1-title"></h3>
+                    <p id="p-ev1-time" class="ev-col-time" data-text-id="ev1-time"></p>
+                    <p id="p-ev1-place" class="ev-col-place" data-text-id="ev1-place"></p>
                   </div>
 
                   <div class="event-col">
@@ -1561,65 +1777,50 @@
                         <path d="M2 19h20" />
                       </svg>
                     </div>
-                    <h3 id="p-ev2-title" class="heading-font ev-col-title"></h3>
-                    <p id="p-ev2-time" class="ev-col-time"></p>
-                    <p id="p-ev2-place" class="ev-col-place"></p>
-                  </div>
-
-                  <div class="event-col">
-                    <div class="ev-mini-icon" aria-hidden="true">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                      </svg>
-                    </div>
-                    <h3 id="p-ev3-title" class="heading-font ev-col-title"></h3>
-                    <p id="p-ev3-time" class="ev-col-time"></p>
-                    <p id="p-ev3-place" class="ev-col-place"></p>
+                    <h3 id="p-ev2-title" class="heading-font ev-col-title" data-text-id="ev2-title"></h3>
+                    <p id="p-ev2-time" class="ev-col-time" data-text-id="ev2-time"></p>
+                    <p id="p-ev2-place" class="ev-col-place" data-text-id="ev2-place"></p>
                   </div>
                 </div>
+              </div>
 
-                <div class="purdah-pill">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  </svg>
-                  <span id="p-pardah-badge"></span>
+              <!-- SECTION 4: Venue Strip + WhatsApp Clickable Actions -->
+              <div class="card-section-block" data-section-id="sec-venue" style="gap:4px;">
+                <div class="venue-strip">
+                  <p id="p-venue-kicker" class="venue-kicker" data-text-id="venue-kicker"></p>
+                  <p id="p-venue-name" class="heading-font venue-main" data-text-id="venue-name"></p>
+                  <p id="p-venue-addr" class="venue-sub" data-text-id="venue-addr"></p>
+                </div>
+
+                <div class="wa-actions">
+                  <a id="wa-link-map" href="#" target="_blank" rel="noopener noreferrer" class="wa-btn wa-btn-rose"></a>
+                  <a id="wa-link-call" href="#" class="wa-btn wa-btn-gold"></a>
+                  <a id="wa-link-msg" href="#" target="_blank" rel="noopener noreferrer" class="wa-btn wa-btn-rose"></a>
                 </div>
               </div>
 
-              <!-- 4. Venue Strip -->
-              <div class="venue-strip">
-                <p id="p-venue-kicker" class="venue-kicker"></p>
-                <p id="p-venue-name" class="heading-font venue-main"></p>
-                <p id="p-venue-addr" class="venue-sub"></p>
-              </div>
+              <!-- SECTION 5: Bottom Velvet Rabta + Scannable QR Code Band -->
+              <div class="card-section-block" data-section-id="sec-rabta" style="gap:3px;">
+                <div class="p-gumbad-zigzag-strip" aria-hidden="true"></div>
+                <div class="rabta-qr-band">
+                  <div>
+                    <p id="p-rabta-label" class="rabta-label" data-text-id="rabta-label"></p>
+                    <p id="p-rabta-host" class="rabta-host" data-text-id="rabta-host"></p>
+                    <p id="p-rabta-phone" class="rabta-phone" data-text-id="rabta-phone"></p>
+                    <p id="p-rabta-guzarish" class="rabta-guzarish" data-text-id="rabta-guzarish"></p>
+                  </div>
 
-              <!-- Clickable WhatsApp PDF Buttons (WhatsApp Mode Only) -->
-              <div class="wa-actions">
-                <a id="wa-link-map" href="#" target="_blank" rel="noopener noreferrer" class="wa-btn wa-btn-rose"></a>
-                <a id="wa-link-call" href="#" class="wa-btn wa-btn-gold"></a>
-                <a id="wa-link-msg" href="#" target="_blank" rel="noopener noreferrer" class="wa-btn wa-btn-rose"></a>
-              </div>
-
-              <!-- 5. Bottom Velvet Rabta + Scannable QR Code Band -->
-              <div class="p-gumbad-zigzag-strip" aria-hidden="true"></div>
-              <div class="rabta-qr-band">
-                <div>
-                  <p id="p-rabta-label" class="rabta-label"></p>
-                  <p id="p-rabta-host" class="rabta-host"></p>
-                  <p id="p-rabta-phone" class="rabta-phone"></p>
-                  <p id="p-rabta-guzarish" class="rabta-guzarish"></p>
-                </div>
-
-                <div class="qr-wrap">
-                  <div id="qr-container" class="qr-box" aria-label="QR Code"></div>
-                  <p id="p-qr-cap" class="qr-cap"></p>
+                  <div class="qr-wrap">
+                    <div id="qr-container" class="qr-box" aria-label="QR Code"></div>
+                    <p id="p-qr-cap" class="qr-cap" data-text-id="qr-cap"></p>
+                  </div>
                 </div>
               </div>
 
-              <!-- 6. Sharai Adab Note & Raza Custom Craft Footer -->
-              <div class="bottom-meta">
-                <p id="p-adab-note" class="adab-note arabic-sacred-only"></p>
-                <div class="rcc-footer-line">
+              <!-- SECTION 6: Sharai Adab Note & Raza Custom Craft Footer -->
+              <div class="card-section-block bottom-meta" data-section-id="sec-footer">
+                <p id="p-adab-note" class="adab-note arabic-sacred-only" data-text-id="adab-note"></p>
+                <div class="rcc-footer-line" data-text-id="footer-line">
                   <span id="p-rcc-label"></span>
                   <a id="p-rcc-link" href="https://razacustomcraft.in" target="_blank" rel="noopener noreferrer">Raza Custom Craft</a>
                   <span>•</span>
@@ -1636,7 +1837,7 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- 3. TAFSEEL & QR LINK EDITOR MODAL                                     -->
+  <!-- 3. TAFSEEL & QR LINK EDITOR MODAL (RUKHSATI FIELDS REMOVED)           -->
   <!-- ===================================================================== -->
   <div id="editor-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="t-modal-title">
     <div class="modal-sheet">
@@ -1682,8 +1883,6 @@
           <div class="form-group"><label for="in-nikah-place-hi">निकाह की जगह (हिन्दी)</label><input id="in-nikah-place-hi" type="text" /></div>
           <div class="form-group"><label for="in-dawat-time-ro">Dawat-e-Ta'am Time (Roman)</label><input id="in-dawat-time-ro" type="text" /></div>
           <div class="form-group"><label for="in-dawat-time-hi">दावत-ए-तआम वक़्त (हिन्दी)</label><input id="in-dawat-time-hi" type="text" /></div>
-          <div class="form-group"><label for="in-rukhsati-time-ro">Rukhsati Time (Roman)</label><input id="in-rukhsati-time-ro" type="text" /></div>
-          <div class="form-group"><label for="in-rukhsati-time-hi">रुख़सती का वक़्त (हिन्दी)</label><input id="in-rukhsati-time-hi" type="text" /></div>
         </div>
 
         <p class="form-section-title">Maqam-e-Taqreeb &amp; Rabta</p>
@@ -1714,7 +1913,82 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 4. LIVE RANG, FONT & GUMBAD STUDIO DRAWER                             -->
+  <!-- 4. ADD / EDIT NEW CUSTOM TEXT MODAL                                   -->
+  <!-- ===================================================================== -->
+  <div id="custom-text-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="ct-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="ct-modal-title" class="modal-title">+ Naya Custom Text Add Karein</h3>
+        <button id="close-ct-btn" type="button" class="close-btn" aria-label="Close">✕</button>
+      </div>
+
+      <form id="custom-text-form">
+        <div class="form-group">
+          <label for="ct-content">Text Likhein (Roman / हिन्दी / اردو / English)</label>
+          <textarea id="ct-content" rows="3" placeholder="e.g. Khas Note: Waqt par tashreef layein..."></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ct-style">Style Type</label>
+            <select id="ct-style">
+              <option value="normal">Normal Text</option>
+              <option value="subheading">Bold Sub-Heading</option>
+              <option value="heading">Royal Heading Font</option>
+              <option value="arabic">Arabic / Urdu (RTL)</option>
+              <option value="pill">Highlighted Pill</option>
+              <option value="boxed">Bordered Box Note</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="ct-slot-group">
+            <label for="ct-slot">Placement (Kahan Lagana Hai)</label>
+            <select id="ct-slot">
+              <option value="top">Top (Sabse Upar)</option>
+              <option value="below-dua">Below Sacred / Dua</option>
+              <option value="after-couple">After Couple &amp; Date</option>
+              <option value="after-events" selected>After Taqreebat (Events)</option>
+              <option value="after-venue">After Venue</option>
+              <option value="above-footer">Above Footer</option>
+              <option value="bottom">Bottom (Sabse Niche)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="ct-size">Font Size (px): <strong id="ct-size-lbl">11px</strong></label>
+            <input id="ct-size" type="range" min="7" max="28" value="11" style="accent-color:var(--rose-velvet);" />
+          </div>
+
+          <div class="form-group">
+            <label for="ct-align">Alignment</label>
+            <select id="ct-align">
+              <option value="center">Center</option>
+              <option value="left">Left</option>
+              <option value="right">Right</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="max-width:180px;">
+          <label for="ct-color">Text Color</label>
+          <input id="ct-color" type="color" value="#5c1631" style="height:34px;padding:2px;" />
+        </div>
+
+        <div class="modal-actions">
+          <button id="ct-cancel-edit" type="button" class="btn-reset" style="display:none;">Cancel Edit</button>
+          <button id="ct-submit-btn" type="submit" class="btn-gold">+ Card Mein Add Karein</button>
+        </div>
+      </form>
+
+      <div id="ct-existing-wrap" style="margin-top:16px;border-top:1px solid rgba(198,150,83,0.35);padding-top:10px;display:none;">
+        <p class="form-section-title" style="margin-top:0;">Added Custom Texts</p>
+        <div id="ct-existing-list" class="custom-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. LIVE RANG, FONT & GUMBAD STUDIO DRAWER                             -->
   <!-- ===================================================================== -->
   <aside id="color-drawer" class="color-drawer no-print" aria-label="Color, Font & Gumbad Studio">
     <div class="color-drawer-head">
@@ -1859,15 +2133,13 @@
         </div>
       </details>
 
-      <!-- Group 6: Events, Purdah Pill & Venue -->
+      <!-- Group 6: Events & Venue (Purdah Color Controls Removed) -->
       <details class="color-group">
-        <summary id="t-cg-events">6. Taqreebat, Purdah &amp; Venue</summary>
+        <summary id="t-cg-events">6. Taqreebat &amp; Venue</summary>
         <div class="color-group-list">
           <div class="color-row"><label for="clr-evBg">Event Box Background</label><span class="color-picker-wrap"><input id="clr-evBg" data-color="evBg" type="color" /><span class="color-hex" data-hex="evBg"></span></span></div>
           <div class="color-row"><label for="clr-evTitle">Event &amp; Venue Titles</label><span class="color-picker-wrap"><input id="clr-evTitle" data-color="evTitle" type="color" /><span class="color-hex" data-hex="evTitle"></span></span></div>
           <div class="color-row"><label for="clr-evAccent">Event Timings &amp; Top Line</label><span class="color-picker-wrap"><input id="clr-evAccent" data-color="evAccent" type="color" /><span class="color-hex" data-hex="evAccent"></span></span></div>
-          <div class="color-row"><label for="clr-purdahBg">Purdah Badge Background</label><span class="color-picker-wrap"><input id="clr-purdahBg" data-color="purdahBg" type="color" /><span class="color-hex" data-hex="purdahBg"></span></span></div>
-          <div class="color-row"><label for="clr-purdahText">Purdah Badge Text</label><span class="color-picker-wrap"><input id="clr-purdahText" data-color="purdahText" type="color" /><span class="color-hex" data-hex="purdahText"></span></span></div>
           <div class="color-row"><label for="clr-venueBg">Venue Box Background</label><span class="color-picker-wrap"><input id="clr-venueBg" data-color="venueBg" type="color" /><span class="color-hex" data-hex="venueBg"></span></span></div>
         </div>
       </details>
@@ -1907,6 +2179,7 @@
       var QR_STORAGE_KEY = 'sharai_shadi_card_qr_url_v1';
       var COLOR_STORAGE_KEY = 'sharai_shadi_card_colors_v1';
       var STYLE_STORAGE_KEY = 'sharai_shadi_card_style_v1';
+      var LAYOUT_STORAGE_KEY = 'sharai_shadi_card_text_layout_v1';
 
       var EN_FONTS = {
         cormorant: "'Cormorant Garamond', Georgia, serif",
@@ -1928,6 +2201,43 @@
 
       var DEFAULT_STYLE = { gumbadMode: 'crown', enFont: 'cormorant', arFont: 'amiri' };
 
+      var DEFAULT_SECTION_ORDER = ['sec-sacred', 'sec-couple', 'sec-events', 'sec-venue', 'sec-rabta', 'sec-footer'];
+
+      var BUILTIN_TEXT_LABELS = [
+        { id: 'gumbad-crown', label: 'Gumbad-e-Raza Emblem' },
+        { id: 'nikah-seal', label: 'Nikah Seal ("نِکَاح")' },
+        { id: 'bismillah-ar', label: 'Bismillah (Arabic)' },
+        { id: 'bismillah-tr', label: 'Bismillah Tarjuma' },
+        { id: 'dua-ar', label: 'Masnoon Dua (Arabic)' },
+        { id: 'dua-tr', label: 'Masnoon Dua Tarjuma' },
+        { id: 'kicker', label: 'Dawat-e-Shadi Heading' },
+        { id: 'invite-lead', label: 'Invitation Line' },
+        { id: 'bride-role', label: 'Bride Role Label' },
+        { id: 'bride-name', label: 'Bride Name (Dulhan)' },
+        { id: 'bride-parent', label: 'Bride Parent Name' },
+        { id: 'hamrah-pill', label: 'Hamrah Pill' },
+        { id: 'groom-role', label: 'Groom Role Label' },
+        { id: 'groom-name', label: 'Groom Name (Dulha)' },
+        { id: 'groom-parent', label: 'Groom Parent Name' },
+        { id: 'date-ribbon', label: 'Wedding Date Ribbon' },
+        { id: 'ev1-title', label: 'Nikah-e-Masnoon Title' },
+        { id: 'ev1-time', label: 'Nikah Time' },
+        { id: 'ev1-place', label: 'Nikah Place' },
+        { id: 'ev2-title', label: "Dawat-e-Ta'am Title" },
+        { id: 'ev2-time', label: "Dawat-e-Ta'am Time" },
+        { id: 'ev2-place', label: "Dawat-e-Ta'am Place" },
+        { id: 'venue-kicker', label: 'Maqam-e-Taqreeb Label' },
+        { id: 'venue-name', label: 'Venue Name' },
+        { id: 'venue-addr', label: 'Venue Full Address' },
+        { id: 'rabta-label', label: 'Rabta Heading' },
+        { id: 'rabta-host', label: 'Rabta Host Name' },
+        { id: 'rabta-phone', label: 'Rabta Phone Number' },
+        { id: 'rabta-guzarish', label: 'Khaas Guzarish Note' },
+        { id: 'qr-cap', label: 'QR Code Caption' },
+        { id: 'adab-note', label: 'Sharai Adab Note' },
+        { id: 'footer-line', label: 'Raza Custom Craft Footer' }
+      ];
+
       var DEFAULT_DATA = {
         hideBrideName: true,
         qrUrl: 'https://razacustomcraft.in',
@@ -1947,8 +2257,6 @@
         nikahPlaceHi: 'मस्जिद-ए-नूर',
         dawatTimeRo: 'Dopahar 2:15 PM se',
         dawatTimeHi: 'दोपहर 2:15 बजे से',
-        rukhsatiTimeRo: 'Baad Asr, 5:00 PM',
-        rukhsatiTimeHi: 'बाद असर, शाम 5:00 बजे',
         venueNameRo: 'Royal Blossom Banquet Lawn',
         venueNameHi: 'रॉयल ब्लॉसम बैंक्वेट लॉन',
         venueAddrRo: 'Royal Blossom Banquet Lawn, Bypass Road, Modasa, Gujarat',
@@ -1970,8 +2278,7 @@
         duaBg: '#f6c9d9', textSub: '#6f4252',
         kicker: '#a63a62', coupleBg: '#fdebf1', coupleName: '#5c1631',
         hamrahBg: '#5c1631', hamrahText: '#f0d7a7', dateBg: '#d7ab66', dateText: '#5c1631',
-        evBg: '#fffdfe', evTitle: '#5c1631', evAccent: '#a63a62',
-        purdahBg: '#5c1631', purdahText: '#f0d7a7', venueBg: '#fdebf1',
+        evBg: '#fffdfe', evTitle: '#5c1631', evAccent: '#a63a62', venueBg: '#fdebf1',
         bandBg: '#5c1631', bandBorder: '#c69653', bandGold: '#f0d7a7', bandText: '#ffffff',
         qrFg: '#5c1631', qrBg: '#fffdfe', footerText: '#5c1631'
       };
@@ -1986,8 +2293,7 @@
           duaBg: '#e5dfe8', textSub: '#6e6370',
           kicker: '#5c525d', coupleBg: '#efebf1', coupleName: '#4a404b',
           hamrahBg: '#5c525d', hamrahText: '#f3eff5', dateBg: '#bab0bf', dateText: '#3e363f',
-          evBg: '#fdfcfe', evTitle: '#5c525d', evAccent: '#7d6f82',
-          purdahBg: '#5c525d', purdahText: '#f3eff5', venueBg: '#efebf1',
+          evBg: '#fdfcfe', evTitle: '#5c525d', evAccent: '#7d6f82', venueBg: '#efebf1',
           bandBg: '#5c525d', bandBorder: '#bab0bf', bandGold: '#dfd8e3', bandText: '#ffffff',
           qrFg: '#5c525d', qrBg: '#ffffff', footerText: '#5c525d'
         },
@@ -2001,8 +2307,7 @@
           duaBg: '#d5ece0', textSub: '#35574b',
           kicker: '#196650', coupleBg: '#e7f4ec', coupleName: '#0d4a3a',
           hamrahBg: '#0d4a3a', hamrahText: '#f2dba8', dateBg: '#d4a659', dateText: '#0d4a3a',
-          evBg: '#ffffff', evTitle: '#0d4a3a', evAccent: '#1f7058',
-          purdahBg: '#0d4a3a', purdahText: '#f2dba8', venueBg: '#e7f4ec',
+          evBg: '#ffffff', evTitle: '#0d4a3a', evAccent: '#1f7058', venueBg: '#e7f4ec',
           bandBg: '#0d4a3a', bandBorder: '#d4a659', bandGold: '#f2dba8', bandText: '#ffffff',
           qrFg: '#0d4a3a', qrBg: '#ffffff', footerText: '#0d4a3a'
         },
@@ -2015,8 +2320,7 @@
           duaBg: '#f2d3d5', textSub: '#5e353b',
           kicker: '#9e2a3b', coupleBg: '#faeae8', coupleName: '#6b1122',
           hamrahBg: '#6b1122', hamrahText: '#f5dc9f', dateBg: '#d4a14f', dateText: '#5c0c1c',
-          evBg: '#fffdfb', evTitle: '#6b1122', evAccent: '#9e2a3b',
-          purdahBg: '#6b1122', purdahText: '#f5dc9f', venueBg: '#faeae8',
+          evBg: '#fffdfb', evTitle: '#6b1122', evAccent: '#9e2a3b', venueBg: '#faeae8',
           bandBg: '#6b1122', bandBorder: '#d4a14f', bandGold: '#f5dc9f', bandText: '#ffffff',
           qrFg: '#6b1122', qrBg: '#fffdfb', footerText: '#6b1122'
         },
@@ -2029,8 +2333,7 @@
           duaBg: '#f0e2c2', textSub: '#66513a',
           kicker: '#996d27', coupleBg: '#f7eedb', coupleName: '#4a3520',
           hamrahBg: '#4a3520', hamrahText: '#f5dfb0', dateBg: '#d6a95c', dateText: '#422e1a',
-          evBg: '#fffef9', evTitle: '#4a3520', evAccent: '#996d27',
-          purdahBg: '#4a3520', purdahText: '#f5dfb0', venueBg: '#f7eedb',
+          evBg: '#fffef9', evTitle: '#4a3520', evAccent: '#996d27', venueBg: '#f7eedb',
           bandBg: '#4a3520', bandBorder: '#d6a95c', bandGold: '#f5dfb0', bandText: '#ffffff',
           qrFg: '#4a3520', qrBg: '#fffef9', footerText: '#4a3520'
         },
@@ -2043,8 +2346,7 @@
           duaBg: '#e8d4f5', textSub: '#5b436e',
           kicker: '#8a3fa6', coupleBg: '#f1e5fa', coupleName: '#421c5c',
           hamrahBg: '#421c5c', hamrahText: '#f0dab0', dateBg: '#d4a762', dateText: '#3b1654',
-          evBg: '#fdfbff', evTitle: '#421c5c', evAccent: '#8a3fa6',
-          purdahBg: '#421c5c', purdahText: '#f0dab0', venueBg: '#f1e5fa',
+          evBg: '#fdfbff', evTitle: '#421c5c', evAccent: '#8a3fa6', venueBg: '#f1e5fa',
           bandBg: '#421c5c', bandBorder: '#d4a762', bandGold: '#f0dab0', bandText: '#ffffff',
           qrFg: '#421c5c', qrBg: '#fdfbff', footerText: '#421c5c'
         },
@@ -2057,8 +2359,7 @@
           duaBg: '#d7e4f5', textSub: '#3d5170',
           kicker: '#274c82', coupleBg: '#e8f0fa', coupleName: '#14284b',
           hamrahBg: '#14284b', hamrahText: '#f2dba8', dateBg: '#d4a659', dateText: '#14284b',
-          evBg: '#ffffff', evTitle: '#14284b', evAccent: '#274c82',
-          purdahBg: '#14284b', purdahText: '#f2dba8', venueBg: '#e8f0fa',
+          evBg: '#ffffff', evTitle: '#14284b', evAccent: '#274c82', venueBg: '#e8f0fa',
           bandBg: '#14284b', bandBorder: '#d4a659', bandGold: '#f2dba8', bandText: '#ffffff',
           qrFg: '#14284b', qrBg: '#ffffff', footerText: '#14284b'
         }
@@ -2071,6 +2372,8 @@
           modePrint: 'Print Card (1 Page + QR)',
           modeWa: 'WhatsApp PDF (1 Page)',
           btnEdit: 'Tafseel & QR Edit',
+          btnTextMove: 'Text Size / Move',
+          btnAddText: '+ Naya Text',
           btnColors: 'Rang, Font & Gumbad',
           btnPdf: '1-Page PDF Save / Print',
           lblSize: 'Print Size:',
@@ -2085,7 +2388,7 @@
           cgFlowers: '3. Gulab Flowers & Leaves',
           cgSacred: '4. Nikah Seal, Bismillah & Dua',
           cgCouple: '5. Couple Names & Date Ribbon',
-          cgEvents: '6. Taqreebat, Purdah & Venue',
+          cgEvents: '6. Taqreebat & Venue',
           cgBand: '7. Rabta Band, QR Code & Footer',
           btnResetColors: 'Default Rang Bahal',
           bismillahTr: 'Shuru Allah ke naam se jo bada Meherban aur Nihayat Rehem wala hai',
@@ -2102,15 +2405,12 @@
           groomParent: function (father) { return 'Ibn-e-' + father; },
           ev1Title: 'Nikah-e-Masnoon',
           ev2Title: 'Dawat-e-Ta\'am',
-          ev3Title: 'Rukhsati',
-          rukhsatiNote: 'Duaon ke saye mein',
-          pardahBadge: 'Khawateen ke liye purdah ka alag intizam hai',
           venueKicker: 'Maqam-e-Taqreeb',
           waMap: 'Google Map',
           waCall: 'Call Karein',
           waMsg: 'WhatsApp',
           rabtaLabel: 'Rabta (Ahl-e-Khana)',
-          guzarish: 'Khaas Guzarish: Waqt ki pabandi farmayein aur sharai purdah ka khayal rakhein. Aapki duaein hamare liye sabse bada tohfa hain.',
+          guzarish: 'Khaas Guzarish: Waqt ki pabandi farmayein. Aapki duaein hamare liye sabse bada tohfa hain.',
           qrCap: 'Map & Digital Card ke liye Scan Karein',
           adabNote: 'Is card mein muqaddas kalmaat darj hain, barah-e-karam iski behurmati na karein.',
           rccLabel: 'Tayyar Karda:',
@@ -2120,7 +2420,11 @@
           toastSaved: 'Tafseelat aur QR Code update ho gaya!',
           toastReset: 'Default tafseelat bahal ho gayi hain.',
           toastColorsReset: 'Default rang, font aur gumbad bahal ho gaya!',
-          toastPreset: 'Naya Shahi Theme apply ho gaya!'
+          toastPreset: 'Naya Shahi Theme apply ho gaya!',
+          toastCustomAdded: 'Naya text card mein add ho gaya!',
+          toastCustomUpdated: 'Custom text update ho gaya!',
+          toastCustomDeleted: 'Custom text hata diya gaya.',
+          toastLayoutReset: 'Sabhi text size aur position default par bahal ho gaye!'
         },
         hi: {
           studioTitle: 'सिंगल-पेज प्रिंट व व्हाट्सऐप PDF स्टूडियो',
@@ -2128,6 +2432,8 @@
           modePrint: 'प्रिंट कार्ड (1 पेज + QR)',
           modeWa: 'व्हाट्सऐप PDF (1 पेज)',
           btnEdit: 'तफ़सील व QR एडिट',
+          btnTextMove: 'टेक्स्ट साइज़ / मूव',
+          btnAddText: '+ नया टेक्स्ट',
           btnColors: 'रंग, फ़ॉन्ट व गुंबद',
           btnPdf: '1-पेज PDF सेव / प्रिंट',
           lblSize: 'प्रिंट साइज़:',
@@ -2142,7 +2448,7 @@
           cgFlowers: '3. गुलाब के फूल और पत्तियाँ',
           cgSacred: '4. निकाह मोहर, बिस्मिल्लाह व दुआ',
           cgCouple: '5. दुलहन-दूल्हा व तारीख़ रिबन',
-          cgEvents: '6. तक़रीबात, पर्दा और मक़ाम',
+          cgEvents: '6. तक़रीबात और मक़ाम',
           cgBand: '7. राब्ता बैंड, QR कोड व फ़ुटर',
           btnResetColors: 'डिफ़ॉल्ट रंग बहाल',
           bismillahTr: 'शुरू अल्लाह के नाम से जो बड़ा मेहरबान और निहायत रहम वाला है',
@@ -2159,15 +2465,12 @@
           groomParent: function (father) { return 'इब्न-ए-' + father; },
           ev1Title: 'निकाह-ए-मसनून',
           ev2Title: 'दावत-ए-तआम',
-          ev3Title: 'रुख़सती',
-          rukhsatiNote: 'दुआओं के साये में',
-          pardahBadge: 'ख़वातीन के लिए पर्दे का अलग इंतिज़ाम है',
           venueKicker: 'मक़ाम-ए-तक़रीब',
           waMap: 'गूगल मैप',
           waCall: 'कॉल करें',
           waMsg: 'व्हाट्सऐप',
           rabtaLabel: 'राब्ता (अहल-ए-ख़ाना)',
-          guzarish: 'ख़ास गुज़ारिश: वक़्त की पाबंदी फ़रमाएँ और शरई पर्दे का ख़याल रखें। आपकी दुआएँ हमारे लिए सबसे बड़ा तोहफ़ा हैं।',
+          guzarish: 'ख़ास गुज़ारिश: वक़्त की पाबंदी फ़रमाएँ। आपकी दुआएँ हमारे लिए सबसे बड़ा तोहफ़ा हैं।',
           qrCap: 'मैप व डिजिटल कार्ड के लिए स्कैन करें',
           adabNote: 'इस कार्ड में मुक़द्दस कलमात दर्ज हैं, बराह-ए-करम इसकी बेहुर्मती न करें।',
           rccLabel: 'तैयार कर्दा:',
@@ -2177,7 +2480,11 @@
           toastSaved: 'तफ़सीलात और QR कोड सेव हो गया!',
           toastReset: 'डिफ़ॉल्ट तफ़सीलात बहाल हो गई हैं।',
           toastColorsReset: 'डिफ़ॉल्ट रंग, फ़ॉन्ट और गुंबद बहाल हो गया!',
-          toastPreset: 'नया शाही थीम लागू हो गया!'
+          toastPreset: 'नया शाही थीम लागू हो गया!',
+          toastCustomAdded: 'नया टेक्स्ट कार्ड में जुड़ गया!',
+          toastCustomUpdated: 'कस्टम टेक्स्ट अपडेट हो गया!',
+          toastCustomDeleted: 'कस्टम टेक्स्ट हटा दिया गया।',
+          toastLayoutReset: 'सभी टेक्स्ट साइज़ और पोजीशन डिफ़ॉल्ट पर बहाल हो गए!'
         }
       };
 
@@ -2189,6 +2496,9 @@
       var cardData = loadData();
       var colorData = loadColors();
       var styleData = loadStyle();
+      var layoutState = loadLayoutState();
+      var selectedTextId = 'bride-name';
+      var editingCustomId = null;
       var toastTimer = null;
 
       function byId(id) { return document.getElementById(id); }
@@ -2215,7 +2525,9 @@
         toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3000);
       }
 
-      /* Storage Helpers */
+      /* =================================================================== */
+      /* STORAGE HELPERS                                                     */
+      /* =================================================================== */
       function cloneDefaults() {
         var out = {};
         for (var k in DEFAULT_DATA) {
@@ -2247,7 +2559,43 @@
         } catch (err) {}
       }
 
-      /* Color & Style Engine */
+      function defaultLayoutState() {
+        return {
+          textMods: {},
+          sectionOrder: DEFAULT_SECTION_ORDER.slice(),
+          customTexts: []
+        };
+      }
+
+      function loadLayoutState() {
+        var def = defaultLayoutState();
+        try {
+          var raw = window.localStorage.getItem(LAYOUT_STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              if (parsed.textMods && typeof parsed.textMods === 'object') def.textMods = parsed.textMods;
+              if (Array.isArray(parsed.sectionOrder) && parsed.sectionOrder.length) def.sectionOrder = parsed.sectionOrder;
+              if (Array.isArray(parsed.customTexts)) def.customTexts = parsed.customTexts;
+            }
+          }
+        } catch (err) {}
+        // Ensure all built-in sections exist in sectionOrder
+        for (var i = 0; i < DEFAULT_SECTION_ORDER.length; i++) {
+          if (def.sectionOrder.indexOf(DEFAULT_SECTION_ORDER[i]) === -1) {
+            def.sectionOrder.push(DEFAULT_SECTION_ORDER[i]);
+          }
+        }
+        return def;
+      }
+
+      function saveLayoutState() {
+        try { window.localStorage.setItem(LAYOUT_STORAGE_KEY, JSON.stringify(layoutState)); } catch (err) {}
+      }
+
+      /* =================================================================== */
+      /* COLOR & STYLE ENGINE                                                */
+      /* =================================================================== */
       function sanitizeHex(val, fallback) {
         return (typeof val === 'string' && /^#[0-9a-fA-F]{6}$/.test(val.trim())) ? val.trim().toLowerCase() : fallback;
       }
@@ -2377,8 +2725,6 @@
         root.setProperty('--c-ev-title', c.evTitle);
         root.setProperty('--c-ev-accent', c.evAccent);
         root.setProperty('--c-ev-icon-bg', shadeHex(c.coupleBg, 25));
-        root.setProperty('--c-purdah-bg', c.purdahBg);
-        root.setProperty('--c-purdah-text', c.purdahText);
         root.setProperty('--c-venue-bg', c.venueBg);
 
         root.setProperty('--c-band-bg', c.bandBg);
@@ -2429,7 +2775,285 @@
         }
       }
 
-      /* Crisp Vector QR Code Generator */
+      /* =================================================================== */
+      /* TEXT SIZE, VERTICAL POSITION, SECTION ORDER & CUSTOM TEXT ENGINE    */
+      /* =================================================================== */
+      function getTextMod(id) {
+        if (!layoutState.textMods[id]) {
+          layoutState.textMods[id] = { fontScale: 100, offsetY: 0, hidden: false };
+        }
+        return layoutState.textMods[id];
+      }
+
+      function renderCustomTextsInDOM() {
+        var stack = byId('frame-content-stack');
+        if (!stack) return;
+
+        // Remove existing custom nodes before re-rendering
+        var oldNodes = stack.querySelectorAll('[data-custom-block="true"]');
+        for (var i = 0; i < oldNodes.length; i++) {
+          oldNodes[i].parentNode.removeChild(oldNodes[i]);
+        }
+
+        // Create and append each custom text block
+        for (var j = 0; j < layoutState.customTexts.length; j++) {
+          var ct = layoutState.customTexts[j];
+          var wrap = document.createElement('div');
+          wrap.className = 'card-section-block custom-text-block';
+          wrap.setAttribute('data-section-id', ct.id);
+          wrap.setAttribute('data-custom-block', 'true');
+
+          var el = document.createElement('div');
+          el.className = 'custom-text-el ct-style-' + (ct.style || 'normal');
+          el.setAttribute('data-text-id', ct.id);
+          el.setAttribute('data-base-px', String(ct.fontSize || 11));
+          el.textContent = ct.text || '';
+          el.style.textAlign = ct.align || 'center';
+          el.style.color = ct.color || '#5c1631';
+          el.style.fontSize = (ct.fontSize || 11) + 'px';
+
+          wrap.appendChild(el);
+          stack.appendChild(wrap);
+        }
+
+        // Apply saved sectionOrder
+        for (var k = 0; k < layoutState.sectionOrder.length; k++) {
+          var secId = layoutState.sectionOrder[k];
+          var secEl = stack.querySelector('[data-section-id="' + secId + '"]');
+          if (secEl) stack.appendChild(secEl);
+        }
+      }
+
+      function applyAllTextMods() {
+        var nodes = document.querySelectorAll('[data-text-id]');
+        for (var i = 0; i < nodes.length; i++) {
+          var el = nodes[i];
+          var id = el.getAttribute('data-text-id');
+          var mod = layoutState.textMods[id] || { fontScale: 100, offsetY: 0, hidden: false };
+
+          el.classList.toggle('is-text-hidden', Boolean(mod.hidden));
+          el.style.top = (mod.offsetY || 0) + 'px';
+
+          if (el.getAttribute('data-scale-mode') === 'transform') {
+            el.style.transform = mod.fontScale && mod.fontScale !== 100
+              ? 'scale(' + (mod.fontScale / 100).toFixed(3) + ')'
+              : '';
+          } else {
+            if (!el.getAttribute('data-base-px')) {
+              el.style.fontSize = '';
+              var computedFs = parseFloat(window.getComputedStyle(el).fontSize);
+              if (computedFs > 0) el.setAttribute('data-base-px', String(computedFs));
+            }
+            var basePx = parseFloat(el.getAttribute('data-base-px')) || 10;
+            if (mod.fontScale && mod.fontScale !== 100) {
+              el.style.fontSize = ((basePx * mod.fontScale) / 100).toFixed(2) + 'px';
+            } else {
+              el.style.fontSize = el.classList.contains('custom-text-el') ? basePx + 'px' : '';
+            }
+          }
+        }
+        setTimeout(autoFitSheet, 30);
+      }
+
+      function populateElementSelect() {
+        var sel = byId('ta-element-select');
+        if (!sel) return;
+        sel.innerHTML = '';
+
+        for (var i = 0; i < BUILTIN_TEXT_LABELS.length; i++) {
+          var opt = document.createElement('option');
+          opt.value = BUILTIN_TEXT_LABELS[i].id;
+          opt.textContent = BUILTIN_TEXT_LABELS[i].label;
+          sel.appendChild(opt);
+        }
+
+        for (var j = 0; j < layoutState.customTexts.length; j++) {
+          var ct = layoutState.customTexts[j];
+          var cOpt = document.createElement('option');
+          cOpt.value = ct.id;
+          cOpt.textContent = '★ Custom: ' + (ct.text || '').slice(0, 22);
+          sel.appendChild(cOpt);
+        }
+
+        // Ensure selectedTextId exists
+        var exists = false;
+        for (var k = 0; k < sel.options.length; k++) {
+          if (sel.options[k].value === selectedTextId) { exists = true; break; }
+        }
+        if (!exists) selectedTextId = 'bride-name';
+        sel.value = selectedTextId;
+      }
+
+      function selectTextElement(id) {
+        selectedTextId = id;
+        var all = document.querySelectorAll('[data-text-id]');
+        for (var i = 0; i < all.length; i++) {
+          all[i].classList.toggle('is-selected', all[i].getAttribute('data-text-id') === id);
+        }
+
+        var sel = byId('ta-element-select');
+        if (sel && sel.value !== id) sel.value = id;
+
+        var mod = getTextMod(id);
+        setVal('ta-size-slider', String(mod.fontScale));
+        setText('ta-size-val', mod.fontScale + '%');
+        setVal('ta-pos-slider', String(mod.offsetY));
+        setText('ta-pos-val', mod.offsetY + 'px');
+
+        var hideBtn = byId('ta-toggle-hide');
+        if (hideBtn) hideBtn.textContent = mod.hidden ? 'Show' : 'Hide';
+
+        var isCustom = id.indexOf('custom_') === 0;
+        var editBtn = byId('ta-edit-custom');
+        var delBtn = byId('ta-del-custom');
+        if (editBtn) editBtn.style.display = isCustom ? 'inline-block' : 'none';
+        if (delBtn) delBtn.style.display = isCustom ? 'inline-block' : 'none';
+      }
+
+      function moveSelectedSection(delta) {
+        var el = document.querySelector('[data-text-id="' + selectedTextId + '"]');
+        if (!el) return;
+        var sec = el.closest('[data-section-id]');
+        if (!sec) return;
+        var secId = sec.getAttribute('data-section-id');
+        var idx = layoutState.sectionOrder.indexOf(secId);
+        if (idx === -1) return;
+        var target = idx + delta;
+        if (target < 0 || target >= layoutState.sectionOrder.length) return;
+
+        layoutState.sectionOrder.splice(idx, 1);
+        layoutState.sectionOrder.splice(target, 0, secId);
+        saveLayoutState();
+        renderCustomTextsInDOM();
+        applyAllTextMods();
+        selectTextElement(selectedTextId);
+      }
+
+      function renderCustomTextsModalList() {
+        var wrap = byId('ct-existing-wrap');
+        var list = byId('ct-existing-list');
+        if (!wrap || !list) return;
+        if (!layoutState.customTexts.length) {
+          wrap.style.display = 'none';
+          list.innerHTML = '';
+          return;
+        }
+        wrap.style.display = 'block';
+        list.innerHTML = '';
+
+        for (var i = 0; i < layoutState.customTexts.length; i++) {
+          (function (ct) {
+            var item = document.createElement('div');
+            item.className = 'custom-list-item';
+
+            var txt = document.createElement('span');
+            txt.className = 'custom-list-txt';
+            txt.textContent = ct.text;
+
+            var btns = document.createElement('div');
+            btns.style.display = 'flex';
+            btns.style.gap = '4px';
+
+            var eBtn = document.createElement('button');
+            eBtn.type = 'button';
+            eBtn.className = 'ta-btn';
+            eBtn.textContent = 'Edit';
+            eBtn.addEventListener('click', function () { openEditCustomText(ct.id); });
+
+            var dBtn = document.createElement('button');
+            dBtn.type = 'button';
+            dBtn.className = 'ta-btn ta-btn-danger';
+            dBtn.textContent = 'Delete';
+            dBtn.addEventListener('click', function () { deleteCustomText(ct.id); });
+
+            btns.appendChild(eBtn);
+            btns.appendChild(dBtn);
+            item.appendChild(txt);
+            item.appendChild(btns);
+            list.appendChild(item);
+          })(layoutState.customTexts[i]);
+        }
+      }
+
+      function resetCustomModalForm() {
+        editingCustomId = null;
+        setText('ct-modal-title', '+ Naya Custom Text Add Karein');
+        setText('ct-submit-btn', '+ Card Mein Add Karein');
+        byId('ct-cancel-edit').style.display = 'none';
+        byId('ct-slot-group').style.display = 'flex';
+        setVal('ct-content', '');
+        setVal('ct-style', 'normal');
+        setVal('ct-slot', 'after-events');
+        setVal('ct-size', '11');
+        setText('ct-size-lbl', '11px');
+        setVal('ct-align', 'center');
+        setVal('ct-color', colorData.coupleName || '#5c1631');
+      }
+
+      function openEditCustomText(id) {
+        var ct = null;
+        for (var i = 0; i < layoutState.customTexts.length; i++) {
+          if (layoutState.customTexts[i].id === id) { ct = layoutState.customTexts[i]; break; }
+        }
+        if (!ct) return;
+        editingCustomId = ct.id;
+        setText('ct-modal-title', 'Custom Text Edit Karein');
+        setText('ct-submit-btn', 'Update Text');
+        byId('ct-cancel-edit').style.display = 'inline-block';
+        byId('ct-slot-group').style.display = 'none';
+        setVal('ct-content', ct.text);
+        setVal('ct-style', ct.style || 'normal');
+        setVal('ct-size', String(ct.fontSize || 11));
+        setText('ct-size-lbl', (ct.fontSize || 11) + 'px');
+        setVal('ct-align', ct.align || 'center');
+        setVal('ct-color', ct.color || '#5c1631');
+        renderCustomTextsModalList();
+        byId('custom-text-modal').classList.add('open');
+      }
+
+      function deleteCustomText(id) {
+        layoutState.customTexts = layoutState.customTexts.filter(function (c) { return c.id !== id; });
+        layoutState.sectionOrder = layoutState.sectionOrder.filter(function (s) { return s !== id; });
+        delete layoutState.textMods[id];
+        if (editingCustomId === id) resetCustomModalForm();
+        if (selectedTextId === id) selectedTextId = 'bride-name';
+        saveLayoutState();
+        renderCustomTextsInDOM();
+        applyAllTextMods();
+        populateElementSelect();
+        selectTextElement(selectedTextId);
+        renderCustomTextsModalList();
+        showToast(UI[currentLang].toastCustomDeleted);
+      }
+
+      function insertSectionAtSlot(newId, slot) {
+        var order = layoutState.sectionOrder;
+        var idxOf = function (s) { return order.indexOf(s); };
+        if (slot === 'top') {
+          order.unshift(newId);
+        } else if (slot === 'below-dua') {
+          var i1 = idxOf('sec-sacred');
+          order.splice(i1 !== -1 ? i1 + 1 : 0, 0, newId);
+        } else if (slot === 'after-couple') {
+          var i2 = idxOf('sec-couple');
+          order.splice(i2 !== -1 ? i2 + 1 : order.length, 0, newId);
+        } else if (slot === 'after-events') {
+          var i3 = idxOf('sec-events');
+          order.splice(i3 !== -1 ? i3 + 1 : order.length, 0, newId);
+        } else if (slot === 'after-venue') {
+          var i4 = idxOf('sec-venue');
+          order.splice(i4 !== -1 ? i4 + 1 : order.length, 0, newId);
+        } else if (slot === 'above-footer') {
+          var i5 = idxOf('sec-footer');
+          order.splice(i5 !== -1 ? i5 : order.length, 0, newId);
+        } else {
+          order.push(newId);
+        }
+      }
+
+      /* =================================================================== */
+      /* CRISP VECTOR QR CODE GENERATOR                                      */
+      /* =================================================================== */
       function renderQRCode(urlText) {
         var container = byId('qr-container');
         if (!container) return;
@@ -2470,7 +3094,9 @@
         container.appendChild(img);
       }
 
-      /* Dynamic @page Size & Zero-Clip Auto-Fit Safety */
+      /* =================================================================== */
+      /* DYNAMIC @PAGE SIZE & ZERO-CLIP AUTO-FIT SAFETY                      */
+      /* =================================================================== */
       function updatePageRule() {
         var styleTag = byId('dynamic-page-style');
         if (!styleTag) return;
@@ -2495,7 +3121,7 @@
         var neededH = stack.scrollHeight;
 
         if (availH > 0 && neededH > availH + 1) {
-          var scale = Math.max(0.75, (availH - 1) / neededH);
+          var scale = Math.max(0.72, (availH - 1) / neededH);
           stack.style.transform = 'scale(' + scale.toFixed(4) + ')';
         }
       }
@@ -2522,7 +3148,9 @@
         setTimeout(autoFitSheet, 40);
       }
 
-      /* Render All Card Text, Links & QR Code */
+      /* =================================================================== */
+      /* RENDER ALL CARD TEXT, LINKS & QR CODE                               */
+      /* =================================================================== */
       function renderAll() {
         var isHi = currentLang === 'hi';
         var t = UI[currentLang];
@@ -2536,7 +3164,6 @@
         var nikahTime = isHi ? cardData.nikahTimeHi : cardData.nikahTimeRo;
         var nikahPlace = isHi ? cardData.nikahPlaceHi : cardData.nikahPlaceRo;
         var dawatTime = isHi ? cardData.dawatTimeHi : cardData.dawatTimeRo;
-        var rukhsatiTime = isHi ? cardData.rukhsatiTimeHi : cardData.rukhsatiTimeRo;
         var venueName = isHi ? cardData.venueNameHi : cardData.venueNameRo;
         var venueAddr = isHi ? cardData.venueAddrHi : cardData.venueAddrRo;
         var contactName = isHi ? cardData.contactNameHi : cardData.contactNameRo;
@@ -2546,6 +3173,8 @@
         setText('t-mode-print', t.modePrint);
         setText('t-mode-wa', t.modeWa);
         setText('t-btn-edit', t.btnEdit);
+        setText('t-btn-text-move', t.btnTextMove);
+        setText('t-btn-add-text', t.btnAddText);
         setText('t-btn-colors', t.btnColors);
         setText('t-btn-pdf', t.btnPdf);
         setText('t-lbl-size', t.lblSize);
@@ -2584,10 +3213,6 @@
         setText('p-ev2-title', t.ev2Title);
         setText('p-ev2-time', dawatTime);
         setText('p-ev2-place', venueName);
-        setText('p-ev3-title', t.ev3Title);
-        setText('p-ev3-time', rukhsatiTime);
-        setText('p-ev3-place', t.rukhsatiNote);
-        setText('p-pardah-badge', t.pardahBadge);
 
         setText('p-venue-kicker', t.venueKicker);
         setText('p-venue-name', venueName);
@@ -2662,8 +3287,6 @@
         setVal('in-nikah-place-hi', cardData.nikahPlaceHi);
         setVal('in-dawat-time-ro', cardData.dawatTimeRo);
         setVal('in-dawat-time-hi', cardData.dawatTimeHi);
-        setVal('in-rukhsati-time-ro', cardData.rukhsatiTimeRo);
-        setVal('in-rukhsati-time-hi', cardData.rukhsatiTimeHi);
         setVal('in-venue-name-ro', cardData.venueNameRo);
         setVal('in-venue-name-hi', cardData.venueNameHi);
         setVal('in-venue-addr-ro', cardData.venueAddrRo);
@@ -2698,8 +3321,6 @@
           nikahPlaceHi: getVal('in-nikah-place-hi', DEFAULT_DATA.nikahPlaceHi),
           dawatTimeRo: getVal('in-dawat-time-ro', DEFAULT_DATA.dawatTimeRo),
           dawatTimeHi: getVal('in-dawat-time-hi', DEFAULT_DATA.dawatTimeHi),
-          rukhsatiTimeRo: getVal('in-rukhsati-time-ro', DEFAULT_DATA.rukhsatiTimeRo),
-          rukhsatiTimeHi: getVal('in-rukhsati-time-hi', DEFAULT_DATA.rukhsatiTimeHi),
           venueNameRo: getVal('in-venue-name-ro', DEFAULT_DATA.venueNameRo),
           venueNameHi: getVal('in-venue-name-hi', DEFAULT_DATA.venueNameHi),
           venueAddrRo: getVal('in-venue-addr-ro', DEFAULT_DATA.venueAddrRo),
@@ -2713,9 +3334,165 @@
         };
       }
 
-      /* Initialization */
+      /* =================================================================== */
+      /* INITIALIZATION & EVENT LISTENERS                                    */
+      /* =================================================================== */
       function init() {
         try {
+          // Click directly on any text element on the card to select it
+          var cardSheet = byId('card-sheet');
+          if (cardSheet) {
+            cardSheet.addEventListener('click', function (e) {
+              var target = e.target.closest('[data-text-id]');
+              if (!target) return;
+              if (target.tagName === 'A' || e.target.tagName === 'A') e.preventDefault();
+              var bar = byId('text-adjuster-bar');
+              if (bar && bar.classList.contains('is-collapsed')) {
+                bar.classList.remove('is-collapsed');
+                byId('toggle-text-bar-btn').classList.add('active');
+              }
+              selectTextElement(target.getAttribute('data-text-id'));
+            });
+          }
+
+          // Toggle Text Adjuster Bar
+          var toggleBarBtn = byId('toggle-text-bar-btn');
+          if (toggleBarBtn) {
+            toggleBarBtn.addEventListener('click', function () {
+              var bar = byId('text-adjuster-bar');
+              if (!bar) return;
+              var collapsed = bar.classList.toggle('is-collapsed');
+              toggleBarBtn.classList.toggle('active', !collapsed);
+            });
+          }
+
+          // Text Adjuster Controls
+          byId('ta-element-select').addEventListener('change', function () {
+            selectTextElement(this.value);
+          });
+
+          function updateSelectedSize(val) {
+            var clamped = Math.max(55, Math.min(200, val));
+            var mod = getTextMod(selectedTextId);
+            mod.fontScale = clamped;
+            saveLayoutState();
+            applyAllTextMods();
+            setVal('ta-size-slider', String(clamped));
+            setText('ta-size-val', clamped + '%');
+          }
+
+          function updateSelectedPos(val) {
+            var clamped = Math.max(-40, Math.min(40, val));
+            var mod = getTextMod(selectedTextId);
+            mod.offsetY = clamped;
+            saveLayoutState();
+            applyAllTextMods();
+            setVal('ta-pos-slider', String(clamped));
+            setText('ta-pos-val', clamped + 'px');
+          }
+
+          byId('ta-size-dec').addEventListener('click', function () { updateSelectedSize(getTextMod(selectedTextId).fontScale - 5); });
+          byId('ta-size-inc').addEventListener('click', function () { updateSelectedSize(getTextMod(selectedTextId).fontScale + 5); });
+          byId('ta-size-slider').addEventListener('input', function () { updateSelectedSize(parseInt(this.value, 10) || 100); });
+
+          byId('ta-pos-up').addEventListener('click', function () { updateSelectedPos(getTextMod(selectedTextId).offsetY - 2); });
+          byId('ta-pos-down').addEventListener('click', function () { updateSelectedPos(getTextMod(selectedTextId).offsetY + 2); });
+          byId('ta-pos-slider').addEventListener('input', function () { updateSelectedPos(parseInt(this.value, 10) || 0); });
+
+          byId('ta-sec-up').addEventListener('click', function () { moveSelectedSection(-1); });
+          byId('ta-sec-down').addEventListener('click', function () { moveSelectedSection(1); });
+
+          byId('ta-toggle-hide').addEventListener('click', function () {
+            var mod = getTextMod(selectedTextId);
+            mod.hidden = !mod.hidden;
+            saveLayoutState();
+            applyAllTextMods();
+            selectTextElement(selectedTextId);
+          });
+
+          byId('ta-edit-custom').addEventListener('click', function () { openEditCustomText(selectedTextId); });
+          byId('ta-del-custom').addEventListener('click', function () { deleteCustomText(selectedTextId); });
+
+          byId('ta-reset-one').addEventListener('click', function () {
+            layoutState.textMods[selectedTextId] = { fontScale: 100, offsetY: 0, hidden: false };
+            saveLayoutState();
+            applyAllTextMods();
+            selectTextElement(selectedTextId);
+          });
+
+          byId('ta-reset-all').addEventListener('click', function () {
+            layoutState.textMods = {};
+            layoutState.sectionOrder = DEFAULT_SECTION_ORDER.slice();
+            for (var i = 0; i < layoutState.customTexts.length; i++) {
+              layoutState.sectionOrder.push(layoutState.customTexts[i].id);
+            }
+            saveLayoutState();
+            renderCustomTextsInDOM();
+            applyAllTextMods();
+            selectTextElement(selectedTextId);
+            showToast(UI[currentLang].toastLayoutReset);
+          });
+
+          // Custom Text Modal
+          var ctModal = byId('custom-text-modal');
+          byId('open-add-text-btn').addEventListener('click', function () {
+            resetCustomModalForm();
+            renderCustomTextsModalList();
+            ctModal.classList.add('open');
+          });
+          byId('close-ct-btn').addEventListener('click', function () { ctModal.classList.remove('open'); });
+          ctModal.addEventListener('click', function (e) { if (e.target === ctModal) ctModal.classList.remove('open'); });
+          byId('ct-cancel-edit').addEventListener('click', resetCustomModalForm);
+          byId('ct-size').addEventListener('input', function () { setText('ct-size-lbl', this.value + 'px'); });
+
+          byId('custom-text-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var content = (byId('ct-content').value || '').trim();
+            if (!content) return;
+            var styleType = byId('ct-style').value;
+            var fontSize = parseInt(byId('ct-size').value, 10) || 11;
+            var align = byId('ct-align').value;
+            var color = byId('ct-color').value;
+
+            if (editingCustomId) {
+              for (var i = 0; i < layoutState.customTexts.length; i++) {
+                if (layoutState.customTexts[i].id === editingCustomId) {
+                  layoutState.customTexts[i].text = content;
+                  layoutState.customTexts[i].style = styleType;
+                  layoutState.customTexts[i].fontSize = fontSize;
+                  layoutState.customTexts[i].align = align;
+                  layoutState.customTexts[i].color = color;
+                  break;
+                }
+              }
+              selectedTextId = editingCustomId;
+              showToast(UI[currentLang].toastCustomUpdated);
+            } else {
+              var newId = 'custom_' + Date.now();
+              layoutState.customTexts.push({
+                id: newId,
+                text: content,
+                style: styleType,
+                fontSize: fontSize,
+                align: align,
+                color: color
+              });
+              insertSectionAtSlot(newId, byId('ct-slot').value);
+              selectedTextId = newId;
+              showToast(UI[currentLang].toastCustomAdded);
+            }
+
+            saveLayoutState();
+            renderCustomTextsInDOM();
+            applyAllTextMods();
+            populateElementSelect();
+            selectTextElement(selectedTextId);
+            resetCustomModalForm();
+            renderCustomTextsModalList();
+            ctModal.classList.remove('open');
+          });
+
+          // Language, Mode & Size Switches
           var langBtns = document.querySelectorAll('[data-lang]');
           for (var i = 0; i < langBtns.length; i++) {
             langBtns[i].addEventListener('click', function () {
@@ -2755,6 +3532,7 @@
           window.addEventListener('beforeprint', autoFitSheet);
           window.addEventListener('resize', autoFitSheet);
 
+          // Tafseel & QR Modal
           var modal = byId('editor-modal');
           var openEditBtn = byId('open-editor-btn');
           var closeEditBtn = byId('close-editor-btn');
@@ -2787,6 +3565,7 @@
             });
           }
 
+          // Color, Font & Gumbad Drawer
           var colorDrawer = byId('color-drawer');
           var openColorsBtn = byId('open-colors-btn');
           var closeColorsBtn = byId('close-colors-btn');
@@ -2852,11 +3631,16 @@
           if (enFontSel) enFontSel.addEventListener('change', function () { styleData.enFont = this.value; applyStyle(styleData); saveStyle(styleData); });
           if (arFontSel) arFontSel.addEventListener('change', function () { styleData.arFont = this.value; applyStyle(styleData); saveStyle(styleData); });
 
+          // Initial Boot
           applyColors(colorData, false);
           applyStyle(styleData);
           syncColorInputs();
           syncBodyClasses();
           renderAll();
+          renderCustomTextsInDOM();
+          applyAllTextMods();
+          populateElementSelect();
+          selectTextElement(selectedTextId);
 
           if (document.fonts && document.fonts.ready) {
             document.fonts.ready.then(autoFitSheet);
