@@ -23,7 +23,7 @@
 
   <style>
     /* ===================================================================== */
-    /* DESIGN TOKENS & LIVE CUSTOMIZABLE COLOR VARIABLES                     */
+    /* DESIGN TOKENS & LIVE CUSTOMIZABLE COLOR + FONT VARIABLES              */
     /* ===================================================================== */
     :root {
       --studio-bg: #f6e8ee;
@@ -77,6 +77,7 @@
       --c-ev-title: #5c1631;
       --c-ev-icon-bg: #faebf0;
       --c-venue-bg: #fdebf1;
+      --c-minjanib-bg: #fff9fb;
 
       --c-band-bg: #5c1631;
       --c-band-border: #c69653;
@@ -364,23 +365,34 @@
     body.mode-whatsapp .print-only-ctrl { display: none !important; }
 
     /* ===================================================================== */
-    /* STICKY / FLOATING TEXT ADJUSTER BAR (SCREEN ONLY)                     */
+    /* LIVE TEXT SIZE, POSITION & SECTION REORDER ADJUSTER BAR (SCREEN ONLY) */
     /* ===================================================================== */
     .text-adjuster-bar {
       width: 100%;
-      max-width: 820px;
+      max-width: 860px;
       background: #ffffff;
       border: 1.5px solid rgba(198, 150, 83, 0.65);
       border-radius: 14px;
       box-shadow: 0 10px 28px rgba(92, 22, 49, 0.12);
       padding: 10px 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .text-adjuster-bar.is-collapsed { display: none; }
+    .ta-prompt {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: #fdf3f7;
+      border-radius: 8px;
+      padding: 5px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
 
     .ta-row {
       display: flex;
@@ -462,19 +474,19 @@
     }
 
     /* Interactive Selectable Text Elements on Card (Screen Only) */
-    [data-text-id] {
+    [data-adj] {
       position: relative;
       cursor: pointer;
       transition: outline 0.12s ease, background-color 0.12s ease;
       border-radius: 4px;
     }
 
-    [data-text-id]:hover {
+    [data-adj]:hover {
       outline: 1px dashed rgba(166, 58, 98, 0.55);
       outline-offset: 1px;
     }
 
-    [data-text-id].is-selected {
+    [data-adj].is-selected {
       outline: 1.5px dashed #5c1631 !important;
       outline-offset: 2px;
       background-color: rgba(235, 208, 151, 0.18);
@@ -486,7 +498,7 @@
     /* MAIN STAGE & SINGLE-PAGE CARD SHEET (EXACT WYSIWYG DIMENSIONS)        */
     /* ===================================================================== */
     .stage {
-      padding: 16px 16px 40px;
+      padding: 14px 16px 40px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -564,7 +576,7 @@
       z-index: 1;
     }
 
-    /* Reference-Style Watercolor 3-Rose Top Corners (Zero Bottom Overlap) */
+    /* Reference-Style Watercolor 3-Rose Top Corners (ZERO Bottom Flowers) */
     .floral-overlay {
       position: absolute;
       width: 150px;
@@ -607,7 +619,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5.5px;
+      gap: 5px;
       transform-origin: top center;
     }
 
@@ -796,7 +808,7 @@
       border: 0.8px solid var(--c-border-outer);
     }
 
-    /* 3. Events 2-Column Grid (Nikah-e-Masnoon & Dawat-e-Ta'am ONLY) */
+    /* 3. Events 2-Column Grid: Nikah-e-Masnoon AND Dawat-e-Ta'am */
     .events-section {
       width: 100%;
       display: flex;
@@ -826,8 +838,8 @@
     }
 
     .ev-mini-icon {
-      width: 19px;
-      height: 19px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: var(--c-ev-icon-bg);
       color: var(--c-ev-accent);
@@ -855,15 +867,72 @@
     .venue-main { font-size: 0.8rem; color: var(--c-ev-title); line-height: 1.18; }
     .venue-sub { font-size: 0.53rem; color: var(--c-text-sub); line-height: 1.25; }
 
-    /* Clickable WhatsApp PDF Buttons */
-    .wa-actions {
-      display: none;
+    /* 4B. Min-Janib Strip */
+    .minjanib-strip {
       width: 100%;
+      background: var(--c-minjanib-bg);
+      border: 0.8px solid var(--c-border-outer);
+      border-radius: 9px;
+      padding: 5px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .minjanib-kicker-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.52rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--c-ornament);
+    }
+
+    .minjanib-line {
+      width: 18px;
+      height: 0.8px;
+      background: linear-gradient(90deg, transparent, var(--c-border-outer), transparent);
+      display: inline-block;
+    }
+
+    .minjanib-ur-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--c-ev-title);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .minjanib-names {
+      font-size: 0.56rem;
+      font-weight: 600;
+      color: var(--c-ev-title);
+      line-height: 1.3;
+    }
+
+    .minjanib-sub {
+      font-size: 0.49rem;
+      color: var(--c-text-sub);
+      line-height: 1.24;
+    }
+
+    body.hide-minjanib [data-section="sec-minjanib"] { display: none !important; }
+
+    /* Clickable WhatsApp PDF Buttons (Shown ONLY in WhatsApp PDF Mode) */
+    .wa-section-wrap { display: none; width: 100%; }
+    body.mode-whatsapp .wa-section-wrap { display: flex; }
+
+    .wa-actions {
+      width: 100%;
+      display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
     }
-
-    body.mode-whatsapp .wa-actions { display: grid; }
 
     .wa-btn {
       display: inline-flex;
@@ -887,7 +956,7 @@
       background: var(--c-band-bg);
       border: 1.2px solid var(--c-band-border);
       border-radius: 10px;
-      padding: 6.5px 10px;
+      padding: 6px 10px;
       display: grid;
       grid-template-columns: 1fr auto;
       align-items: center;
@@ -964,24 +1033,23 @@
       white-space: pre-wrap;
       word-break: break-word;
       line-height: 1.32;
-      padding: 2px 4px;
+      padding: 2px 6px;
+      border-radius: 6px;
     }
 
     .ct-style-normal { font-weight: 500; }
-    .ct-style-subheading { font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; }
     .ct-style-heading { font-family: var(--font-en-heading); font-weight: 700; line-height: 1.18; }
+    .ct-style-script { font-family: 'Great Vibes', cursive; font-weight: 400; line-height: 1.25; }
     .ct-style-arabic { font-family: var(--font-ar); direction: rtl; font-weight: 700; line-height: 1.55; }
     .ct-style-pill {
       width: auto;
       display: inline-block;
-      background: var(--c-hamrah-bg);
       border: 0.8px solid var(--c-border-outer);
       border-radius: 9999px;
       padding: 3px 12px;
       font-weight: 600;
     }
     .ct-style-boxed {
-      background: var(--c-couple-bg);
       border: 0.9px solid var(--c-border-outer);
       border-radius: 9px;
       padding: 5px 10px;
@@ -993,8 +1061,8 @@
     body.size-6x6 .floral-frame-inner { border-radius: 20px; padding: 8px 14px 6px; }
     body.size-6x6 .floral-overlay { width: 122px; height: 122px; }
     body.size-a5 .floral-frame-inner { padding: 12px 18px 10px; }
-    body.size-a5 .frame-content-stack { gap: 7px; }
-    body.mode-whatsapp .frame-content-stack { gap: 7.5px; }
+    body.size-a5 .frame-content-stack { gap: 6.5px; }
+    body.mode-whatsapp .frame-content-stack { gap: 7px; }
 
     /* ===================================================================== */
     /* MODALS & NON-MERGING SCROLLABLE RANG, FONT & GUMBAD DRAWER            */
@@ -1015,7 +1083,7 @@
 
     .modal-sheet {
       width: 100%;
-      max-width: 640px;
+      max-width: 660px;
       max-height: 90vh;
       overflow-y: auto;
       background: #fffcfd;
@@ -1113,7 +1181,6 @@
       cursor: pointer;
     }
 
-    /* Existing Custom Text List inside Add Text Modal */
     .custom-list {
       display: flex;
       flex-direction: column;
@@ -1175,6 +1242,7 @@
     .color-drawer-title { font-size: 0.9rem; font-weight: 700; color: #fff3da; }
     .color-drawer-sub { font-size: 0.68rem; color: rgba(240, 215, 167, 0.85); }
 
+    /* Non-merging block scroll body */
     .color-drawer-body {
       flex: 1 1 auto;
       min-height: 0;
@@ -1317,9 +1385,9 @@
         print-color-adjust: exact !important;
       }
       .no-print { display: none !important; }
-      [data-text-id],
-      [data-text-id]:hover,
-      [data-text-id].is-selected {
+      [data-adj],
+      [data-adj]:hover,
+      [data-adj].is-selected {
         outline: none !important;
         background-color: transparent !important;
       }
@@ -1570,10 +1638,6 @@
           <span id="t-btn-edit">Tafseel &amp; QR Edit</span>
         </button>
 
-        <button type="button" id="toggle-text-bar-btn" class="btn-outline-gold active">
-          <span id="t-btn-text-move">Text Size / Move</span>
-        </button>
-
         <button type="button" id="open-add-text-btn" class="btn-outline-gold">
           <span id="t-btn-add-text">+ Naya Text</span>
         </button>
@@ -1608,6 +1672,10 @@
           <input id="toggle-arabic" type="checkbox" checked />
           <span id="t-lbl-arabic">Arabic Kalmaat (Adab Option)</span>
         </label>
+        <label class="toggle-label">
+          <input id="toggle-minjanib" type="checkbox" checked />
+          <span id="t-lbl-minjanib">Min-Janib Dikhayein</span>
+        </label>
       </div>
     </div>
   </div>
@@ -1616,16 +1684,21 @@
   <!-- 2. MAIN SINGLE-PAGE CARD PREVIEW & PRINT STAGE                        -->
   <!-- ===================================================================== -->
   <main class="stage">
-    <!-- Floating / Sticky Text Adjuster Bar (No-Print) -->
+    <!-- Live Text Size, Position & Section Reorder Adjuster Bar (No-Print) -->
     <section id="text-adjuster-bar" class="text-adjuster-bar no-print" aria-label="Text Size and Position Adjuster">
+      <div class="ta-prompt">
+        <span>Card ke kisi bhi text par <strong>click</strong> karein — chhota/bada aur upar/niche karne ke liye.</span>
+        <span style="font-size:0.66rem;color:var(--rose-velvet);font-weight:600;">PDF Save: Margins None • Background graphics ON</span>
+      </div>
+
       <div class="ta-row">
         <div class="ta-group">
-          <span id="t-ta-pick" class="ta-label">Text Chunein:</span>
+          <span class="ta-label">Selected:</span>
           <select id="ta-element-select" class="ta-select"></select>
         </div>
 
         <div class="ta-group">
-          <span id="t-ta-size" class="ta-label">Size:</span>
+          <span class="ta-label">Size:</span>
           <button type="button" id="ta-size-dec" class="ta-btn" title="Chhota Karein">A−</button>
           <input type="range" id="ta-size-slider" class="ta-slider" min="55" max="200" value="100" />
           <button type="button" id="ta-size-inc" class="ta-btn" title="Bada Karein">A+</button>
@@ -1633,7 +1706,7 @@
         </div>
 
         <div class="ta-group">
-          <span id="t-ta-pos" class="ta-label">Upar / Niche:</span>
+          <span class="ta-label">Y-Offset:</span>
           <button type="button" id="ta-pos-up" class="ta-btn" title="Upar Khiskayein">▲ Upar</button>
           <input type="range" id="ta-pos-slider" class="ta-slider" min="-40" max="40" value="0" />
           <button type="button" id="ta-pos-down" class="ta-btn" title="Niche Khiskayein">▼ Niche</button>
@@ -1643,24 +1716,20 @@
 
       <div class="ta-row">
         <div class="ta-group">
-          <span id="t-ta-sec" class="ta-label">Section Order:</span>
-          <button type="button" id="ta-sec-up" class="ta-btn">↑ Section Upar</button>
-          <button type="button" id="ta-sec-down" class="ta-btn">↓ Section Niche</button>
-          <button type="button" id="ta-toggle-hide" class="ta-btn">Hide / Show</button>
-          <button type="button" id="ta-edit-custom" class="ta-btn" style="display:none;">Edit Text</button>
+          <span class="ta-label">Section:</span>
+          <button type="button" id="ta-sec-up" class="ta-btn">Section ↑</button>
+          <button type="button" id="ta-sec-down" class="ta-btn">Section ↓</button>
+          <button type="button" id="ta-toggle-hide" class="ta-btn">Hide/Show</button>
+          <button type="button" id="ta-edit-custom" class="ta-btn" style="display:none;">Edit</button>
           <button type="button" id="ta-del-custom" class="ta-btn ta-btn-danger" style="display:none;">Delete</button>
         </div>
 
         <div class="ta-group">
-          <button type="button" id="ta-reset-one" class="ta-btn">Reset Selected</button>
+          <button type="button" id="ta-reset-one" class="ta-btn">Reset</button>
           <button type="button" id="ta-reset-all" class="ta-btn ta-btn-danger">Reset All Layout</button>
         </div>
       </div>
     </section>
-
-    <p id="t-sheet-tip" class="sheet-caption no-print">
-      Card par kisi bhi text par <strong>click</strong> karke use chhota/bada ya upar/niche karein. PDF Save karte waqt <strong>Margins: None</strong> aur <strong>Background graphics: ON</strong> rakhein.
-    </p>
 
     <div class="sheet-viewport">
       <article id="card-sheet" class="card-sheet floral-silk-paper">
@@ -1679,7 +1748,7 @@
           <path d="M432 282 C440 276 446 282 440 288 C435 293 428 287 432 282 Z" style="fill:var(--c-dua-bg);" opacity="0.56" />
         </svg>
 
-        <!-- Reference-Style Watercolor 3-Rose Bouquets (Top-Left & Top-Right Only) -->
+        <!-- Reference-Style Watercolor 3-Rose Bouquets (Top-Left & Top-Right ONLY) -->
         <svg class="floral-overlay rose-corner-tl" viewBox="0 0 220 220" aria-hidden="true">
           <use href="#rose-bouquet-corner" />
         </svg>
@@ -1693,8 +1762,8 @@
             <div id="frame-content-stack" class="frame-content-stack">
 
               <!-- SECTION 1: Top Sacred Header -->
-              <div class="card-section-block top-sacred" data-section-id="sec-sacred">
-                <div class="p-gumbad-crown" data-text-id="gumbad-crown" data-scale-mode="transform" aria-label="Gumbad-e-Raza">
+              <div class="card-section-block top-sacred" data-section="sec-sacred">
+                <div class="p-gumbad-crown" data-adj="gumbad-crown" data-scale-mode="transform" aria-label="Gumbad-e-Raza">
                   <span class="p-gumbad-line"></span>
                   <svg width="38" height="32" viewBox="0 0 80 68" aria-hidden="true">
                     <use href="#p-gumbad-raza" />
@@ -1702,47 +1771,47 @@
                   <span class="p-gumbad-line"></span>
                 </div>
 
-                <div class="nikah-seal" data-text-id="nikah-seal" data-scale-mode="transform" aria-label="Nikah">
+                <div class="nikah-seal" data-adj="nikah-seal" data-scale-mode="transform" aria-label="Nikah">
                   <span class="nikah-seal-ring" aria-hidden="true"></span>
                   <span class="arabic-font nikah-seal-txt" lang="ur">نِکَاح</span>
                 </div>
 
-                <p class="arabic-font bismillah-ar arabic-sacred-only" data-text-id="bismillah-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-                <p id="p-bismillah-tr" class="bismillah-tr" data-text-id="bismillah-tr"></p>
+                <p class="arabic-font bismillah-ar arabic-sacred-only" data-adj="bismillah-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                <p id="p-bismillah-tr" class="bismillah-tr" data-adj="bismillah-tr"></p>
 
                 <div class="dua-strip">
-                  <p class="arabic-font dua-ar arabic-sacred-only" data-text-id="dua-ar">بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
-                  <p id="p-dua-tr" class="dua-tr" data-text-id="dua-tr"></p>
+                  <p class="arabic-font dua-ar arabic-sacred-only" data-adj="dua-ar">بَارَكَ اللَّهُ لَكَ، وَبَارَكَ عَلَيْكَ، وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+                  <p id="p-dua-tr" class="dua-tr" data-adj="dua-tr"></p>
                 </div>
-                <div class="p-gumbad-zigzag-strip" style="margin-top:3px;" aria-hidden="true"></div>
               </div>
 
               <!-- SECTION 2: Bride-Side Invitation & Couple Showcase -->
-              <div class="card-section-block invite-block" data-section-id="sec-couple">
-                <div class="kicker-row" data-text-id="kicker">
+              <div class="card-section-block invite-block" data-section="sec-couple">
+                <div class="p-gumbad-zigzag-strip" style="margin-bottom:2px;" aria-hidden="true"></div>
+                <div class="kicker-row" data-adj="kicker">
                   <span class="diamond-dot"></span>
                   <span id="p-kicker"></span>
                   <span class="diamond-dot"></span>
                 </div>
-                <p id="p-invite-lead" class="invite-lead" data-text-id="invite-lead"></p>
+                <p id="p-invite-lead" class="invite-lead" data-adj="invite-lead"></p>
 
                 <div class="couple-showcase">
-                  <p id="p-bride-role" class="couple-role" data-text-id="bride-role"></p>
-                  <h1 id="p-bride-name" class="heading-font couple-name" data-text-id="bride-name"></h1>
-                  <p id="p-bride-parent" class="couple-parent" data-text-id="bride-parent"></p>
+                  <p id="p-bride-role" class="couple-role" data-adj="bride-role"></p>
+                  <h1 id="p-bride-name" class="heading-font couple-name" data-adj="bride-name"></h1>
+                  <p id="p-bride-parent" class="couple-parent" data-adj="bride-parent"></p>
 
-                  <div class="hamrah-pill" data-text-id="hamrah-pill">
+                  <div class="hamrah-pill" data-adj="hamrah-pill">
                     <span class="diamond-dot"></span>
                     <span id="p-hamrah"></span>
                     <span class="diamond-dot"></span>
                   </div>
 
-                  <p id="p-groom-role" class="couple-role" data-text-id="groom-role"></p>
-                  <h2 id="p-groom-name" class="heading-font couple-name" data-text-id="groom-name"></h2>
-                  <p id="p-groom-parent" class="couple-parent" data-text-id="groom-parent"></p>
+                  <p id="p-groom-role" class="couple-role" data-adj="groom-role"></p>
+                  <h2 id="p-groom-name" class="heading-font couple-name" data-adj="groom-name"></h2>
+                  <p id="p-groom-parent" class="couple-parent" data-adj="groom-parent"></p>
                 </div>
 
-                <div class="date-ribbon" data-text-id="date-ribbon">
+                <div class="date-ribbon" data-adj="date-ribbon">
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
                     <rect x="3" y="4" width="18" height="18" rx="2" />
                     <line x1="16" y1="2" x2="16" y2="6" />
@@ -1753,45 +1822,66 @@
                 </div>
               </div>
 
-              <!-- SECTION 3: 2-Column Sharai Events (Nikah-e-Masnoon & Dawat-e-Ta'am ONLY) -->
-              <div class="card-section-block events-section" data-section-id="sec-events">
+              <!-- SECTION 3: 2-Column Sharai Events (Nikah-e-Masnoon & Dawat-e-Ta'am) -->
+              <div class="card-section-block events-section" data-section="sec-events">
                 <div class="events-grid-2">
+                  <!-- Box 1: Nikah-e-Masnoon -->
                   <div class="event-col">
                     <div class="ev-mini-icon" aria-hidden="true">
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
                         <path d="M12 3v3" />
                         <path d="M12 6c-4 2-6 5-6 8h12c0-3-2-6-6-8z" />
                         <path d="M4 14h16v7H4z" />
                       </svg>
                     </div>
-                    <h3 id="p-ev1-title" class="heading-font ev-col-title" data-text-id="ev1-title"></h3>
-                    <p id="p-ev1-time" class="ev-col-time" data-text-id="ev1-time"></p>
-                    <p id="p-ev1-place" class="ev-col-place" data-text-id="ev1-place"></p>
+                    <h3 id="p-ev1-title" class="heading-font ev-col-title" data-adj="ev1-title"></h3>
+                    <p id="p-ev1-time" class="ev-col-time" data-adj="ev1-time"></p>
+                    <p id="p-ev1-place" class="ev-col-place" data-adj="ev1-place"></p>
                   </div>
 
+                  <!-- Box 2: Dawat-e-Ta'am -->
                   <div class="event-col">
                     <div class="ev-mini-icon" aria-hidden="true">
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
                         <path d="M12 4v2" />
                         <path d="M4 16a8 8 0 0 1 16 0H4z" />
                         <path d="M2 19h20" />
                       </svg>
                     </div>
-                    <h3 id="p-ev2-title" class="heading-font ev-col-title" data-text-id="ev2-title"></h3>
-                    <p id="p-ev2-time" class="ev-col-time" data-text-id="ev2-time"></p>
-                    <p id="p-ev2-place" class="ev-col-place" data-text-id="ev2-place"></p>
+                    <h3 id="p-ev2-title" class="heading-font ev-col-title" data-adj="ev2-title"></h3>
+                    <p id="p-ev2-time" class="ev-col-time" data-adj="ev2-time"></p>
+                    <p id="p-ev2-place" class="ev-col-place" data-adj="ev2-place"></p>
                   </div>
                 </div>
               </div>
 
-              <!-- SECTION 4: Venue Strip + WhatsApp Clickable Actions -->
-              <div class="card-section-block" data-section-id="sec-venue" style="gap:4px;">
+              <!-- SECTION 4: Venue Strip -->
+              <div class="card-section-block" data-section="sec-venue">
                 <div class="venue-strip">
-                  <p id="p-venue-kicker" class="venue-kicker" data-text-id="venue-kicker"></p>
-                  <p id="p-venue-name" class="heading-font venue-main" data-text-id="venue-name"></p>
-                  <p id="p-venue-addr" class="venue-sub" data-text-id="venue-addr"></p>
+                  <p id="p-venue-kicker" class="venue-kicker" data-adj="venue-kicker"></p>
+                  <p id="p-venue-name" class="heading-font venue-main" data-adj="venue-name"></p>
+                  <p id="p-venue-addr" class="venue-sub" data-adj="venue-addr"></p>
                 </div>
+              </div>
 
+              <!-- SECTION 5: Min-Janib Strip -->
+              <div class="card-section-block" data-section="sec-minjanib">
+                <div class="minjanib-strip">
+                  <div class="minjanib-kicker-row" data-adj="minjanib-title">
+                    <span class="minjanib-line"></span>
+                    <span class="diamond-dot"></span>
+                    <span id="p-minjanib-title"></span>
+                    <span class="arabic-font minjanib-ur-tag arabic-sacred-only" lang="ur">مِن جانب</span>
+                    <span class="diamond-dot"></span>
+                    <span class="minjanib-line"></span>
+                  </div>
+                  <p id="p-minjanib-names" class="minjanib-names" data-adj="minjanib-names"></p>
+                  <p id="p-minjanib-sub" class="minjanib-sub" data-adj="minjanib-sub"></p>
+                </div>
+              </div>
+
+              <!-- SECTION 6: WhatsApp PDF Clickable Action Buttons (WhatsApp Mode Only) -->
+              <div class="card-section-block wa-section-wrap" data-section="sec-wa">
                 <div class="wa-actions">
                   <a id="wa-link-map" href="#" target="_blank" rel="noopener noreferrer" class="wa-btn wa-btn-rose"></a>
                   <a id="wa-link-call" href="#" class="wa-btn wa-btn-gold"></a>
@@ -1799,28 +1889,28 @@
                 </div>
               </div>
 
-              <!-- SECTION 5: Bottom Velvet Rabta + Scannable QR Code Band -->
-              <div class="card-section-block" data-section-id="sec-rabta" style="gap:3px;">
+              <!-- SECTION 7: Bottom Velvet Rabta + Scannable QR Code Band -->
+              <div class="card-section-block" data-section="sec-rabta" style="gap:3px;">
                 <div class="p-gumbad-zigzag-strip" aria-hidden="true"></div>
                 <div class="rabta-qr-band">
                   <div>
-                    <p id="p-rabta-label" class="rabta-label" data-text-id="rabta-label"></p>
-                    <p id="p-rabta-host" class="rabta-host" data-text-id="rabta-host"></p>
-                    <p id="p-rabta-phone" class="rabta-phone" data-text-id="rabta-phone"></p>
-                    <p id="p-rabta-guzarish" class="rabta-guzarish" data-text-id="rabta-guzarish"></p>
+                    <p id="p-rabta-label" class="rabta-label" data-adj="rabta-label"></p>
+                    <p id="p-rabta-host" class="rabta-host" data-adj="rabta-host"></p>
+                    <p id="p-rabta-phone" class="rabta-phone" data-adj="rabta-phone"></p>
+                    <p id="p-rabta-guzarish" class="rabta-guzarish" data-adj="rabta-guzarish"></p>
                   </div>
 
                   <div class="qr-wrap">
                     <div id="qr-container" class="qr-box" aria-label="QR Code"></div>
-                    <p id="p-qr-cap" class="qr-cap" data-text-id="qr-cap"></p>
+                    <p id="p-qr-cap" class="qr-cap" data-adj="qr-cap"></p>
                   </div>
                 </div>
               </div>
 
-              <!-- SECTION 6: Sharai Adab Note & Raza Custom Craft Footer -->
-              <div class="card-section-block bottom-meta" data-section-id="sec-footer">
-                <p id="p-adab-note" class="adab-note arabic-sacred-only" data-text-id="adab-note"></p>
-                <div class="rcc-footer-line" data-text-id="footer-line">
+              <!-- SECTION 8: Sharai Adab Note & Raza Custom Craft Footer -->
+              <div class="card-section-block bottom-meta" data-section="sec-footer">
+                <p id="p-adab-note" class="adab-note arabic-sacred-only" data-adj="adab-note"></p>
+                <div class="rcc-footer-line" data-adj="footer-line">
                   <span id="p-rcc-label"></span>
                   <a id="p-rcc-link" href="https://razacustomcraft.in" target="_blank" rel="noopener noreferrer">Raza Custom Craft</a>
                   <span>•</span>
@@ -1837,7 +1927,7 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- 3. TAFSEEL & QR LINK EDITOR MODAL (RUKHSATI FIELDS REMOVED)           -->
+  <!-- 3. TAFSEEL & QR LINK EDITOR MODAL                                     -->
   <!-- ===================================================================== -->
   <div id="editor-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="t-modal-title">
     <div class="modal-sheet">
@@ -1851,7 +1941,7 @@
           <input id="in-hide-bride" type="checkbox" />
           <label for="in-hide-bride">
             <strong>Sharai Privacy (दुलहन का नाम पर्दे में रखें)</strong><br />
-            <span style="color:var(--text-muted);">ON hone par "BINTE IQBALAHMAD KHATRI / दुख़्तर-ए-नेक अख़्तर" print hoga.</span>
+            <span style="color:var(--text-muted);">ON hone par "Dukhtar-e-Nek Akhtar / दुख़्तर-ए-नेक अख़्तर" print hoga.</span>
           </label>
         </div>
 
@@ -1873,7 +1963,7 @@
           <div class="form-group"><label for="in-groom-father-hi">दूल्हे के वालिद (हिन्दी)</label><input id="in-groom-father-hi" type="text" /></div>
         </div>
 
-        <p class="form-section-title">Tareekh &amp; Taqreebat Timings</p>
+        <p class="form-section-title">Tareekh &amp; Taqreebat (Nikah-e-Masnoon &amp; Dawat-e-Ta'am)</p>
         <div class="form-grid">
           <div class="form-group"><label for="in-date-ro">Wedding Date (Roman)</label><input id="in-date-ro" type="text" /></div>
           <div class="form-group"><label for="in-date-hi">तारीख़ (हिन्दी)</label><input id="in-date-hi" type="text" /></div>
@@ -1883,9 +1973,11 @@
           <div class="form-group"><label for="in-nikah-place-hi">निकाह की जगह (हिन्दी)</label><input id="in-nikah-place-hi" type="text" /></div>
           <div class="form-group"><label for="in-dawat-time-ro">Dawat-e-Ta'am Time (Roman)</label><input id="in-dawat-time-ro" type="text" /></div>
           <div class="form-group"><label for="in-dawat-time-hi">दावत-ए-तआम वक़्त (हिन्दी)</label><input id="in-dawat-time-hi" type="text" /></div>
+          <div class="form-group"><label for="in-dawat-place-ro">Dawat-e-Ta'am Place (Roman)</label><input id="in-dawat-place-ro" type="text" /></div>
+          <div class="form-group"><label for="in-dawat-place-hi">दावत-ए-तआम की जगह (हिन्दी)</label><input id="in-dawat-place-hi" type="text" /></div>
         </div>
 
-        <p class="form-section-title">Maqam-e-Taqreeb &amp; Rabta</p>
+        <p class="form-section-title">Maqam-e-Taqreeb</p>
         <div class="form-grid">
           <div class="form-group"><label for="in-venue-name-ro">Venue Name (Roman)</label><input id="in-venue-name-ro" type="text" /></div>
           <div class="form-group"><label for="in-venue-name-hi">हॉल / लॉन का नाम (हिन्दी)</label><input id="in-venue-name-hi" type="text" /></div>
@@ -1893,6 +1985,20 @@
         <div class="form-group"><label for="in-venue-addr-ro">Full Address (Roman)</label><textarea id="in-venue-addr-ro" rows="2"></textarea></div>
         <div class="form-group"><label for="in-venue-addr-hi">पूरा पता (हिन्दी)</label><textarea id="in-venue-addr-hi" rows="2"></textarea></div>
         <div class="form-group"><label for="in-maps-url">Google Maps URL (WhatsApp PDF Map Button)</label><input id="in-maps-url" type="url" /></div>
+
+        <p class="form-section-title">Min-Janib (مِن جانب / मिन-जानिब)</p>
+        <div class="form-grid">
+          <div class="form-group"><label for="in-minjanib-title-ro">Heading (Roman)</label><input id="in-minjanib-title-ro" type="text" /></div>
+          <div class="form-group"><label for="in-minjanib-title-hi">हेडिंग (हिन्दी)</label><input id="in-minjanib-title-hi" type="text" /></div>
+        </div>
+        <div class="form-group"><label for="in-minjanib-names-ro">Min-Janib Names (Roman)</label><textarea id="in-minjanib-names-ro" rows="2"></textarea></div>
+        <div class="form-group"><label for="in-minjanib-names-hi">मिन-जानिब नाम (हिन्दी)</label><textarea id="in-minjanib-names-hi" rows="2"></textarea></div>
+        <div class="form-grid">
+          <div class="form-group"><label for="in-minjanib-sub-ro">Sub-Note (Roman — Optional)</label><input id="in-minjanib-sub-ro" type="text" placeholder="Blank chhod dein agar nahi chahiye" /></div>
+          <div class="form-group"><label for="in-minjanib-sub-hi">सब-नोट (हिन्दी — वैकल्पिक)</label><input id="in-minjanib-sub-hi" type="text" placeholder="खाली छोड़ दें अगर नहीं चाहिए" /></div>
+        </div>
+
+        <p class="form-section-title">Rabta (Contact)</p>
         <div class="form-grid">
           <div class="form-group"><label for="in-contact-name-ro">Contact Name (Roman)</label><input id="in-contact-name-ro" type="text" /></div>
           <div class="form-group"><label for="in-contact-name-hi">राब्ता नाम (हिन्दी)</label><input id="in-contact-name-hi" type="text" /></div>
@@ -1930,26 +2036,27 @@
 
         <div class="form-grid">
           <div class="form-group">
-            <label for="ct-style">Style Type</label>
+            <label for="ct-style">Style Preset</label>
             <select id="ct-style">
               <option value="normal">Normal Text</option>
-              <option value="subheading">Bold Sub-Heading</option>
-              <option value="heading">Royal Heading Font</option>
+              <option value="heading">Bold Heading</option>
+              <option value="script">Calligraphy / Script</option>
               <option value="arabic">Arabic / Urdu (RTL)</option>
-              <option value="pill">Highlighted Pill</option>
-              <option value="boxed">Bordered Box Note</option>
+              <option value="pill">Pill Badge</option>
+              <option value="boxed">Boxed Note</option>
             </select>
           </div>
 
           <div class="form-group" id="ct-slot-group">
-            <label for="ct-slot">Placement (Kahan Lagana Hai)</label>
+            <label for="ct-slot">Position (Kahan Lagana Hai)</label>
             <select id="ct-slot">
               <option value="top">Top (Sabse Upar)</option>
-              <option value="below-dua">Below Sacred / Dua</option>
-              <option value="after-couple">After Couple &amp; Date</option>
-              <option value="after-events" selected>After Taqreebat (Events)</option>
-              <option value="after-venue">After Venue</option>
-              <option value="above-footer">Above Footer</option>
+              <option value="sec-sacred">After Sacred / Dua</option>
+              <option value="sec-couple">After Couple &amp; Date</option>
+              <option value="sec-events" selected>After Taqreebat (Events)</option>
+              <option value="sec-venue">After Venue</option>
+              <option value="sec-minjanib">After Min-Janib</option>
+              <option value="sec-rabta">After Rabta &amp; QR</option>
               <option value="bottom">Bottom (Sabse Niche)</option>
             </select>
           </div>
@@ -1967,11 +2074,19 @@
               <option value="right">Right</option>
             </select>
           </div>
-        </div>
 
-        <div class="form-group" style="max-width:180px;">
-          <label for="ct-color">Text Color</label>
-          <input id="ct-color" type="color" value="#5c1631" style="height:34px;padding:2px;" />
+          <div class="form-group">
+            <label for="ct-color">Text Color</label>
+            <input id="ct-color" type="color" value="#5c1631" style="height:34px;padding:2px;" />
+          </div>
+
+          <div class="form-group">
+            <label for="ct-bg-use" style="display:flex;align-items:center;gap:6px;">
+              <input id="ct-bg-use" type="checkbox" style="width:auto;accent-color:var(--rose-velvet);" />
+              <span>Optional Background Color</span>
+            </label>
+            <input id="ct-bg-color" type="color" value="#fdebf1" style="height:34px;padding:2px;" />
+          </div>
         </div>
 
         <div class="modal-actions">
@@ -2133,14 +2248,15 @@
         </div>
       </details>
 
-      <!-- Group 6: Events & Venue (Purdah Color Controls Removed) -->
+      <!-- Group 6: Events, Venue & Min-Janib -->
       <details class="color-group">
-        <summary id="t-cg-events">6. Taqreebat &amp; Venue</summary>
+        <summary id="t-cg-events">6. Taqreebat, Venue &amp; Min-Janib</summary>
         <div class="color-group-list">
           <div class="color-row"><label for="clr-evBg">Event Box Background</label><span class="color-picker-wrap"><input id="clr-evBg" data-color="evBg" type="color" /><span class="color-hex" data-hex="evBg"></span></span></div>
           <div class="color-row"><label for="clr-evTitle">Event &amp; Venue Titles</label><span class="color-picker-wrap"><input id="clr-evTitle" data-color="evTitle" type="color" /><span class="color-hex" data-hex="evTitle"></span></span></div>
           <div class="color-row"><label for="clr-evAccent">Event Timings &amp; Top Line</label><span class="color-picker-wrap"><input id="clr-evAccent" data-color="evAccent" type="color" /><span class="color-hex" data-hex="evAccent"></span></span></div>
           <div class="color-row"><label for="clr-venueBg">Venue Box Background</label><span class="color-picker-wrap"><input id="clr-venueBg" data-color="venueBg" type="color" /><span class="color-hex" data-hex="venueBg"></span></span></div>
+          <div class="color-row"><label for="clr-minjanibBg">Min-Janib Box Background</label><span class="color-picker-wrap"><input id="clr-minjanibBg" data-color="minjanibBg" type="color" /><span class="color-hex" data-hex="minjanibBg"></span></span></div>
         </div>
       </details>
 
@@ -2175,11 +2291,11 @@
     (function () {
       'use strict';
 
-      var STORAGE_KEY = 'sharai_shadi_card_rcc_v2';
+      var STORAGE_KEY = 'sharai_shadi_card_rcc_v3';
       var QR_STORAGE_KEY = 'sharai_shadi_card_qr_url_v1';
       var COLOR_STORAGE_KEY = 'sharai_shadi_card_colors_v1';
       var STYLE_STORAGE_KEY = 'sharai_shadi_card_style_v1';
-      var LAYOUT_STORAGE_KEY = 'sharai_shadi_card_text_layout_v1';
+      var LAYOUT_STORAGE_KEY = 'sharai_shadi_card_text_layout_v2';
 
       var EN_FONTS = {
         cormorant: "'Cormorant Garamond', Georgia, serif",
@@ -2201,7 +2317,16 @@
 
       var DEFAULT_STYLE = { gumbadMode: 'crown', enFont: 'cormorant', arFont: 'amiri' };
 
-      var DEFAULT_SECTION_ORDER = ['sec-sacred', 'sec-couple', 'sec-events', 'sec-venue', 'sec-rabta', 'sec-footer'];
+      var DEFAULT_SECTION_ORDER = [
+        'sec-sacred',
+        'sec-couple',
+        'sec-events',
+        'sec-venue',
+        'sec-minjanib',
+        'sec-wa',
+        'sec-rabta',
+        'sec-footer'
+      ];
 
       var BUILTIN_TEXT_LABELS = [
         { id: 'gumbad-crown', label: 'Gumbad-e-Raza Emblem' },
@@ -2229,6 +2354,9 @@
         { id: 'venue-kicker', label: 'Maqam-e-Taqreeb Label' },
         { id: 'venue-name', label: 'Venue Name' },
         { id: 'venue-addr', label: 'Venue Full Address' },
+        { id: 'minjanib-title', label: 'Min-Janib Heading' },
+        { id: 'minjanib-names', label: 'Min-Janib Names' },
+        { id: 'minjanib-sub', label: 'Min-Janib Sub-Note' },
         { id: 'rabta-label', label: 'Rabta Heading' },
         { id: 'rabta-host', label: 'Rabta Host Name' },
         { id: 'rabta-phone', label: 'Rabta Phone Number' },
@@ -2257,11 +2385,20 @@
         nikahPlaceHi: 'मस्जिद-ए-नूर',
         dawatTimeRo: 'Dopahar 2:15 PM se',
         dawatTimeHi: 'दोपहर 2:15 बजे से',
+        dawatPlaceRo: 'Royal Blossom Banquet Lawn',
+        dawatPlaceHi: 'रॉयल ब्लॉसम बैंक्वेट लॉन',
         venueNameRo: 'Royal Blossom Banquet Lawn',
         venueNameHi: 'रॉयल ब्लॉसम बैंक्वेट लॉन',
         venueAddrRo: 'Royal Blossom Banquet Lawn, Bypass Road, Modasa, Gujarat',
         venueAddrHi: 'रॉयल ब्लॉसम बैंक्वेट लॉन, बायपास रोड, मोडासा, गुजरात',
         mapsUrl: 'https://maps.google.com/?q=Modasa,Gujarat',
+        showMinJanib: true,
+        minJanibTitleRo: 'Min-Janib',
+        minJanibTitleHi: 'मिन-जानिब',
+        minJanibNamesRo: 'Janab Muhammad Ahmad Sahab, Haji Abdul Karim Sahab wa Jumla Ahl-e-Khana wa Rishtedaran',
+        minJanibNamesHi: 'जनाब मुहम्मद अहमद साहब, हाजी अब्दुल करीम साहब व जुमला अहल-ए-ख़ाना व रिश्तेदारान',
+        minJanibSubRo: 'Muntazir-e-Maqdam: Tamam Aziz-o-Aqarib',
+        minJanibSubHi: 'मुंतज़िर-ए-मक़दम: तमाम अज़ीज़-ओ-अक़ारिब',
         contactNameRo: 'Janab Muhammad Ahmad Sahab',
         contactNameHi: 'जनाब मुहम्मद अहमद साहब',
         familyCall: '+91 98765 43210',
@@ -2278,7 +2415,7 @@
         duaBg: '#f6c9d9', textSub: '#6f4252',
         kicker: '#a63a62', coupleBg: '#fdebf1', coupleName: '#5c1631',
         hamrahBg: '#5c1631', hamrahText: '#f0d7a7', dateBg: '#d7ab66', dateText: '#5c1631',
-        evBg: '#fffdfe', evTitle: '#5c1631', evAccent: '#a63a62', venueBg: '#fdebf1',
+        evBg: '#fffdfe', evTitle: '#5c1631', evAccent: '#a63a62', venueBg: '#fdebf1', minjanibBg: '#fff9fb',
         bandBg: '#5c1631', bandBorder: '#c69653', bandGold: '#f0d7a7', bandText: '#ffffff',
         qrFg: '#5c1631', qrBg: '#fffdfe', footerText: '#5c1631'
       };
@@ -2293,7 +2430,7 @@
           duaBg: '#e5dfe8', textSub: '#6e6370',
           kicker: '#5c525d', coupleBg: '#efebf1', coupleName: '#4a404b',
           hamrahBg: '#5c525d', hamrahText: '#f3eff5', dateBg: '#bab0bf', dateText: '#3e363f',
-          evBg: '#fdfcfe', evTitle: '#5c525d', evAccent: '#7d6f82', venueBg: '#efebf1',
+          evBg: '#fdfcfe', evTitle: '#5c525d', evAccent: '#7d6f82', venueBg: '#efebf1', minjanibBg: '#f7f4f9',
           bandBg: '#5c525d', bandBorder: '#bab0bf', bandGold: '#dfd8e3', bandText: '#ffffff',
           qrFg: '#5c525d', qrBg: '#ffffff', footerText: '#5c525d'
         },
@@ -2307,7 +2444,7 @@
           duaBg: '#d5ece0', textSub: '#35574b',
           kicker: '#196650', coupleBg: '#e7f4ec', coupleName: '#0d4a3a',
           hamrahBg: '#0d4a3a', hamrahText: '#f2dba8', dateBg: '#d4a659', dateText: '#0d4a3a',
-          evBg: '#ffffff', evTitle: '#0d4a3a', evAccent: '#1f7058', venueBg: '#e7f4ec',
+          evBg: '#ffffff', evTitle: '#0d4a3a', evAccent: '#1f7058', venueBg: '#e7f4ec', minjanibBg: '#f4faf6',
           bandBg: '#0d4a3a', bandBorder: '#d4a659', bandGold: '#f2dba8', bandText: '#ffffff',
           qrFg: '#0d4a3a', qrBg: '#ffffff', footerText: '#0d4a3a'
         },
@@ -2320,7 +2457,7 @@
           duaBg: '#f2d3d5', textSub: '#5e353b',
           kicker: '#9e2a3b', coupleBg: '#faeae8', coupleName: '#6b1122',
           hamrahBg: '#6b1122', hamrahText: '#f5dc9f', dateBg: '#d4a14f', dateText: '#5c0c1c',
-          evBg: '#fffdfb', evTitle: '#6b1122', evAccent: '#9e2a3b', venueBg: '#faeae8',
+          evBg: '#fffdfb', evTitle: '#6b1122', evAccent: '#9e2a3b', venueBg: '#faeae8', minjanibBg: '#fff7f5',
           bandBg: '#6b1122', bandBorder: '#d4a14f', bandGold: '#f5dc9f', bandText: '#ffffff',
           qrFg: '#6b1122', qrBg: '#fffdfb', footerText: '#6b1122'
         },
@@ -2333,7 +2470,7 @@
           duaBg: '#f0e2c2', textSub: '#66513a',
           kicker: '#996d27', coupleBg: '#f7eedb', coupleName: '#4a3520',
           hamrahBg: '#4a3520', hamrahText: '#f5dfb0', dateBg: '#d6a95c', dateText: '#422e1a',
-          evBg: '#fffef9', evTitle: '#4a3520', evAccent: '#996d27', venueBg: '#f7eedb',
+          evBg: '#fffef9', evTitle: '#4a3520', evAccent: '#996d27', venueBg: '#f7eedb', minjanibBg: '#fdf9ef',
           bandBg: '#4a3520', bandBorder: '#d6a95c', bandGold: '#f5dfb0', bandText: '#ffffff',
           qrFg: '#4a3520', qrBg: '#fffef9', footerText: '#4a3520'
         },
@@ -2346,7 +2483,7 @@
           duaBg: '#e8d4f5', textSub: '#5b436e',
           kicker: '#8a3fa6', coupleBg: '#f1e5fa', coupleName: '#421c5c',
           hamrahBg: '#421c5c', hamrahText: '#f0dab0', dateBg: '#d4a762', dateText: '#3b1654',
-          evBg: '#fdfbff', evTitle: '#421c5c', evAccent: '#8a3fa6', venueBg: '#f1e5fa',
+          evBg: '#fdfbff', evTitle: '#421c5c', evAccent: '#8a3fa6', venueBg: '#f1e5fa', minjanibBg: '#faf5fe',
           bandBg: '#421c5c', bandBorder: '#d4a762', bandGold: '#f0dab0', bandText: '#ffffff',
           qrFg: '#421c5c', qrBg: '#fdfbff', footerText: '#421c5c'
         },
@@ -2359,7 +2496,7 @@
           duaBg: '#d7e4f5', textSub: '#3d5170',
           kicker: '#274c82', coupleBg: '#e8f0fa', coupleName: '#14284b',
           hamrahBg: '#14284b', hamrahText: '#f2dba8', dateBg: '#d4a659', dateText: '#14284b',
-          evBg: '#ffffff', evTitle: '#14284b', evAccent: '#274c82', venueBg: '#e8f0fa',
+          evBg: '#ffffff', evTitle: '#14284b', evAccent: '#274c82', venueBg: '#e8f0fa', minjanibBg: '#f4f8fd',
           bandBg: '#14284b', bandBorder: '#d4a659', bandGold: '#f2dba8', bandText: '#ffffff',
           qrFg: '#14284b', qrBg: '#ffffff', footerText: '#14284b'
         }
@@ -2372,13 +2509,13 @@
           modePrint: 'Print Card (1 Page + QR)',
           modeWa: 'WhatsApp PDF (1 Page)',
           btnEdit: 'Tafseel & QR Edit',
-          btnTextMove: 'Text Size / Move',
           btnAddText: '+ Naya Text',
           btnColors: 'Rang, Font & Gumbad',
           btnPdf: '1-Page PDF Save / Print',
           lblSize: 'Print Size:',
           lblGuides: '5mm Safe Margin Guide',
           lblArabic: 'Arabic Kalmaat (Adab Option)',
+          lblMinJanib: 'Min-Janib Dikhayein',
           colorTitle: 'Rang, Font & Gumbad Studio',
           colorSub: 'Live Preview • PDF mein bilkul yahi style aayega',
           cgFonts: '0. Gumbad-e-Raza & Fonts (Eng / Arabic)',
@@ -2388,7 +2525,7 @@
           cgFlowers: '3. Gulab Flowers & Leaves',
           cgSacred: '4. Nikah Seal, Bismillah & Dua',
           cgCouple: '5. Couple Names & Date Ribbon',
-          cgEvents: '6. Taqreebat & Venue',
+          cgEvents: '6. Taqreebat, Venue & Min-Janib',
           cgBand: '7. Rabta Band, QR Code & Footer',
           btnResetColors: 'Default Rang Bahal',
           bismillahTr: 'Shuru Allah ke naam se jo bada Meherban aur Nihayat Rehem wala hai',
@@ -2397,14 +2534,14 @@
           inviteLead: function (host) {
             return 'Dawat-Nama Ba-Janib: ' + host + ' — Aap ahl-o-ayal ke hamrah hamari sahibzadi ke Nikah-e-Masnoon mein ba-izzat mad\'oo hain.';
           },
-          privateBride: 'BINTE IQBALAHMAD KHATRI',
+          privateBride: 'Dukhtar-e-Nek Akhtar',
           brideRole: 'Dawat-Nama Ba-Janib (Ladki Wale)',
           brideParent: function (host) { return 'Bint-e ' + host; },
           hamrah: 'Hamrah',
           groomRole: 'Noshah-e-Masarrat',
           groomParent: function (father) { return 'Ibn-e-' + father; },
           ev1Title: 'Nikah-e-Masnoon',
-          ev2Title: 'Dawat-e-Ta\'am',
+          ev2Title: "Dawat-e-Ta'am",
           venueKicker: 'Maqam-e-Taqreeb',
           waMap: 'Google Map',
           waCall: 'Call Karein',
@@ -2432,13 +2569,13 @@
           modePrint: 'प्रिंट कार्ड (1 पेज + QR)',
           modeWa: 'व्हाट्सऐप PDF (1 पेज)',
           btnEdit: 'तफ़सील व QR एडिट',
-          btnTextMove: 'टेक्स्ट साइज़ / मूव',
           btnAddText: '+ नया टेक्स्ट',
           btnColors: 'रंग, फ़ॉन्ट व गुंबद',
           btnPdf: '1-पेज PDF सेव / प्रिंट',
           lblSize: 'प्रिंट साइज़:',
           lblGuides: '5mm सेफ़ मार्जिन गाइड',
           lblArabic: 'अरबी कलमात (अदब ऑप्शन)',
+          lblMinJanib: 'मिन-जानिब दिखाएँ',
           colorTitle: 'रंग, फ़ॉन्ट व गुंबद स्टूडियो',
           colorSub: 'लाइव प्रीव्यू • PDF में बिल्कुल यही स्टाइल आएगा',
           cgFonts: '0. गुंबद-ए-रज़ा व फ़ॉन्ट्स (Eng / Arabic)',
@@ -2448,7 +2585,7 @@
           cgFlowers: '3. गुलाब के फूल और पत्तियाँ',
           cgSacred: '4. निकाह मोहर, बिस्मिल्लाह व दुआ',
           cgCouple: '5. दुलहन-दूल्हा व तारीख़ रिबन',
-          cgEvents: '6. तक़रीबात और मक़ाम',
+          cgEvents: '6. तक़रीबात, मक़ाम व मिन-जानिब',
           cgBand: '7. राब्ता बैंड, QR कोड व फ़ुटर',
           btnResetColors: 'डिफ़ॉल्ट रंग बहाल',
           bismillahTr: 'शुरू अल्लाह के नाम से जो बड़ा मेहरबान और निहायत रहम वाला है',
@@ -2497,7 +2634,7 @@
       var colorData = loadColors();
       var styleData = loadStyle();
       var layoutState = loadLayoutState();
-      var selectedTextId = 'bride-name';
+      var selectedAdjId = 'bride-name';
       var editingCustomId = null;
       var toastTimer = null;
 
@@ -2580,7 +2717,6 @@
             }
           }
         } catch (err) {}
-        // Ensure all built-in sections exist in sectionOrder
         for (var i = 0; i < DEFAULT_SECTION_ORDER.length; i++) {
           if (def.sectionOrder.indexOf(DEFAULT_SECTION_ORDER[i]) === -1) {
             def.sectionOrder.push(DEFAULT_SECTION_ORDER[i]);
@@ -2726,6 +2862,7 @@
         root.setProperty('--c-ev-accent', c.evAccent);
         root.setProperty('--c-ev-icon-bg', shadeHex(c.coupleBg, 25));
         root.setProperty('--c-venue-bg', c.venueBg);
+        root.setProperty('--c-minjanib-bg', c.minjanibBg);
 
         root.setProperty('--c-band-bg', c.bandBg);
         root.setProperty('--c-band-border', c.bandBorder);
@@ -2789,46 +2926,51 @@
         var stack = byId('frame-content-stack');
         if (!stack) return;
 
-        // Remove existing custom nodes before re-rendering
         var oldNodes = stack.querySelectorAll('[data-custom-block="true"]');
         for (var i = 0; i < oldNodes.length; i++) {
           oldNodes[i].parentNode.removeChild(oldNodes[i]);
         }
 
-        // Create and append each custom text block
         for (var j = 0; j < layoutState.customTexts.length; j++) {
           var ct = layoutState.customTexts[j];
           var wrap = document.createElement('div');
           wrap.className = 'card-section-block custom-text-block';
-          wrap.setAttribute('data-section-id', ct.id);
+          wrap.setAttribute('data-section', ct.id);
           wrap.setAttribute('data-custom-block', 'true');
 
           var el = document.createElement('div');
           el.className = 'custom-text-el ct-style-' + (ct.style || 'normal');
-          el.setAttribute('data-text-id', ct.id);
+          el.setAttribute('data-adj', ct.id);
           el.setAttribute('data-base-px', String(ct.fontSize || 11));
           el.textContent = ct.text || '';
           el.style.textAlign = ct.align || 'center';
           el.style.color = ct.color || '#5c1631';
           el.style.fontSize = (ct.fontSize || 11) + 'px';
 
+          if (ct.useBg && ct.bgColor) {
+            el.style.backgroundColor = ct.bgColor;
+          } else if (ct.style === 'pill') {
+            el.style.backgroundColor = 'var(--c-hamrah-bg)';
+          } else if (ct.style === 'boxed') {
+            el.style.backgroundColor = 'var(--c-couple-bg)';
+          }
+
           wrap.appendChild(el);
           stack.appendChild(wrap);
         }
 
-        // Apply saved sectionOrder
         for (var k = 0; k < layoutState.sectionOrder.length; k++) {
           var secId = layoutState.sectionOrder[k];
-          var secEl = stack.querySelector('[data-section-id="' + secId + '"]');
+          var secEl = stack.querySelector('[data-section="' + secId + '"]');
           if (secEl) stack.appendChild(secEl);
         }
       }
 
       function applyAllTextMods() {
-        var nodes = document.querySelectorAll('[data-text-id]');
+        var nodes = document.querySelectorAll('[data-adj]');
         for (var i = 0; i < nodes.length; i++) {
           var el = nodes[i];
-          var id = el.getAttribute('data-text-id');
+          var id = el.getAttribute('data-adj');
           var mod = layoutState.textMods[id] || { fontScale: 100, offsetY: 0, hidden: false };
 
           el.classList.toggle('is-text-hidden', Boolean(mod.hidden));
@@ -2875,20 +3017,19 @@
           sel.appendChild(cOpt);
         }
 
-        // Ensure selectedTextId exists
         var exists = false;
         for (var k = 0; k < sel.options.length; k++) {
-          if (sel.options[k].value === selectedTextId) { exists = true; break; }
+          if (sel.options[k].value === selectedAdjId) { exists = true; break; }
         }
-        if (!exists) selectedTextId = 'bride-name';
-        sel.value = selectedTextId;
+        if (!exists) selectedAdjId = 'bride-name';
+        sel.value = selectedAdjId;
       }
 
-      function selectTextElement(id) {
-        selectedTextId = id;
-        var all = document.querySelectorAll('[data-text-id]');
+      function selectAdjElement(id) {
+        selectedAdjId = id;
+        var all = document.querySelectorAll('[data-adj]');
         for (var i = 0; i < all.length; i++) {
-          all[i].classList.toggle('is-selected', all[i].getAttribute('data-text-id') === id);
+          all[i].classList.toggle('is-selected', all[i].getAttribute('data-adj') === id);
         }
 
         var sel = byId('ta-element-select');
@@ -2911,11 +3052,11 @@
       }
 
       function moveSelectedSection(delta) {
-        var el = document.querySelector('[data-text-id="' + selectedTextId + '"]');
+        var el = document.querySelector('[data-adj="' + selectedAdjId + '"]');
         if (!el) return;
-        var sec = el.closest('[data-section-id]');
+        var sec = el.closest('[data-section]');
         if (!sec) return;
-        var secId = sec.getAttribute('data-section-id');
+        var secId = sec.getAttribute('data-section');
         var idx = layoutState.sectionOrder.indexOf(secId);
         if (idx === -1) return;
         var target = idx + delta;
@@ -2926,7 +3067,7 @@
         saveLayoutState();
         renderCustomTextsInDOM();
         applyAllTextMods();
-        selectTextElement(selectedTextId);
+        selectAdjElement(selectedAdjId);
       }
 
       function renderCustomTextsModalList() {
@@ -2983,11 +3124,13 @@
         byId('ct-slot-group').style.display = 'flex';
         setVal('ct-content', '');
         setVal('ct-style', 'normal');
-        setVal('ct-slot', 'after-events');
+        setVal('ct-slot', 'sec-events');
         setVal('ct-size', '11');
         setText('ct-size-lbl', '11px');
         setVal('ct-align', 'center');
         setVal('ct-color', colorData.coupleName || '#5c1631');
+        byId('ct-bg-use').checked = false;
+        setVal('ct-bg-color', colorData.coupleBg || '#fdebf1');
       }
 
       function openEditCustomText(id) {
@@ -3007,6 +3150,8 @@
         setText('ct-size-lbl', (ct.fontSize || 11) + 'px');
         setVal('ct-align', ct.align || 'center');
         setVal('ct-color', ct.color || '#5c1631');
+        byId('ct-bg-use').checked = Boolean(ct.useBg);
+        setVal('ct-bg-color', ct.bgColor || '#fdebf1');
         renderCustomTextsModalList();
         byId('custom-text-modal').classList.add('open');
       }
@@ -3016,38 +3161,25 @@
         layoutState.sectionOrder = layoutState.sectionOrder.filter(function (s) { return s !== id; });
         delete layoutState.textMods[id];
         if (editingCustomId === id) resetCustomModalForm();
-        if (selectedTextId === id) selectedTextId = 'bride-name';
+        if (selectedAdjId === id) selectedAdjId = 'bride-name';
         saveLayoutState();
         renderCustomTextsInDOM();
         applyAllTextMods();
         populateElementSelect();
-        selectTextElement(selectedTextId);
+        selectAdjElement(selectedAdjId);
         renderCustomTextsModalList();
         showToast(UI[currentLang].toastCustomDeleted);
       }
 
       function insertSectionAtSlot(newId, slot) {
         var order = layoutState.sectionOrder;
-        var idxOf = function (s) { return order.indexOf(s); };
         if (slot === 'top') {
           order.unshift(newId);
-        } else if (slot === 'below-dua') {
-          var i1 = idxOf('sec-sacred');
-          order.splice(i1 !== -1 ? i1 + 1 : 0, 0, newId);
-        } else if (slot === 'after-couple') {
-          var i2 = idxOf('sec-couple');
-          order.splice(i2 !== -1 ? i2 + 1 : order.length, 0, newId);
-        } else if (slot === 'after-events') {
-          var i3 = idxOf('sec-events');
-          order.splice(i3 !== -1 ? i3 + 1 : order.length, 0, newId);
-        } else if (slot === 'after-venue') {
-          var i4 = idxOf('sec-venue');
-          order.splice(i4 !== -1 ? i4 + 1 : order.length, 0, newId);
-        } else if (slot === 'above-footer') {
-          var i5 = idxOf('sec-footer');
-          order.splice(i5 !== -1 ? i5 : order.length, 0, newId);
-        } else {
+        } else if (slot === 'bottom') {
           order.push(newId);
+        } else {
+          var idx = order.indexOf(slot);
+          order.splice(idx !== -1 ? idx + 1 : order.length, 0, newId);
         }
       }
 
@@ -3121,7 +3253,7 @@
         var neededH = stack.scrollHeight;
 
         if (availH > 0 && neededH > availH + 1) {
-          var scale = Math.max(0.72, (availH - 1) / neededH);
+          var scale = Math.max(0.7, (availH - 1) / neededH);
           stack.style.transform = 'scale(' + scale.toFixed(4) + ')';
         }
       }
@@ -3136,6 +3268,10 @@
         document.body.classList.toggle('size-6x6', currentSize === '6x6');
         document.body.classList.toggle('hide-arabic', !showArabic);
         document.body.classList.toggle('show-guides', showGuides);
+        document.body.classList.toggle('hide-minjanib', cardData.showMinJanib === false);
+
+        var mjToggle = byId('toggle-minjanib');
+        if (mjToggle) mjToggle.checked = cardData.showMinJanib !== false;
 
         var langBtns = document.querySelectorAll('[data-lang]');
         for (var i = 0; i < langBtns.length; i++) langBtns[i].classList.toggle('active', langBtns[i].getAttribute('data-lang') === currentLang);
@@ -3164,6 +3300,7 @@
         var nikahTime = isHi ? cardData.nikahTimeHi : cardData.nikahTimeRo;
         var nikahPlace = isHi ? cardData.nikahPlaceHi : cardData.nikahPlaceRo;
         var dawatTime = isHi ? cardData.dawatTimeHi : cardData.dawatTimeRo;
+        var dawatPlace = isHi ? cardData.dawatPlaceHi : cardData.dawatPlaceRo;
         var venueName = isHi ? cardData.venueNameHi : cardData.venueNameRo;
         var venueAddr = isHi ? cardData.venueAddrHi : cardData.venueAddrRo;
         var contactName = isHi ? cardData.contactNameHi : cardData.contactNameRo;
@@ -3173,13 +3310,13 @@
         setText('t-mode-print', t.modePrint);
         setText('t-mode-wa', t.modeWa);
         setText('t-btn-edit', t.btnEdit);
-        setText('t-btn-text-move', t.btnTextMove);
         setText('t-btn-add-text', t.btnAddText);
         setText('t-btn-colors', t.btnColors);
         setText('t-btn-pdf', t.btnPdf);
         setText('t-lbl-size', t.lblSize);
         setText('t-lbl-guides', t.lblGuides);
         setText('t-lbl-arabic', t.lblArabic);
+        setText('t-lbl-minjanib', t.lblMinJanib);
         setText('t-color-title', t.colorTitle);
         setText('t-color-sub', t.colorSub);
         setText('t-cg-fonts', t.cgFonts);
@@ -3207,17 +3344,32 @@
         setText('p-groom-parent', t.groomParent(groomFather));
         setText('p-main-date', dateTxt);
 
+        // Both Events: Box 1 (Nikah-e-Masnoon) + Box 2 (Dawat-e-Ta'am)
         setText('p-ev1-title', t.ev1Title);
         setText('p-ev1-time', nikahTime);
         setText('p-ev1-place', nikahPlace);
         setText('p-ev2-title', t.ev2Title);
         setText('p-ev2-time', dawatTime);
-        setText('p-ev2-place', venueName);
+        setText('p-ev2-place', dawatPlace || venueName);
 
+        // Venue
         setText('p-venue-kicker', t.venueKicker);
         setText('p-venue-name', venueName);
         setText('p-venue-addr', venueAddr);
 
+        // Min-Janib
+        var mjTitle = isHi ? cardData.minJanibTitleHi : cardData.minJanibTitleRo;
+        var mjNames = isHi ? cardData.minJanibNamesHi : cardData.minJanibNamesRo;
+        var mjSub = isHi ? cardData.minJanibSubHi : cardData.minJanibSubRo;
+        setText('p-minjanib-title', mjTitle);
+        setText('p-minjanib-names', mjNames);
+        var mjSubEl = byId('p-minjanib-sub');
+        if (mjSubEl) {
+          mjSubEl.textContent = mjSub || '';
+          mjSubEl.style.display = (mjSub && mjSub.trim()) ? '' : 'none';
+        }
+
+        // WhatsApp PDF Clickable Buttons
         var mapBtn = byId('wa-link-map');
         var callBtn = byId('wa-link-call');
         var msgBtn = byId('wa-link-msg');
@@ -3238,12 +3390,14 @@
           msgBtn.href = 'https://wa.me/' + famWa + '?text=' + encodeURIComponent(waGreeting);
         }
 
+        // Bottom Rabta Band + QR
         setText('p-rabta-label', t.rabtaLabel);
         setText('p-rabta-host', host);
         setText('p-rabta-phone', contactName + ' • ' + cardData.familyCall);
         setText('p-rabta-guzarish', t.guzarish);
         setText('p-qr-cap', t.qrCap);
 
+        // Footer
         setText('p-adab-note', t.adabNote);
         setText('p-rcc-label', t.rccLabel);
         setText('p-rcc-link', t.rccBrand);
@@ -3287,11 +3441,19 @@
         setVal('in-nikah-place-hi', cardData.nikahPlaceHi);
         setVal('in-dawat-time-ro', cardData.dawatTimeRo);
         setVal('in-dawat-time-hi', cardData.dawatTimeHi);
+        setVal('in-dawat-place-ro', cardData.dawatPlaceRo);
+        setVal('in-dawat-place-hi', cardData.dawatPlaceHi);
         setVal('in-venue-name-ro', cardData.venueNameRo);
         setVal('in-venue-name-hi', cardData.venueNameHi);
         setVal('in-venue-addr-ro', cardData.venueAddrRo);
         setVal('in-venue-addr-hi', cardData.venueAddrHi);
         setVal('in-maps-url', cardData.mapsUrl);
+        setVal('in-minjanib-title-ro', cardData.minJanibTitleRo);
+        setVal('in-minjanib-title-hi', cardData.minJanibTitleHi);
+        setVal('in-minjanib-names-ro', cardData.minJanibNamesRo);
+        setVal('in-minjanib-names-hi', cardData.minJanibNamesHi);
+        setVal('in-minjanib-sub-ro', cardData.minJanibSubRo);
+        setVal('in-minjanib-sub-hi', cardData.minJanibSubHi);
         setVal('in-contact-name-ro', cardData.contactNameRo);
         setVal('in-contact-name-hi', cardData.contactNameHi);
         setVal('in-family-call', cardData.familyCall);
@@ -3302,6 +3464,8 @@
       function readForm() {
         var hideEl = byId('in-hide-bride');
         var rccWaEl = byId('in-rcc-wa');
+        var mjSubRoEl = byId('in-minjanib-sub-ro');
+        var mjSubHiEl = byId('in-minjanib-sub-hi');
         return {
           hideBrideName: hideEl ? hideEl.checked : true,
           qrUrl: getVal('in-qr-url', DEFAULT_DATA.qrUrl),
@@ -3321,11 +3485,20 @@
           nikahPlaceHi: getVal('in-nikah-place-hi', DEFAULT_DATA.nikahPlaceHi),
           dawatTimeRo: getVal('in-dawat-time-ro', DEFAULT_DATA.dawatTimeRo),
           dawatTimeHi: getVal('in-dawat-time-hi', DEFAULT_DATA.dawatTimeHi),
+          dawatPlaceRo: getVal('in-dawat-place-ro', DEFAULT_DATA.dawatPlaceRo),
+          dawatPlaceHi: getVal('in-dawat-place-hi', DEFAULT_DATA.dawatPlaceHi),
           venueNameRo: getVal('in-venue-name-ro', DEFAULT_DATA.venueNameRo),
           venueNameHi: getVal('in-venue-name-hi', DEFAULT_DATA.venueNameHi),
           venueAddrRo: getVal('in-venue-addr-ro', DEFAULT_DATA.venueAddrRo),
           venueAddrHi: getVal('in-venue-addr-hi', DEFAULT_DATA.venueAddrHi),
           mapsUrl: getVal('in-maps-url', DEFAULT_DATA.mapsUrl),
+          showMinJanib: cardData.showMinJanib !== false,
+          minJanibTitleRo: getVal('in-minjanib-title-ro', DEFAULT_DATA.minJanibTitleRo),
+          minJanibTitleHi: getVal('in-minjanib-title-hi', DEFAULT_DATA.minJanibTitleHi),
+          minJanibNamesRo: getVal('in-minjanib-names-ro', DEFAULT_DATA.minJanibNamesRo),
+          minJanibNamesHi: getVal('in-minjanib-names-hi', DEFAULT_DATA.minJanibNamesHi),
+          minJanibSubRo: mjSubRoEl ? (mjSubRoEl.value || '').trim() : '',
+          minJanibSubHi: mjSubHiEl ? (mjSubHiEl.value || '').trim() : '',
           contactNameRo: getVal('in-contact-name-ro', DEFAULT_DATA.contactNameRo),
           contactNameHi: getVal('in-contact-name-hi', DEFAULT_DATA.contactNameHi),
           familyCall: getVal('in-family-call', DEFAULT_DATA.familyCall),
@@ -3339,41 +3512,25 @@
       /* =================================================================== */
       function init() {
         try {
-          // Click directly on any text element on the card to select it
+          // Click directly on any element with data-adj on the card to select it
           var cardSheet = byId('card-sheet');
           if (cardSheet) {
             cardSheet.addEventListener('click', function (e) {
-              var target = e.target.closest('[data-text-id]');
+              var target = e.target.closest('[data-adj]');
               if (!target) return;
               if (target.tagName === 'A' || e.target.tagName === 'A') e.preventDefault();
-              var bar = byId('text-adjuster-bar');
-              if (bar && bar.classList.contains('is-collapsed')) {
-                bar.classList.remove('is-collapsed');
-                byId('toggle-text-bar-btn').classList.add('active');
-              }
-              selectTextElement(target.getAttribute('data-text-id'));
-            });
-          }
-
-          // Toggle Text Adjuster Bar
-          var toggleBarBtn = byId('toggle-text-bar-btn');
-          if (toggleBarBtn) {
-            toggleBarBtn.addEventListener('click', function () {
-              var bar = byId('text-adjuster-bar');
-              if (!bar) return;
-              var collapsed = bar.classList.toggle('is-collapsed');
-              toggleBarBtn.classList.toggle('active', !collapsed);
+              selectAdjElement(target.getAttribute('data-adj'));
             });
           }
 
           // Text Adjuster Controls
           byId('ta-element-select').addEventListener('change', function () {
-            selectTextElement(this.value);
+            selectAdjElement(this.value);
           });
 
           function updateSelectedSize(val) {
             var clamped = Math.max(55, Math.min(200, val));
-            var mod = getTextMod(selectedTextId);
+            var mod = getTextMod(selectedAdjId);
             mod.fontScale = clamped;
             saveLayoutState();
             applyAllTextMods();
@@ -3383,7 +3540,7 @@
 
           function updateSelectedPos(val) {
             var clamped = Math.max(-40, Math.min(40, val));
-            var mod = getTextMod(selectedTextId);
+            var mod = getTextMod(selectedAdjId);
             mod.offsetY = clamped;
             saveLayoutState();
             applyAllTextMods();
@@ -3391,33 +3548,33 @@
             setText('ta-pos-val', clamped + 'px');
           }
 
-          byId('ta-size-dec').addEventListener('click', function () { updateSelectedSize(getTextMod(selectedTextId).fontScale - 5); });
-          byId('ta-size-inc').addEventListener('click', function () { updateSelectedSize(getTextMod(selectedTextId).fontScale + 5); });
+          byId('ta-size-dec').addEventListener('click', function () { updateSelectedSize(getTextMod(selectedAdjId).fontScale - 5); });
+          byId('ta-size-inc').addEventListener('click', function () { updateSelectedSize(getTextMod(selectedAdjId).fontScale + 5); });
           byId('ta-size-slider').addEventListener('input', function () { updateSelectedSize(parseInt(this.value, 10) || 100); });
 
-          byId('ta-pos-up').addEventListener('click', function () { updateSelectedPos(getTextMod(selectedTextId).offsetY - 2); });
-          byId('ta-pos-down').addEventListener('click', function () { updateSelectedPos(getTextMod(selectedTextId).offsetY + 2); });
+          byId('ta-pos-up').addEventListener('click', function () { updateSelectedPos(getTextMod(selectedAdjId).offsetY - 2); });
+          byId('ta-pos-down').addEventListener('click', function () { updateSelectedPos(getTextMod(selectedAdjId).offsetY + 2); });
           byId('ta-pos-slider').addEventListener('input', function () { updateSelectedPos(parseInt(this.value, 10) || 0); });
 
           byId('ta-sec-up').addEventListener('click', function () { moveSelectedSection(-1); });
           byId('ta-sec-down').addEventListener('click', function () { moveSelectedSection(1); });
 
           byId('ta-toggle-hide').addEventListener('click', function () {
-            var mod = getTextMod(selectedTextId);
+            var mod = getTextMod(selectedAdjId);
             mod.hidden = !mod.hidden;
             saveLayoutState();
             applyAllTextMods();
-            selectTextElement(selectedTextId);
+            selectAdjElement(selectedAdjId);
           });
 
-          byId('ta-edit-custom').addEventListener('click', function () { openEditCustomText(selectedTextId); });
-          byId('ta-del-custom').addEventListener('click', function () { deleteCustomText(selectedTextId); });
+          byId('ta-edit-custom').addEventListener('click', function () { openEditCustomText(selectedAdjId); });
+          byId('ta-del-custom').addEventListener('click', function () { deleteCustomText(selectedAdjId); });
 
           byId('ta-reset-one').addEventListener('click', function () {
-            layoutState.textMods[selectedTextId] = { fontScale: 100, offsetY: 0, hidden: false };
+            layoutState.textMods[selectedAdjId] = { fontScale: 100, offsetY: 0, hidden: false };
             saveLayoutState();
             applyAllTextMods();
-            selectTextElement(selectedTextId);
+            selectAdjElement(selectedAdjId);
           });
 
           byId('ta-reset-all').addEventListener('click', function () {
@@ -3429,7 +3586,7 @@
             saveLayoutState();
             renderCustomTextsInDOM();
             applyAllTextMods();
-            selectTextElement(selectedTextId);
+            selectAdjElement(selectedAdjId);
             showToast(UI[currentLang].toastLayoutReset);
           });
 
@@ -3453,6 +3610,8 @@
             var fontSize = parseInt(byId('ct-size').value, 10) || 11;
             var align = byId('ct-align').value;
             var color = byId('ct-color').value;
+            var useBg = byId('ct-bg-use').checked;
+            var bgColor = byId('ct-bg-color').value;
 
             if (editingCustomId) {
               for (var i = 0; i < layoutState.customTexts.length; i++) {
@@ -3462,10 +3621,12 @@
                   layoutState.customTexts[i].fontSize = fontSize;
                   layoutState.customTexts[i].align = align;
                   layoutState.customTexts[i].color = color;
+                  layoutState.customTexts[i].useBg = useBg;
+                  layoutState.customTexts[i].bgColor = bgColor;
                   break;
                 }
               }
-              selectedTextId = editingCustomId;
+              selectedAdjId = editingCustomId;
               showToast(UI[currentLang].toastCustomUpdated);
             } else {
               var newId = 'custom_' + Date.now();
@@ -3475,10 +3636,12 @@
                 style: styleType,
                 fontSize: fontSize,
                 align: align,
-                color: color
+                color: color,
+                useBg: useBg,
+                bgColor: bgColor
               });
               insertSectionAtSlot(newId, byId('ct-slot').value);
-              selectedTextId = newId;
+              selectedAdjId = newId;
               showToast(UI[currentLang].toastCustomAdded);
             }
 
@@ -3486,7 +3649,7 @@
             renderCustomTextsInDOM();
             applyAllTextMods();
             populateElementSelect();
-            selectTextElement(selectedTextId);
+            selectAdjElement(selectedAdjId);
             resetCustomModalForm();
             renderCustomTextsModalList();
             ctModal.classList.remove('open');
@@ -3526,6 +3689,16 @@
           var arabicToggle = byId('toggle-arabic');
           if (arabicToggle) arabicToggle.addEventListener('change', function () { showArabic = this.checked; syncBodyClasses(); autoFitSheet(); });
 
+          var mjQuickToggle = byId('toggle-minjanib');
+          if (mjQuickToggle) {
+            mjQuickToggle.addEventListener('change', function () {
+              cardData.showMinJanib = this.checked;
+              saveData(cardData);
+              syncBodyClasses();
+              autoFitSheet();
+            });
+          }
+
           var pdfBtn = byId('btn-print-pdf');
           if (pdfBtn) pdfBtn.addEventListener('click', function () { autoFitSheet(); window.print(); });
 
@@ -3549,6 +3722,7 @@
               e.preventDefault();
               cardData = readForm();
               saveData(cardData);
+              syncBodyClasses();
               renderAll();
               closeModal();
               showToast(UI[currentLang].toastSaved);
@@ -3560,6 +3734,7 @@
               cardData = cloneDefaults();
               saveData(cardData);
               fillForm();
+              syncBodyClasses();
               renderAll();
               showToast(UI[currentLang].toastReset);
             });
@@ -3640,7 +3815,7 @@
           renderCustomTextsInDOM();
           applyAllTextMods();
           populateElementSelect();
-          selectTextElement(selectedTextId);
+          selectAdjElement(selectedAdjId);
 
           if (document.fonts && document.fonts.ready) {
             document.fonts.ready.then(autoFitSheet);
